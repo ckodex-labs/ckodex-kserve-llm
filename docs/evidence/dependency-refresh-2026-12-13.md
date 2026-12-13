@@ -43,3 +43,21 @@ The npm production audit had no high or critical findings, and reported three
 low package entries involving KaTeX and the Mermaid dependency chain. These
 are not three independent vulnerability findings. Keep them in the next
 review; do not remove Mermaid rendering or bypass the audit.
+
+## Local qualification of code commit `2acfa59`
+
+- Go 1.27.5: `go mod verify` and `go test -p 6 -count=1 ./...` exited
+  successfully with the runner's injected trace sampler unset. The default
+  invocation does not exercise the control plane or multi-node GPU workloads.
+- Twenty envtest tests passed using the repo-pinned Kubernetes 1.36.2 assets.
+  The sandbox lacks a default route, so the local test launcher explicitly
+  set the API server advertise address to loopback. No checked-in Kubernetes
+  flags changed.
+- Node 22.24.0: 43 console tests, lint, type checking, production build, eight
+  SSR routes plus 404 and health checks, and nine populated-state checks passed.
+- Python 3.12.16: the wheel lock resolved and installed offline with
+  `--require-hashes` for both target architectures. Native amd64 imports and
+  `hf download --help` passed; no native arm64 execution or live Hub download
+  was performed.
+- GitHub workflow actionlint passed. Full Dagger CI, hosted signing,
+  platform image scans, and production or multi-node GPU rollout were not run.

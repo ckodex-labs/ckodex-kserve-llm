@@ -5,7 +5,7 @@ ARG BUILDPLATFORM=linux/amd64
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64
 
-FROM --platform=$BUILDPLATFORM golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0 AS builder-base
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS builder-base
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -47,7 +47,7 @@ FROM gcr.io/projectsigstore/cosign:v3.1.3 AS cosign
 # Resolve and unpack target-architecture wheels on the native build platform.
 # The final image still executes a short target-platform import check, but does
 # not run pip's resolver and installer through CPU emulation.
-FROM --platform=$BUILDPLATFORM python:3.12.14-slim-trixie@sha256:7a8b475003c4fe15a2cd4e55e5cfc2f3560bdc9333d624f24cdd6d4340fd7a17 AS huggingface-python-deps
+FROM --platform=$BUILDPLATFORM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS huggingface-python-deps
 ARG TARGETARCH
 COPY build/huggingface-initializer-requirements.txt /tmp/requirements.txt
 RUN set -eu; \
@@ -73,7 +73,7 @@ RUN set -eu; \
 
 # Hugging Face initializer stage. Dependencies are resolved at image-build time,
 # so model pods do not need PyPI access during startup.
-FROM python:3.12.14-slim-trixie@sha256:7a8b475003c4fe15a2cd4e55e5cfc2f3560bdc9333d624f24cdd6d4340fd7a17 AS huggingface-initializer
+FROM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS huggingface-initializer
 # The official Python image is rebuilt on a release cadence, while Debian
 # security updates can land between image rebuilds. Apply the current security
 # repository updates for the runtime libraries Trivy gates before copying the

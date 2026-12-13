@@ -94,7 +94,7 @@ let readConsoleOutput = () => "";
 try {
     await waitUntilReady(`${sourceUrl}/api/v1/nodes`, "Populated source fixture");
 
-    consoleServer = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(consolePort)], {
+    consoleServer = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "-p", String(consolePort)], {
         cwd: process.cwd(),
         env: {
             ...process.env,

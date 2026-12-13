@@ -59,6 +59,14 @@ go test -count=1 ./hack/helm-contract/...
 go test -count=1 ./hack/public-release-contract/...
 ```
 
+## Constitutional dependency rule
+
+Follow [DEP-001](docs/dependency-freshness.md) for direct and transitive
+dependencies. Keep the newest qualified version for each supported profile.
+Check drift and advisories on schedule. Record blocked upgrades with an owner
+and review date. Do not waive verification or change a runtime default to
+clear a freshness warning.
+
 ## Code style and engineering conventions
 
 - **File and function limits**: Maximum file length 500 lines of code. Maximum function length 50 lines of code.

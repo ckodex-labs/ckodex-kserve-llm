@@ -1,7 +1,7 @@
 package main
 
 const (
-	goBuilderImage      = "golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0"
+	goBuilderImage      = "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
 	golangciLintVersion = "v2.15.0"
 	trivyVersion        = "0.72.0"
 	cosignVersion       = "v3.1.3"

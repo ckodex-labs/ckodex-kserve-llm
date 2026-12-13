@@ -76,6 +76,9 @@ func (Adapter) Validate(service *servingv1alpha2.LLMInferenceService) field.Erro
 			continue
 		}
 		errs = append(errs, validatePrimaryContainer(&container, i)...)
+		if service.Annotations[inferenceruntime.RuntimeQualificationAnnotation] == RuntimeCandidateVersion {
+			errs = append(errs, validateCandidateArgs(container.Args, i)...)
+		}
 	}
 	return errs
 }

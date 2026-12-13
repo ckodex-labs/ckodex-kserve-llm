@@ -53,21 +53,8 @@ func (b *Builder) applyEngineSelection(llmSvc *servingv1alpha2.LLMInferenceServi
 		return
 	}
 	if qualification, requested := llmSvc.Annotations[inferenceruntime.RuntimeQualificationAnnotation]; requested {
-		if adapter.Name() != runtimeregistry.DefaultEngine || qualification != vllmruntime.RuntimeAcceptanceVersion {
-			c.Image = ""
-			c.Command = nil
-			c.Args = nil
-			return
-		}
-		image := adapter.Image()
-		if !image.Valid() {
-			c.Image = ""
-			c.Command = nil
-			c.Args = nil
-			return
-		}
-		expected := image.Reference()
-		if c.Image != expected && !strings.HasSuffix(c.Image, "/"+expected) {
+		image, supported := vllmruntime.QualificationImage(qualification)
+		if adapter.Name() != runtimeregistry.DefaultEngine || !supported || !vllmruntime.MatchesQualificationImage(c.Image, image) {
 			c.Image = ""
 			c.Command = nil
 			c.Args = nil

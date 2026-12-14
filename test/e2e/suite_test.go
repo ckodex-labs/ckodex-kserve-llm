@@ -97,9 +97,9 @@ func TestMain(m *testing.M) {
 
 	ctx := context.Background()
 
-	// Apply all CRDs from config/crd/ using server-side apply.
-	if err := applyCRDs(ctx, cl); err != nil {
-		fmt.Fprintf(os.Stderr, "apply CRDs: %v\n", err)
+	// Preserve the installed CRDs, including their configured conversion.
+	if err := ensureCRDs(ctx, cl); err != nil {
+		fmt.Fprintf(os.Stderr, "ensure CRDs: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -167,9 +167,8 @@ func repoRoot() string {
 	return filepath.Join(filepath.Dir(file), "..", "..")
 }
 
-// applyCRDs reads every YAML file under config/crd/ and applies them via
-// server-side apply using the unstructured dynamic path on client.Client.
-func applyCRDs(ctx context.Context, cl client.Client) error {
+// ensureCRDs installs missing definitions without modifying existing ones.
+func ensureCRDs(ctx context.Context, cl client.Client) error {
 	crdDir := filepath.Join(repoRoot(), "config", "crd")
 	entries, err := os.ReadDir(crdDir)
 	if err != nil {
@@ -196,12 +195,12 @@ func applyCRDs(ctx context.Context, cl client.Client) error {
 		if _, _, err := dec.Decode(raw, nil, obj); err != nil {
 			return fmt.Errorf("decode %s: %w", name, err)
 		}
+		if obj.GroupVersionKind() != apiextensionsv1.SchemeGroupVersion.WithKind("CustomResourceDefinition") {
+			continue
+		}
 
-		if err := cl.Patch(ctx, obj, client.Apply,
-			client.ForceOwnership,
-			client.FieldOwner("ckodex-e2e"),
-		); err != nil {
-			return fmt.Errorf("apply %s: %w", name, err)
+		if err := cl.Create(ctx, obj); err != nil && !errors.IsAlreadyExists(err) {
+			return fmt.Errorf("create %s: %w", name, err)
 		}
 	}
 	return nil

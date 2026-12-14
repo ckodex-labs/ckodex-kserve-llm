@@ -29,6 +29,7 @@ import (
 	"k8s.io/apimachinery/pkg/api/resource"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/wait"
+	"k8s.io/utils/ptr"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	servingv1alpha2 "github.com/ckodex-labs/kserve-llm-operator/api/v1alpha2"
@@ -82,6 +83,15 @@ func newGPT2Service(name string) *servingv1alpha2.LLMInferenceService {
 			Replicas: &replicas,
 			Template: corev1.PodTemplateSpec{
 				Spec: corev1.PodSpec{
+					Volumes: []corev1.Volume{{
+						Name: "vllm-shm",
+						VolumeSource: corev1.VolumeSource{
+							EmptyDir: &corev1.EmptyDirVolumeSource{
+								Medium:    corev1.StorageMediumMemory,
+								SizeLimit: ptr.To(mustQuantity("512Mi")),
+							},
+						},
+					}},
 					Containers: []corev1.Container{
 						{
 							Name:  "vllm",
@@ -99,6 +109,10 @@ func newGPT2Service(name string) *servingv1alpha2.LLMInferenceService {
 							Ports: []corev1.ContainerPort{
 								{ContainerPort: 8000},
 							},
+							VolumeMounts: []corev1.VolumeMount{{
+								Name:      "vllm-shm",
+								MountPath: "/dev/shm",
+							}},
 						},
 					},
 				},

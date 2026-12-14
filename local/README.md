@@ -55,10 +55,11 @@ the check prevents a misleading systemd boot failure.
 This node version is within Envoy Gateway v1.8's published Kubernetes range;
 the exact stack still requires a fresh-cluster runtime run.
 
-The wrapper uses `make docker-build` and `make storage-initializer-load`; both
-targets use BuildKit with `--load`, and the repository root ignores generated
-console/build output so KIND setup does not transfer local dependency or bundle
-directories into the operator image build.
+The wrapper uses `make docker-build` and `make huggingface-initializer-load`.
+Both targets use BuildKit with `--load`. The wrapper configures Helm to use
+the exact Hugging Face initializer image it loaded into KIND. The repository
+root ignores generated console/build output so KIND setup does not transfer
+local dependency or bundle directories into the operator image build.
 
 The local KIND path is sized for repo-native verification. For GLM-5.2 and
 Kimi K2.7 Code, use the static capacity planning notes in

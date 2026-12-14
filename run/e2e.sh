@@ -6,7 +6,7 @@ cd "$ROOT"
 
 KIND_CLUSTER_NAME="${KIND_CLUSTER_NAME:-kserve-017}"
 OPERATOR_IMAGE="${OPERATOR_IMAGE:-ckodex/kserve-llm-operator:dev}"
-STORAGE_INITIALIZER_IMAGE="${STORAGE_INITIALIZER_IMAGE:-ckodex/storage-initializer:v0.1.0}"
+HF_INITIALIZER_IMAGE="${HF_INITIALIZER_IMAGE:-ckodex/huggingface-initializer:kind}"
 
 if [[ "$OPERATOR_IMAGE" != *:* || "$OPERATOR_IMAGE" == *@* ]]; then
   echo "OPERATOR_IMAGE must include a tag for the local Helm profile: ${OPERATOR_IMAGE}" >&2
@@ -40,8 +40,8 @@ log "Building and loading the operator image"
 make docker-build IMG="$OPERATOR_IMAGE"
 kind load docker-image "$OPERATOR_IMAGE" --name "$KIND_CLUSTER_NAME"
 
-log "Building and loading the storage-initializer image"
-make storage-initializer-load STORAGE_INITIALIZER_IMG="$STORAGE_INITIALIZER_IMAGE" KIND_CLUSTER_NAME="$KIND_CLUSTER_NAME"
+log "Building and loading the Hugging Face initializer image"
+make huggingface-initializer-load HF_INITIALIZER_IMAGE="$HF_INITIALIZER_IMAGE" KIND_CLUSTER_NAME="$KIND_CLUSTER_NAME"
 
 log "Installing CRDs and deploying the operator"
 kubectl apply --server-side -k config/crd/
@@ -51,6 +51,7 @@ helm upgrade --install ckodex-kserve-llm-operator deploy/helm \
   --set-string image.repository="$OPERATOR_IMAGE_REPOSITORY" \
   --set-string image.tag="$OPERATOR_IMAGE_TAG" \
   --set image.pullPolicy=IfNotPresent \
+  --set-string vllm.huggingFaceInitializerImage="$HF_INITIALIZER_IMAGE" \
   --set 'managedNamespaces[0]=default' \
   --set replicaCount=1 \
   --set leaderElection.enabled=false \

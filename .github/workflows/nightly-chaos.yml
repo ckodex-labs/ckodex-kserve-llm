@@ -20,7 +20,7 @@ jobs:
     env:
       KIND_CLUSTER_NAME: ckodex-nightly
       OPERATOR_IMAGE: ckodex/kserve-llm-operator:nightly
-      STORAGE_INITIALIZER_IMAGE: ckodex/storage-initializer:nightly
+      HF_INITIALIZER_IMAGE: ckodex/huggingface-initializer:nightly
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1

@@ -17,6 +17,9 @@ func setupWebhooksAndHealth(mgr ctrl.Manager, cfg operatorconfig.OperatorConfig,
 	setupWebhooks(mgr, cfg)
 	mustAddHealthCheck("healthz", mgr.AddHealthzCheck("healthz", healthz.Ping), "unable to set up health check")
 	mustAddReadyCheck("readyz", mgr.AddReadyzCheck("readyz", healthz.Ping), "unable to set up ready check")
+	if cfg.Features.EnableWebhooks {
+		mustAddReadyCheck("webhook", mgr.AddReadyzCheck("webhook", mgr.GetWebhookServer().StartedChecker()), "unable to register webhook readiness check")
+	}
 	if reconciler != nil {
 		mustAddReadyCheck("evidence", registerEvidenceReadiness(mgr, reconciler.Audit), "unable to register evidence readiness check")
 	}

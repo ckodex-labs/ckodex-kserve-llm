@@ -105,9 +105,36 @@ probe_inference_endpoint() {
     | jq -e 'if ((.choices? // []) | length) > 0 then . else error("inference response did not contain choices") end'
 }
 
+wait_for_sample_conversion() {
+  local sample="$1"
+  local conversion_sample output attempt
+
+  # The CRD stores v1. Use the other served version to require conversion.
+  conversion_sample="$(sed 's/^apiVersion: serving\.ckodex\.com\/v1$/apiVersion: serving.ckodex.com\/v1alpha2/' "$sample")"
+
+  for ((attempt = 1; attempt <= 15; attempt++)); do
+    if output="$(kubectl --request-timeout=5s apply --dry-run=server -f - <<< "$conversion_sample" 2>&1)"; then
+      return
+    fi
+    case "$output" in
+      *webhook*"connection refused"* | *webhook*"no endpoints available"*) ;;
+      *) printf '%s\n' "$output" >&2; return 1 ;;
+    esac
+    if (( attempt < 15 )); then
+      sleep 2
+    fi
+  done
+
+  echo "the sample webhook request did not become reachable" >&2
+  printf '%s\n' "$output" >&2
+  return 1
+}
+
+sample="${SCRIPT_DIR}/04-llm-inference-service.yaml"
+wait_for_sample_conversion "$sample"
 kubectl annotate llminferenceservice llama3-8b -n default \
   ckodex.dev/e2e-run="$(date +%s)" --overwrite >/dev/null 2>&1 || true
-kubectl apply -f "${SCRIPT_DIR}/04-llm-inference-service.yaml"
+kubectl apply -f "$sample"
 wait_for_inference_pod "app.kubernetes.io/instance=llama3-8b" 600
 kubectl annotate llminferenceservice llama3-8b -n default \
   ckodex.dev/e2e-ready="$(date +%s)" --overwrite >/dev/null 2>&1 || true

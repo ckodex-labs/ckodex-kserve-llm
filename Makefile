@@ -1,6 +1,7 @@
 # CKodex KServe LLM Operator — Makefile
 IMG ?= ghcr.io/ckodex-labs/ckodex-kserve-llm:dev
 STORAGE_INITIALIZER_IMG ?= ghcr.io/ckodex-labs/ckodex-kserve-llm-storage-initializer:dev
+HF_INITIALIZER_IMAGE ?= ckodex/huggingface-initializer:kind
 CONSOLE_IMG ?= ghcr.io/ckodex-labs/ckodex-kserve-llm-console:dev
 CONTROLLER_GEN ?= $(shell which controller-gen 2>/dev/null || echo $(GOBIN)/controller-gen)
 ENVTEST ?= $(shell which setup-envtest 2>/dev/null || echo $(GOBIN)/setup-envtest)
@@ -90,6 +91,11 @@ storage-initializer-img: ## Build custom Go storage-initializer image
 .PHONY: storage-initializer-load
 storage-initializer-load: storage-initializer-img ## Build and load storage-initializer into KIND
 	kind load docker-image $(STORAGE_INITIALIZER_IMG) --name $(KIND_CLUSTER_NAME)
+
+.PHONY: huggingface-initializer-load
+huggingface-initializer-load: ## Build and load the Hugging Face initializer into KIND
+	$(DOCKER_BUILD) --target huggingface-initializer -t "$(HF_INITIALIZER_IMAGE)" .
+	kind load docker-image "$(HF_INITIALIZER_IMAGE)" --name "$(KIND_CLUSTER_NAME)"
 
 ##@ Deployment
 

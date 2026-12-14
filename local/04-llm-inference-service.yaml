@@ -11,8 +11,17 @@ spec:
     uri: hf://openai-community/gpt2
   template:
     spec:
+      # vLLM's CPU worker queue needs more than the runtime's default 64 MiB.
+      volumes:
+      - name: vllm-shm
+        emptyDir:
+          medium: Memory
+          sizeLimit: 512Mi
       containers:
       - name: vllm
+        volumeMounts:
+        - name: vllm-shm
+          mountPath: /dev/shm
         args:
         - --enforce-eager
         - --max-model-len

@@ -20,7 +20,7 @@ jobs:
     env:
       KIND_CLUSTER_NAME: ckodex-nightly
       OPERATOR_IMAGE: ckodex/kserve-llm-operator:nightly
-      STORAGE_INITIALIZER_IMAGE: ckodex/storage-initializer:nightly
+      HF_INITIALIZER_IMAGE: ckodex/huggingface-initializer:nightly
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -75,6 +75,14 @@ jobs:
           kubectl logs -n ckodex-system \
             -l app.kubernetes.io/component=controller-manager \
             --all-containers=true --prefix > kind-evidence/controller.log || true
+          sample_selector=app.kubernetes.io/instance=llama3-8b
+          kubectl get pods -n default -l "$sample_selector" \
+            -o 'custom-columns=POD:.metadata.name,CONTAINER:.status.containerStatuses[*].name,WAITING:.status.containerStatuses[*].state.waiting.reason,LAST_EXIT:.status.containerStatuses[*].lastState.terminated.exitCode,LAST_REASON:.status.containerStatuses[*].lastState.terminated.reason' \
+            > kind-evidence/workload-status.txt 2>&1 || true
+          kubectl logs -n default -l "$sample_selector" -c vllm \
+            --prefix --tail=150 > kind-evidence/vllm.log 2>&1 || true
+          kubectl logs -n default -l "$sample_selector" -c vllm \
+            --previous --prefix --tail=150 > kind-evidence/vllm-previous.log 2>&1 || true
 
       - name: Upload failure evidence
         if: failure()

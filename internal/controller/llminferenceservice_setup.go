@@ -6,6 +6,7 @@ Licensed under the Apache License, Version 2.0.
 package controller
 
 import (
+	"context"
 	"fmt"
 
 	appsv1 "k8s.io/api/apps/v1"
@@ -30,6 +31,9 @@ import (
 )
 
 func (r *LLMInferenceServiceReconciler) SetupWithManager(mgr ctrl.Manager) error {
+	if err := mgr.GetFieldIndexer().IndexField(context.Background(), &servingv1alpha2.LLMInferenceService{}, serviceModelURIField, serviceModelURI); err != nil {
+		return fmt.Errorf("index inference services by model URI: %w", err)
+	}
 	r.APIReader = mgr.GetAPIReader()
 	r.initializeDeploymentComponents(mgr)
 	r.initializeServiceComponents(mgr)

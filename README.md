@@ -3,7 +3,7 @@
 [![Go Report Card](https://goreportcard.com/badge/github.com/ckodex-labs/ckodex-kserve-llm)](https://goreportcard.com/report/github.com/ckodex-labs/ckodex-kserve-llm)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Documentation](https://img.shields.io/badge/docs-v0.20.0-brightgreen.svg)](docs/README.md)
-[![Release](https://img.shields.io/badge/release-v0.20.0-blue.svg)](https://github.com/ckodex-labs/ckodex-kserve-llm/releases/tag/v0.20.0)
+[![Release](https://img.shields.io/badge/release-v0.20.1-blue.svg)](https://github.com/ckodex-labs/ckodex-kserve-llm/releases/tag/v0.20.1)
 [![Security Scorecard](https://img.shields.io/ossf-scorecard/github.com/ckodex-labs/ckodex-kserve-llm?label=scorecard&style=flat)](https://securityscorecards.dev/viewer/?uri=github.com/ckodex-labs/ckodex-kserve-llm)
 
 The CKodex KServe LLM Operator automates the deployment, routing, scaling, governance, and cryptographic attestation of large language models and multimodal foundation models on Kubernetes.
@@ -84,8 +84,8 @@ Install the operator via the canonical Helm chart:
 helm install ckodex-operator deploy/helm \
   --namespace ckodex-system \
   --create-namespace \
-  --set image.repository=ghcr.io/runbase-ai/ckodex-kserve-llm-operator \
-  --set image.tag=v0.20.0
+  --set image.repository=ghcr.io/ckodex-labs/ckodex-kserve-llm \
+  --set image.tag=v0.20.1
 ```
 
 Verify controller readiness:
@@ -209,9 +209,9 @@ The full documentation suite is organized according to the [Diátaxis framework]
 
 ## Project status and governance
 
-- Release version: `v0.20.0`
+- Release version: `v0.20.1`
 - Git commit: `9da7f18`
-- Default operator container: `ghcr.io/runbase-ai/ckodex-kserve-llm-operator:v0.20.0`
+- Default operator container: `ghcr.io/ckodex-labs/ckodex-kserve-llm:v0.20.1`
 - Governance standard: CKODEX Agent Engineering Constitution (Level 5 Assured Conformance)
 
 ## License

@@ -29,8 +29,8 @@ On the connected staging workstation, mirror all operator and runtime container 
 LOCAL_REGISTRY="registry.corp.internal"
 
 # Operator controller manager and initializers
-skopeo copy docker://ghcr.io/runbase-ai/ckodex-kserve-llm-operator:v0.20.0 \
-  docker://${LOCAL_REGISTRY}/ckodex/operator:v0.20.0
+skopeo copy docker://ghcr.io/ckodex-labs/ckodex-kserve-llm:v0.20.1 \
+  docker://${LOCAL_REGISTRY}/ckodex/operator:v0.20.1
 
 skopeo copy docker://kserve/storage-initializer:v0.21.0 \
   docker://${LOCAL_REGISTRY}/kserve/storage-initializer:v0.21.0

@@ -1,8 +1,8 @@
-# Upgrade the operator to v0.20.0
+# Upgrade the operator to v0.20.1
 
-This guide explains how to upgrade the CKodex KServe LLM Operator to release `v0.20.0` (commit `9da7f18`) with zero inference downtime.
+This guide explains how to upgrade the CKodex KServe LLM Operator to release `v0.20.1` with zero inference downtime.
 
-## What is new in v0.20.0
+## What is new in v0.20.1
 
 - Updates default inference runtime to vLLM v0.33.0 (CUDA 13.0, PyTorch 2.14.0).
 - Pure-domain Universal Tool Calling Protocol (UTCP v1.0.1) execution.
@@ -60,8 +60,8 @@ Upgrade the Helm release in `ckodex-system`:
 helm upgrade ckodex-operator deploy/helm \
   --namespace ckodex-system \
   --reuse-values \
-  --set image.repository=ghcr.io/runbase-ai/ckodex-kserve-llm-operator \
-  --set image.tag=v0.20.0
+  --set image.repository=ghcr.io/ckodex-labs/ckodex-kserve-llm \
+  --set image.tag=v0.20.1
 ```
 
 Wait for the controller manager rollout to complete:
@@ -72,7 +72,7 @@ kubectl rollout status deployment/ckodex-operator-controller-manager \
   --timeout=120s
 ```
 
-Inspect the operator startup log to confirm version v0.20.0:
+Inspect the operator startup log to confirm version v0.20.1:
 
 ```bash
 kubectl logs -n ckodex-system -l control-plane=controller-manager -c manager --tail=30
@@ -80,12 +80,12 @@ kubectl logs -n ckodex-system -l control-plane=controller-manager -c manager --t
 
 The log output reports:
 ```text
-{"level":"info","msg":"Starting controller-runtime manager","version":"v0.20.0","commit":"9da7f18"}
+{"level":"info","msg":"Starting controller-runtime manager","version":"v0.20.1"}
 ```
 
 ## Step 3: Validate reconciler diff normalization
 
-The `v0.20.0` operator includes diff normalization (`L-OP-018`) in `internal/controller/reconciler/diff.go`. Existing deployments do not restart unless their specification was modified.
+The `v0.20.1` operator includes diff normalization (`L-OP-018`) in `internal/controller/reconciler/diff.go`. Existing deployments do not restart unless their specification was modified.
 
 Verify that existing workloads remain running without pod restarts:
 

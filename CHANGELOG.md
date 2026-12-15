@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.20.1
+
+- Index inference services by model URI so cache events only copy matching services across namespaces.
+- Restore the KIND CPU smoke test with a local Hugging Face initializer, conversion readiness checks and bounded shared memory.
+- Update operator and console dependencies flagged by the release scans.
+
 ## v0.20.0 — 2026-11-05
 
 ### Highlights

@@ -327,7 +327,7 @@ func DefaultOperatorConfig() OperatorConfig {
 			SchedulerImage:                   "ghcr.io/llm-d/llm-d-router-endpoint-picker@sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c",
 			StorageInitializerImage:          "kserve/storage-initializer:v0.21.0@sha256:3a3a6a8053478c8d8d90f96fc5e54c1892c07784102dda70104374d4f89a3672",
 			CustomStorageInitializerImage:    "ckodex/storage-initializer:v0.1.0",
-			HuggingFaceInitializerImage:      "ghcr.io/ckodex-labs/ckodex-kserve-llm-huggingface-initializer:v0.20.0",
+			HuggingFaceInitializerImage:      "ghcr.io/ckodex-labs/ckodex-kserve-llm-huggingface-initializer:v0.20.1",
 			DefaultReplicas:                  1,
 			VLLMCPURequest:                   "2",
 			VLLMMemoryRequest:                "4Gi",

@@ -1,6 +1,6 @@
 # Component catalog and subsystem boundaries
 
-This catalog documents the runtime engines, protocol standards, data plane components, security services, and networking boundaries for release `v0.20.0` of the CKodex KServe LLM Operator.
+This catalog documents the runtime engines, protocol standards, data plane components, security services, and networking boundaries for release `v0.20.1` of the CKodex KServe LLM Operator.
 
 ## Component inventory
 
@@ -75,7 +75,7 @@ flowchart TD
     end
 
     subgraph OperatorLayer["Control plane: ckodex-system"]
-        Op["Operator Controller Manager (ghcr.io/runbase-ai/ckodex-kserve-llm-operator:v0.20.0)"]
+        Op["Operator Controller Manager (ghcr.io/ckodex-labs/ckodex-kserve-llm:v0.20.1)"]
         Op -->|Reconcile| K8sAPI["Kubernetes API Server"]
         Op -->|Admission Webhook 9443| K8sAPI
         Op -->|Route Fencing| EG

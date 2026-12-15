@@ -16,7 +16,9 @@ import (
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 )
 
 func TestCleanupResources_NoSPIRE(t *testing.T) {
@@ -80,12 +82,30 @@ func TestMapLocalModelCacheToInferenceServices_MatchingModel(t *testing.T) {
 		Spec:       servingv1alpha2.LocalModelCacheSpec{SourceModelURI: "hf://org/model-a"},
 	}
 
-	cl := fake.NewClientBuilder().WithScheme(s).WithObjects(llmSvc1, llmSvc2, lmc).Build()
+	other := makeLLMInferenceService("svc1", "another")
+	other.Spec.Model.URI = llmSvc1.Spec.Model.URI
+	cl := fake.NewClientBuilder().WithScheme(s).
+		WithIndex(&servingv1alpha2.LLMInferenceService{}, serviceModelURIField, serviceModelURI).
+		WithObjects(llmSvc1, llmSvc2, other, lmc).
+		WithInterceptorFuncs(interceptor.Funcs{List: func(ctx context.Context, c client.WithWatch, list client.ObjectList, opts ...client.ListOption) error {
+			options := (&client.ListOptions{}).ApplyOptions(opts)
+			require.NotNil(t, options.FieldSelector, "cache events must avoid an unfiltered service scan")
+			return c.List(ctx, list, opts...)
+		}}).Build()
 	r := setupReconciler(cl, s)
 
 	requests := r.mapLocalModelCacheToInferenceServices(context.Background(), lmc)
+	require.Len(t, requests, 2)
+	assert.ElementsMatch(t, []string{"default/svc1", "another/svc1"}, []string{requests[0].String(), requests[1].String()})
+
+	other.Spec.Model.URI = "hf://org/model-a-extra"
+	require.NoError(t, cl.Update(t.Context(), other))
+	requests = r.mapLocalModelCacheToInferenceServices(t.Context(), lmc)
 	require.Len(t, requests, 1)
-	assert.Equal(t, "svc1", requests[0].Name)
+	assert.Equal(t, "default/svc1", requests[0].String())
+
+	lmc.Spec.SourceModelURI = "hf://org/absent"
+	assert.Empty(t, r.mapLocalModelCacheToInferenceServices(t.Context(), lmc))
 }
 
 // TestReconcileService_UpdatesExisting exercises service update path.

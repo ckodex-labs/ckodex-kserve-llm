@@ -24,6 +24,12 @@ func (r *LLMInferenceServiceReconciler) mapLoraAdapterToInferenceService(_ conte
 	return []reconcile.Request{{NamespacedName: types.NamespacedName{Name: lora.Spec.TargetService, Namespace: lora.Namespace}}}
 }
 
+const serviceModelURIField = "spec.model.uri"
+
+func serviceModelURI(obj client.Object) []string {
+	return []string{obj.(*servingv1alpha2.LLMInferenceService).Spec.Model.URI}
+}
+
 // mapLocalModelCacheToInferenceServices maps a LocalModelCache to all LLMInferenceServices using that model.
 func (r *LLMInferenceServiceReconciler) mapLocalModelCacheToInferenceServices(ctx context.Context, obj client.Object) []reconcile.Request {
 	lmc, ok := obj.(*servingv1alpha2.LocalModelCache)
@@ -31,7 +37,7 @@ func (r *LLMInferenceServiceReconciler) mapLocalModelCacheToInferenceServices(ct
 		return nil
 	}
 	var list servingv1alpha2.LLMInferenceServiceList
-	if err := r.List(ctx, &list); err != nil {
+	if err := r.List(ctx, &list, client.MatchingFields{serviceModelURIField: lmc.Spec.SourceModelURI}); err != nil {
 		return nil
 	}
 	return localModelCacheRequests(lmc, list.Items)

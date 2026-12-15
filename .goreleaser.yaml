@@ -16,7 +16,7 @@ builds:
       - amd64
       - arm64
     ldflags:
-      - -s -w -X github.com/ckodex-labs/kserve-llm-operator/internal/version.Version={{.Version}}
+      - -s -w -X github.com/ckodex-labs/kserve-llm-operator/internal/version.Version={{.Tag}}
 
   - id: storage-initializer
     # Compile the package, not only main.go, so package-local transaction and

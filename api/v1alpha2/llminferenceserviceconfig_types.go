@@ -92,7 +92,7 @@ type LLMInferenceServiceConfigSpec struct {
 // VLLMDefaultsSpec defines default vLLM container configurations.
 type VLLMDefaultsSpec struct {
 	// Image is the default vLLM container image.
-	// +kubebuilder:default="vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e"
+	// +kubebuilder:default="vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"
 	// +optional
 	Image string `json:"image,omitempty"`
 

@@ -10,11 +10,14 @@ The CKodex KServe LLM Operator automates the deployment, routing, scaling, gover
 
 For a step-by-step introduction, start with the [getting started tutorial](docs/tutorials/getting-started.md). For an architectural breakdown, read the [architecture overview](docs/explanation/overview.md). For complete documentation organized by the Diátaxis framework, visit the [documentation hub](docs/README.md).
 
+## Runtime default on this branch
+
+The unreleased operator selects vLLM v0.35.0 for CPU and CUDA. See the
+[image pins and acceptance gates](docs/runbooks/vllm-v0.35-qualification.md).
+Published v0.20.1 retains its earlier defaults.
+
 ## Core capabilities in release v0.20.0
 
-Release `v0.20.0` (commit `9da7f18`) establishes production defaults across the inference control plane:
-
-- **vLLM v0.33.0 runtime engine**: Pinned to `vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e`. Built on PyTorch 2.14.0 and CUDA 13.0. Supports the Kimi-K3 architecture family (Gated-DSA, MoE, and KDA linear attention), chunked prefill, V1 engine architecture, tensor parallelism, and Ray 2.45.1 clustering.
 - **Universal Tool Calling Protocol (UTCP v1.0.1)**: Pure domain protocol implementation in `internal/utcp/`. Provides native tool discovery and direct invocation over HTTP, gRPC, and CLI without proxy wrapper overhead. Includes bidirectional converters for Model Context Protocol (MCP) and OpenAPI schemas.
 - **Multimodal foundation models**: Admitted `MultimodalInferenceService` tasks for Baidu Unlimited-OCR-2 (`task: ocr`, multi-page document parsing with SR-SWA) and Meta SAM 3 (`task: segmentation`, promptable concept segmentation masks).
 - **LMCache v0.5.6 prefix caching**: Multiprocess shared memory key-value fabric over CUDA IPC and P2P transfers. Yields up to 85% time-to-first-token (TTFT) reduction for repeated system prompts.
@@ -74,7 +77,7 @@ flowchart TD
 
 - Kubernetes cluster v1.30 or higher (Kind or cloud managed).
 - `kubectl` v1.30+ and Helm v3.14+.
-- NVIDIA GPU with CUDA 13.0 driver installed for GPU-accelerated workloads.
+- NVIDIA GPU with CUDA 13.2.1 driver installed for GPU-accelerated workloads.
 
 ### Install the operator
 
@@ -113,7 +116,7 @@ spec:
     spec:
       containers:
         - name: vllm
-          image: vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e
+          image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
           args:
             - --trust-remote-code
             - --enforce-eager
@@ -184,7 +187,7 @@ The full documentation suite is organized according to the [Diátaxis framework]
 - [Getting started with the operator](docs/tutorials/getting-started.md): End-to-end installation and first inference query in five minutes.
 
 ### 2. How-to guides (task-oriented)
-- [Deploy a vLLM inference service](docs/how-to/deploy-vllm-service.md): Production vLLM v0.33.0 deployment with tensor parallelism.
+- [Deploy a vLLM inference service](docs/how-to/deploy-vllm-service.md): Candidate vLLM v0.35.0 deployment with tensor parallelism.
 - [Deploy multimodal foundation models with OCR and SAM 3](docs/how-to/deploy-multimodal-ocr-sam3.md): Baidu Unlimited-OCR-2 and Meta SAM 3.
 - [Author and bind UTCP tools](docs/how-to/author-utcp-tools.md): Universal Tool Calling Protocol v1.0.1 manuals and agent bindings.
 - [Configure LMCache prefix caching](docs/how-to/configure-lmcache-prefix-caching.md): Shared-memory prefix caching with up to 85% TTFT reduction.

@@ -42,41 +42,43 @@ func ValidateInferenceRuntime(service *servingv1alpha2.LLMInferenceService) fiel
 	if !ok {
 		return nil
 	}
-	errs := field.ErrorList{}
+	errs := adapter.Validate(service)
 	if qualification, requested := service.Annotations[inferenceruntime.RuntimeQualificationAnnotation]; requested {
-		path := field.NewPath("metadata", "annotations").Key(inferenceruntime.RuntimeQualificationAnnotation)
-		if adapter.Name() != EngineVLLM {
-			errs = append(errs, field.Forbidden(path, "runtime qualification is only supported for vLLM"))
-		} else if qualification != vllmruntime.RuntimeAcceptanceVersion {
-			errs = append(errs, field.NotSupported(path, qualification, []string{vllmruntime.RuntimeAcceptanceVersion}))
-		} else {
-			image := adapter.Image()
-			if !image.Valid() {
-				errs = append(errs, field.InternalError(path, fmt.Errorf("vLLM adapter image contract is invalid")))
-			} else {
-				imagePath := field.NewPath("spec", "template", "spec", "containers").Index(0).Child("image")
-				if len(service.Spec.Template.Spec.Containers) == 0 {
-					errs = append(errs, field.Required(imagePath, "the runtime acceptance path requires an explicit digest-pinned image"))
-				} else {
-					actual := service.Spec.Template.Spec.Containers[0].Image
-					expected := image.Reference()
-					if actual != expected && !strings.HasSuffix(actual, "/"+expected) {
-						errs = append(errs, field.Invalid(imagePath, actual, "image must match the digest-pinned vLLM v0.33.0 contract or its registry mirror"))
-					}
-					if accessErrs := validateQualificationAccess(service.Spec.Template.Spec.Containers[0]); len(accessErrs) > 0 {
-						errs = append(errs, accessErrs...)
-					}
-				}
-				if service.Spec.Router.Gateway.ExistingRef == nil || service.Spec.Router.Gateway.Managed != nil {
-					errs = append(errs, field.Forbidden(
-						field.NewPath("spec", "router", "gateway"),
-						"vLLM qualification requires an existing Gateway; managed plaintext listeners are not accepted",
-					))
-				}
-			}
-		}
+		errs = append(errs, validateRuntimeQualification(service, adapter.Name(), qualification)...)
 	}
-	return append(errs, adapter.Validate(service)...)
+	return errs
+}
+
+func validateRuntimeQualification(service *servingv1alpha2.LLMInferenceService, engine, profile string) field.ErrorList {
+	path := field.NewPath("metadata", "annotations").Key(inferenceruntime.RuntimeQualificationAnnotation)
+	if engine != EngineVLLM {
+		return field.ErrorList{field.Forbidden(path, "runtime qualification is only supported for vLLM")}
+	}
+	image, supported := vllmruntime.QualificationImage(profile)
+	if !supported {
+		return field.ErrorList{field.NotSupported(path, profile, []string{vllmruntime.RuntimeAcceptanceVersion, vllmruntime.RuntimeRollbackVersion})}
+	}
+	if !image.Valid() {
+		return field.ErrorList{field.InternalError(path, fmt.Errorf("vLLM qualification image contract is invalid"))}
+	}
+	var errs field.ErrorList
+	containers := service.Spec.Template.Spec.Containers
+	imagePath := field.NewPath("spec", "template", "spec", "containers").Index(0).Child("image")
+	if len(containers) == 0 {
+		errs = append(errs, field.Required(imagePath, "the runtime acceptance path requires an explicit digest-pinned image"))
+	} else {
+		if !vllmruntime.MatchesQualificationImage(containers[0].Image, image) {
+			errs = append(errs, field.Invalid(imagePath, containers[0].Image, fmt.Sprintf("image must match the digest-pinned %s contract or its registry mirror", profile)))
+		}
+		errs = append(errs, validateQualificationAccess(containers[0])...)
+	}
+	if service.Spec.Router.Gateway.ExistingRef == nil || service.Spec.Router.Gateway.Managed != nil {
+		errs = append(errs, field.Forbidden(
+			field.NewPath("spec", "router", "gateway"),
+			"vLLM qualification requires an existing Gateway; managed plaintext listeners are not accepted",
+		))
+	}
+	return errs
 }
 
 func validateQualificationAccess(container corev1.Container) field.ErrorList {

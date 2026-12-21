@@ -36,8 +36,8 @@ skopeo copy docker://kserve/storage-initializer:v0.21.0 \
   docker://${LOCAL_REGISTRY}/kserve/storage-initializer:v0.21.0
 
 # vLLM runtime engine
-skopeo copy docker://vllm/vllm-openai:v0.33.0 \
-  docker://${LOCAL_REGISTRY}/vllm/vllm-openai:v0.33.0
+skopeo copy docker://vllm/vllm-openai:v0.35.0 \
+  docker://${LOCAL_REGISTRY}/vllm/vllm-openai:v0.35.0
 
 # Envoy Gateway
 skopeo copy docker://docker.io/envoyproxy/gateway:v1.2.0 \
@@ -81,7 +81,7 @@ env:
   CKODEX_AIRGAPPED_MODE: "true"
   CKODEX_LOCAL_REGISTRY: "registry.corp.internal"
   CKODEX_LOCAL_COSIGN_KEY_PATH: "/etc/cosign/cosign.pub"
-  CKODEX_RUNTIME_IMAGE: "registry.corp.internal/vllm/vllm-openai:v0.33.0"
+  CKODEX_RUNTIME_IMAGE: "registry.corp.internal/vllm/vllm-openai:v0.35.0"
   CKODEX_CUSTOM_STORAGE_INITIALIZER_IMAGE: "registry.corp.internal/kserve/storage-initializer:v0.21.0"
 
 volumes:
@@ -110,7 +110,7 @@ When `CKODEX_AIRGAPPED_MODE` is enabled, the operator rewrites public model URIs
 |---|---|
 | `hf://Qwen/Qwen2.5-7B-Instruct` | `oci://registry.corp.internal/models/qwen25-7b:v1` |
 | `hf://baidu/Unlimited-OCR-2` | `oci://registry.corp.internal/models/unlimited-ocr-2:v1` |
-| `vllm/vllm-openai:v0.33.0` | `registry.corp.internal/vllm/vllm-openai:v0.33.0` |
+| `vllm/vllm-openai:v0.35.0` | `registry.corp.internal/vllm/vllm-openai:v0.35.0` |
 
 ## Step 4: Pre-stage weights with LocalModelCache
 

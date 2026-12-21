@@ -1,17 +1,17 @@
 # Deploy a vLLM inference service
 
-This guide describes how to deploy a production-grade language model inference service using the vLLM v0.33.0 runtime engine with hardware acceleration.
+This guide describes how to deploy a language model inference service using the vLLM v0.35.0 runtime engine with hardware acceleration.
 
 ## Overview
 
-The operator provides native support for vLLM v0.33.0 (CUDA 13.0, PyTorch 2.14.0) through the `LLMInferenceService` custom resource (`serving.ckodex.com/v1`). The operator coordinates storage downloads, container argument rendering, GPU resource scheduling, health probes, and ingress routing.
+The operator selects vLLM v0.35.0 (CUDA 13.2.1, PyTorch 2.14.0) through the `LLMInferenceService` custom resource (`serving.ckodex.com/v1`). The operator coordinates storage downloads, container argument rendering, GPU resource scheduling, health probes, and ingress routing.
 
 ## Prerequisites
 
 Before deploying:
 
 - Kubernetes cluster with NVIDIA GPU worker nodes and the NVIDIA GPU Operator installed.
-- NVIDIA driver version 580.178.04 or higher supporting CUDA 13.0.
+- Check the [CUDA driver and numerical gates](../runbooks/vllm-v0.35-qualification.md) for Linux driver 595.58.03 and CUDA 13.2.1.
 - A model repository URI (for example, `hf://Qwen/Qwen2.5-7B-Instruct` or private S3/OCI storage).
 - A valid Hugging Face API token stored in a Kubernetes secret if using gated repositories.
 
@@ -44,7 +44,7 @@ spec:
     spec:
       containers:
         - name: vllm
-          image: vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e
+          image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
           env:
             - name: HF_TOKEN
               valueFrom:
@@ -84,7 +84,7 @@ spec:
     spec:
       containers:
         - name: vllm
-          image: vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e
+          image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
           args:
             - --tensor-parallel-size=4
             - --max-model-len=8192

@@ -40,7 +40,7 @@ func (b *Builder) addLoraMount(lora servingv1alpha2.LLMLoraAdapter, c *corev1.Co
 	})
 }
 
-func (b *Builder) applyEngineSelection(llmSvc *servingv1alpha2.LLMInferenceService, podSpec *corev1.PodSpec, _ HardwareType) {
+func (b *Builder) applyEngineSelection(llmSvc *servingv1alpha2.LLMInferenceService, podSpec *corev1.PodSpec, hw HardwareType) {
 	if len(podSpec.Containers) == 0 {
 		return
 	}
@@ -53,21 +53,8 @@ func (b *Builder) applyEngineSelection(llmSvc *servingv1alpha2.LLMInferenceServi
 		return
 	}
 	if qualification, requested := llmSvc.Annotations[inferenceruntime.RuntimeQualificationAnnotation]; requested {
-		if adapter.Name() != runtimeregistry.DefaultEngine || qualification != vllmruntime.RuntimeAcceptanceVersion {
-			c.Image = ""
-			c.Command = nil
-			c.Args = nil
-			return
-		}
-		image := adapter.Image()
-		if !image.Valid() {
-			c.Image = ""
-			c.Command = nil
-			c.Args = nil
-			return
-		}
-		expected := image.Reference()
-		if c.Image != expected && !strings.HasSuffix(c.Image, "/"+expected) {
+		image, supported := vllmruntime.QualificationImage(qualification)
+		if adapter.Name() != runtimeregistry.DefaultEngine || !supported || !vllmruntime.MatchesQualificationImage(c.Image, image) {
 			c.Image = ""
 			c.Command = nil
 			c.Args = nil
@@ -83,6 +70,9 @@ func (b *Builder) applyEngineSelection(llmSvc *servingv1alpha2.LLMInferenceServi
 		if c.Image == "" {
 			c.Image = api.VLLMImage
 		}
+	}
+	if len(llmSvc.Spec.Template.Spec.Containers) > 0 && llmSvc.Spec.Template.Spec.Containers[0].Image == "" {
+		c.Image = platformDefault(c.Image, hw, podSpec.NodeSelector[corev1.LabelArchStable])
 	}
 	if b.AirGappedMode && b.LocalRegistry != "" {
 		c.Image = b.rewriteImage(c.Image)
@@ -100,4 +90,27 @@ func (b *Builder) rewriteImage(image string) string {
 
 func (b *Builder) storageResolveAirGap(uri string) string {
 	return storage.ResolveAirGappedURI(uri, b.LocalRegistry)
+}
+
+// Only narrow built-in indexes when scheduling fixes the target architecture.
+// The manager's architecture is independent of the worker's.
+func platformDefault(image string, hw HardwareType, arch string) string {
+	var digest string
+	switch {
+	case hw == HardwareNVIDIA && image == api.VLLMImage:
+		digest = map[string]string{
+			"amd64": "2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+			"arm64": "4f8ede6850009b356bbc25ef0844dbde8fe2583d2b754968ce9776eb4b16e55b",
+		}[arch]
+	case image == VLLMGenericImage && (hw == HardwareGenericX86 || hw == HardwareAppleSilicon):
+		digest = map[string]string{
+			"amd64": "5af55dea0e78377c16e1c54d328e6a39134d62ea6c88374fd6bebe2918977a35",
+			"arm64": "c3eb008c0ff31c675c057face076405c7a678fb29bb4fe27846c938b984c0511",
+		}[arch]
+	}
+	if digest == "" {
+		return image
+	}
+	tag, _, _ := strings.Cut(image, "@")
+	return tag + "@sha256:" + digest
 }

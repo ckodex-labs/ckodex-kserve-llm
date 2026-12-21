@@ -9,8 +9,8 @@ const (
 	// DefaultVLLMImage is the default vLLM container image.
 	// Pinned to a specific version — never use :latest (supply chain risk, air-gapped incompatible).
 	// Update the tag and digest together after verifying the upstream manifest.
-	// The active release is vllm/vllm-openai:v0.33.0.
-	DefaultVLLMImage = "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e"
+	// The active release is vllm/vllm-openai:v0.35.0.
+	DefaultVLLMImage = "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"
 
 	// StorageInitializerImage is the default KServe init container image for standard storage (s3, gs, etc).
 	// Pinned — :latest is an air-gapped deployment blocker and violates supply chain security policy.

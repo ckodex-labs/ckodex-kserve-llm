@@ -1,5 +1,7 @@
 # Configure LMCache prefix caching
 
+> These explicit 0.33 examples are retained for baseline comparisons. Qualify 0.35 separately.
+
 This guide explains how to configure LMCache v0.5.6 with the vLLM v0.33.0 runtime engine to cache key/value (KV) attention states across prompt requests.
 
 ## Overview

@@ -28,7 +28,7 @@ Follow guided lessons designed for newcomers to gain practical experience withou
 
 Solve specific production tasks and operational challenges:
 
-- **[Deploy a vLLM inference service](how-to/deploy-vllm-service.md)**: Deploy vLLM v0.33.0 workloads with GPU acceleration and tensor parallelism.
+- **[Deploy a vLLM inference service](how-to/deploy-vllm-service.md)**: Deploy vLLM v0.35.0 workloads with GPU acceleration and tensor parallelism.
 - **[Deploy multimodal foundation models with OCR and SAM 3](how-to/deploy-multimodal-ocr-sam3.md)**: Run Baidu Unlimited-OCR-2 and Meta SAM 3 for document parsing and concept segmentation.
 - **[Author and bind UTCP tools](how-to/author-utcp-tools.md)**: Declare UTCP v1.0.1 manuals, package immutable AIPacks, and bind tools to autonomous agents.
 - **[Configure LMCache prefix caching](how-to/configure-lmcache-prefix-caching.md)**: Reduce time-to-first-token latency by up to 85% with shared-memory KV caching.

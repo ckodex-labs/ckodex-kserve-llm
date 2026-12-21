@@ -272,7 +272,7 @@ spec:
               runtimeImage:
                 description: |-
                   RuntimeImage overrides the default container image for the selected runtime.
-                  When omitted, the operator uses the digest-pinned vLLM v0.33.0 image.
+                  When omitted, the operator uses the digest-pinned vLLM v0.35.0 image.
                 type: string
               scaling:
                 description: Scaling configures autoscaling behaviour (HPA / KEDA).

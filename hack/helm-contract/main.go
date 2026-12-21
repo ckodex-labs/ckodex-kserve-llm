@@ -24,7 +24,7 @@ const (
 	operatorImageRepository    = "ghcr.io/ckodex-labs/ckodex-kserve-llm:"
 	initializerImageRepository = "ghcr.io/ckodex-labs/ckodex-kserve-llm-huggingface-initializer:"
 	consoleImageRepository     = "ghcr.io/ckodex-labs/ckodex-kserve-llm-console:"
-	defaultRuntimeImage        = "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e"
+	defaultRuntimeImage        = "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"
 )
 
 func main() {

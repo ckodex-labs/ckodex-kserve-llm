@@ -8,7 +8,7 @@ Modifying operator defaults requires restarting the operator Deployment. Explici
 
 | Environment variable | Default value in v0.20.1 | Description |
 |---|---|---|
-| `CKODEX_RUNTIME_IMAGE` | `vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e` | Pinned default vLLM container image (PyTorch 2.14.0, CUDA 13.0) |
+| `CKODEX_RUNTIME_IMAGE` | `vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56` | Pinned default vLLM container image (PyTorch 2.14.0, CUDA 13.2.1) |
 | `CKODEX_CUSTOM_STORAGE_INITIALIZER_IMAGE` | `kserve/storage-initializer:v0.21.0@sha256:3a3a6a8053478c8d8d90f96fc5e54c1892c07784102dda70104374d4f89a3672` | Init container image for S3, GCS, and OCI model downloads |
 | `CKODEX_HUGGING_FACE_INITIALIZER_IMAGE` | `ghcr.io/ckodex-labs/ckodex-kserve-llm-huggingface-initializer:v0.20.1` | Initializer image for `hf://` model downloads with signature verification |
 | `CKODEX_VLLM_CPU_REQUEST` | `2` | Default CPU core request for vLLM and reranker workloads |
@@ -25,7 +25,7 @@ Modifying operator defaults requires restarting the operator Deployment. Explici
 | Subsystem | Supported baseline | Notes |
 |---|---|---|
 | **Kubernetes** | `1.30` through `1.32+` | Tested on Kind `v1.35.8` and Kubernetes 1.32 |
-| **Inference engine** | vLLM `v0.33.0` | CUDA 13.0 only (CUDA 12.9 dropped) |
+| **Inference engine** | vLLM `v0.35.0` | Default CUDA build 13.2.1, CPU qualified separately |
 | **Clustering runtime** | Ray `2.45.1` | Used for multinode tensor and pipeline parallel execution |
 | **Ingress gateway** | Envoy Gateway `1.2.0` | Supports HTTPRoute and GRPCRoute with route fencing |
 | **Gateway API** | `v1.6.2` | Core Gateway API standard conformance |

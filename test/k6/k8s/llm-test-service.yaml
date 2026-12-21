@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: vllm
-        image: vllm/vllm-openai-cpu:v0.33.0@sha256:87167cf0ec6e1e9607bb1cf9bf618a67d04963236a34bd955ac75b7d31a6edf5
+        image: vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710
         resources:
           requests:
             cpu: "2"

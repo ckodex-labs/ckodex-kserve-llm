@@ -1,10 +1,10 @@
 package main
 
 const (
-	goBuilderImage      = "golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0"
+	goBuilderImage      = "golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e"
 	golangciLintVersion = "v2.15.0"
 	trivyVersion        = "0.72.0"
-	cosignVersion       = "v3.1.3"
+	cosignVersion       = "v3.1.7"
 	distrolessImage     = "gcr.io/distroless/static:nonroot"
 	// setup-envtest is published as a release binary. Pin the release and
 	// verify its platform-specific digest so CI does not compile its dependency

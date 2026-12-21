@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Default CPU and CUDA serving to digest-pinned vLLM 0.35.0. Preserve explicit 0.33 rollback.
+- Reject removed CLI flags on ordinary workloads. Review [native acceptance and rollback](docs/runbooks/vllm-v0.35-qualification.md) before upgrading.
+- Update Kubernetes, Gateway API, go-jose and compress. Scope console Undici overrides by major.
+
 ## v0.20.1
 
 - Index inference services by model URI so cache events only copy matching services across namespaces.

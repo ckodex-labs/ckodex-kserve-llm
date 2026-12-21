@@ -42,7 +42,17 @@ ARG TARGETARCH
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     go build -p=1 -trimpath -ldflags="-s -w" -o huggingface-initializer ./cmd/huggingface-initializer
 
-FROM gcr.io/projectsigstore/cosign:v3.1.3 AS cosign
+# Build cosign v3.1.7 with the pinned Go 1.27.5 toolchain so the bundled
+# binary does not inherit the Go 1.27.4 stdlib CVEs in upstream v3.1.7.
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS cosign
+ARG TARGETOS
+ARG TARGETARCH
+WORKDIR /tmp/cosign-build
+RUN set -eu; \
+    export GOTOOLCHAIN=local CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}"; \
+    go mod init cosign-tool; \
+    go get github.com/sigstore/cosign/v3/cmd/cosign@v3.1.7; \
+    go build -p=1 -trimpath -ldflags="-s -w" -o /ko-app/cosign github.com/sigstore/cosign/v3/cmd/cosign
 
 # Resolve and unpack target-architecture wheels on the native build platform.
 # The final image still executes a short target-platform import check, but does

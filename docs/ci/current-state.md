@@ -78,7 +78,7 @@ Tag push (v*)
 → verify (lint + go test ./... + make release-readiness + manager version injection)
 → image-release
    ├── Install Dagger CLI v0.21.9
-   ├── Install Cosign v3.1.3
+   ├── Install Cosign v3.1.7
    ├── Log in to GHCR
    ├── Generate Dagger SDK (dagger develop)
    ├── Build, scan, and publish image (dagger call publish → digest)
@@ -108,7 +108,7 @@ Tag push (v*)
 | Dagger CLI | v0.21.9 | installed |
 | golangci-lint | v2.13.1 (source-built in the Go 1.27 Dagger builder) | `dagger/constants.go`, `dagger/bases.go` |
 | Trivy | 0.72.0 | `dagger/constants.go` |
-| Cosign | v3.1.3 | `dagger/constants.go` |
+| Cosign | v3.1.7 | `dagger/constants.go` |
 | OSKAL | caller-supplied source | `dagger/module.go` |
 | GoReleaser | v2.18.0 | `.github/workflows/ci.yml:53` |
 | Helm | v5.0.1 action | workflows |

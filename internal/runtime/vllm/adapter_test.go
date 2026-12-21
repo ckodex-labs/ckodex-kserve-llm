@@ -102,10 +102,10 @@ func TestAdapterImageContractV0330(t *testing.T) {
 	adapter := Adapter{}
 	image := adapter.Image()
 	require.Equal(t, "vllm/vllm-openai", image.Repository)
-	require.Equal(t, "v0.33.0", image.Tag)
-	require.Equal(t, "sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e", image.Digest)
+	require.Equal(t, "v0.35.0", image.Tag)
+	require.Equal(t, "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56", image.Digest)
 	require.True(t, image.Valid())
-	require.Equal(t, "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e", image.Reference())
+	require.Equal(t, "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56", image.Reference())
 }
 
 func TestAdapterRendersNVFP4KVCache(t *testing.T) {

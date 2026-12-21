@@ -322,7 +322,7 @@ func DefaultOperatorConfig() OperatorConfig {
 		Features: DefaultFeatureGates(),
 		Defaults: DefaultsConfig{
 			// Pinned to a specific version — :latest is a supply chain risk and air-gapped blocker.
-			RuntimeImage:                     "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e",
+			RuntimeImage:                     "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
 			KServeMultiNodeRuntime:           "kserve-huggingfaceserver-multinode",
 			SchedulerImage:                   "ghcr.io/llm-d/llm-d-router-endpoint-picker@sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c",
 			StorageInitializerImage:          "kserve/storage-initializer:v0.21.0@sha256:3a3a6a8053478c8d8d90f96fc5e54c1892c07784102dda70104374d4f89a3672",

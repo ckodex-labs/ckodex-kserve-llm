@@ -8,8 +8,8 @@ This catalog documents the runtime engines, protocol standards, data plane compo
 
 | Component | Version | Image reference or source | Protocols and ports | Qualification status |
 |---|---|---|---|---|
-| **vLLM runtime** | `v0.33.0` | `vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e` | HTTP/REST 8000, Metrics 8000 | `VERIFIED` on CUDA 13.0, PyTorch 2.14.0 |
-| **vLLM CPU** | `v0.33.0` | `vllm/vllm-openai-cpu:v0.33.0@sha256:87167cf0ec6e1e9607bb1cf9bf618a67d04963236a34bd955ac75b7d31a6edf5` | HTTP/REST 8000 | `VERIFIED` on linux/amd64 and linux/arm64 |
+| **vLLM runtime** | `v0.35.0` | `vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56` | HTTP/REST 8000, Metrics 8000 | CUDA 13.2.1, PyTorch 2.14.0, hardware acceptance pending |
+| **vLLM CPU** | `v0.35.0` | `vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710` | HTTP/REST 8000 | linux/amd64 and linux/arm64 manifests checked, runtime pending |
 | **SGLang** | `v0.5.22` | `lmsysorg/sglang:v0.5.22@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae` | HTTP/REST 8000 | `ADMITTED` (implements `ConformanceTierServed` / Tier 1 in Go adapter contract) |
 | **TensorFold** | `v1.0.0` | `tensorfold/tensorfold:v1.0.0@sha256:d8e5f2a1b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0` | HTTP/REST 8000 | `ADMITTED` |
 | **Baidu Unlimited-OCR-2** | `3B` | `baidu/Unlimited-OCR-2` | HTTP/REST 8000 (`/v1/chat/completions`) | `VERIFIED` for task `ocr` with SR-SWA |
@@ -67,7 +67,7 @@ flowchart TD
 
     subgraph WorkloadLayer["Inference workload pod"]
         Init["Storage Initializer: v0.21.0"] -->|Pre-stage weights| Vol["/mnt/models Volume"]
-        EPP -->|HTTP 8000| Runtime["vLLM v0.33.0 / Multimodal Runtime"]
+        EPP -->|HTTP 8000| Runtime["vLLM v0.35.0 / Multimodal Runtime"]
         Runtime -->|CUDA IPC| LM["LMCache Shared Memory Fabric"]
         LM <-->|P2P 65432| LMNodes["Remote LMCache Node Workers"]
         Runtime -->|Local Socket| Spire["SPIRE Agent (SVID Workload API)"]

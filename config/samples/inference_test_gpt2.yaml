@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
       - name: vllm
-        image: public.ecr.aws/q9t5s3a7/vllm-cpu-release-repo:v0.17.1
+        image: vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710
         resources:
           limits:
             cpu: "2"

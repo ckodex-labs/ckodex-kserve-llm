@@ -78,7 +78,7 @@ func getPrimaryBackends() []backendTestCase {
 		},
 		{
 			kind:    abi.EngineVLLM,
-			version: "v0.33.0",
+			version: "v0.35.0",
 			tier:    abi.ConformanceTier3,
 			caps:    fullTier3Capabilities(),
 		},

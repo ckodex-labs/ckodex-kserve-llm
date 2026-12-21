@@ -15,7 +15,7 @@ import (
 func TestReleaseDefaultsStayAligned(t *testing.T) {
 	cfg := config.DefaultOperatorConfig()
 
-	assert.Equal(t, "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e", controller.DefaultVLLMImage)
+	assert.Equal(t, "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56", controller.DefaultVLLMImage)
 	assert.Equal(t, controller.DefaultVLLMImage, controllerapi.VLLMImage)
 	assert.Equal(t, controller.DefaultVLLMImage, cfg.Defaults.RuntimeImage)
 	assert.Equal(t, "kserve/storage-initializer:v0.21.0@sha256:3a3a6a8053478c8d8d90f96fc5e54c1892c07784102dda70104374d4f89a3672", controller.StorageInitializerImage)

@@ -21,7 +21,7 @@ flowchart TD
 
     subgraph WorkloadPlane["Workload Plane: tenant namespaces"]
         Init["Storage Initializer: cmd/storage-initializer"]
-        Runtime["Inference Engine: vLLM v0.33.0"]
+        Runtime["Inference Engine: vLLM v0.35.0"]
         LMCache["LMCache Engine: v0.5.6"]
         LocalCache["LocalModelCache Daemon"]
     end
@@ -95,7 +95,7 @@ sequenceDiagram
     participant Val as Validation Space
     participant Node as K8s Node
     participant Init as Storage Initializer
-    participant Engine as vLLM v0.33.0
+    participant Engine as vLLM v0.35.0
 
     Engineer->>API: Apply LLMInferenceService manifest
     API->>CM: Reconcile event

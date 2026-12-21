@@ -20,9 +20,9 @@ const (
 
 // vLLM Images (Keep here for hardware-specific selection)
 const (
-	VLLMGenericImage  = "vllm/vllm-openai-cpu:v0.33.0@sha256:87167cf0ec6e1e9607bb1cf9bf618a67d04963236a34bd955ac75b7d31a6edf5"
-	VLLMCPUArm64Image = "vllm/vllm-openai-cpu:v0.33.0@sha256:87167cf0ec6e1e9607bb1cf9bf618a67d04963236a34bd955ac75b7d31a6edf5"
-	VLLMMPSImage      = "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e"
+	VLLMGenericImage  = "vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710"
+	VLLMCPUArm64Image = "vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710"
+	VLLMMPSImage      = "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"
 	// Keep ROCm explicit until the operator has a hardware-validated AMD profile.
 	VLLMROCmImage = ""
 )

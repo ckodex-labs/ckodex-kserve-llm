@@ -1,5 +1,7 @@
 # Multimodal inference runbook
 
+> These explicit 0.33 examples are retained for baseline comparisons. Qualify 0.35 separately.
+
 This operational runbook provides instructions for deploying, configuring, and operating multimodal foundation models: Baidu Unlimited-OCR-2 (`task: ocr`) and Meta SAM 3 (`task: segmentation`) using `MultimodalInferenceService` (`serving.ckodex.com/v1alpha2`).
 
 ## Foundation model profiles

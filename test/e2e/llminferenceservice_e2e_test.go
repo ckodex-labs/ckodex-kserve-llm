@@ -95,7 +95,7 @@ func newGPT2Service(name string) *servingv1alpha2.LLMInferenceService {
 					Containers: []corev1.Container{
 						{
 							Name:  "vllm",
-							Image: "vllm/vllm-openai-cpu:v0.33.0@sha256:87167cf0ec6e1e9607bb1cf9bf618a67d04963236a34bd955ac75b7d31a6edf5",
+							Image: "vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
 							Resources: corev1.ResourceRequirements{
 								Limits: corev1.ResourceList{
 									corev1.ResourceCPU:    mustQuantity(cpuLimit),
@@ -249,7 +249,7 @@ func TestE2E_LLMInferenceService_StatusConditions(t *testing.T) {
 					Containers: []corev1.Container{
 						{
 							Name:  "vllm",
-							Image: "vllm/vllm-openai-cpu:v0.33.0@sha256:87167cf0ec6e1e9607bb1cf9bf618a67d04963236a34bd955ac75b7d31a6edf5",
+							Image: "vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
 						},
 					},
 				},

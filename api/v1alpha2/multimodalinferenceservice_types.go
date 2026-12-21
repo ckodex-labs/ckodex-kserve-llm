@@ -55,7 +55,7 @@ const (
 func DefaultMultimodalRuntimeImage(r MultimodalRuntime) string {
 	switch r {
 	case MultimodalRuntimeVLLM:
-		return "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e"
+		return "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"
 	default:
 		return ""
 	}
@@ -121,7 +121,7 @@ type MultimodalInferenceServiceSpec struct {
 	Runtime MultimodalRuntime `json:"runtime,omitempty"`
 
 	// RuntimeImage overrides the default container image for the selected runtime.
-	// When omitted, the operator uses the digest-pinned vLLM v0.33.0 image.
+	// When omitted, the operator uses the digest-pinned vLLM v0.35.0 image.
 	// +optional
 	RuntimeImage string `json:"runtimeImage,omitempty"`
 

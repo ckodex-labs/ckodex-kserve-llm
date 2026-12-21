@@ -11,7 +11,7 @@ The operator provides dedicated controllers and admission policies for multimoda
 
 ## Prerequisites
 
-- Kubernetes cluster with GPU nodes (NVIDIA CUDA 13.0 driver version 580.178.04 or higher).
+- Check the [CUDA driver and numerical gates](../runbooks/vllm-v0.35-qualification.md) for Linux driver 595.58.03 and CUDA 13.2.1.
 - GPU VRAM requirements:
   - Unlimited-OCR-2: Minimum 1x GPU with 12 GiB VRAM (RTX 3500 Ada, L4, or A10).
   - Meta SAM 3: Minimum 1x GPU with 16 to 24 GiB VRAM (RTX 4090, RTX PRO 6000 Ada, L40S, or A100).
@@ -39,7 +39,7 @@ spec:
     spec:
       containers:
         - name: vllm
-          image: vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e
+          image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
           resources:
             requests:
               cpu: "8"
@@ -118,7 +118,7 @@ spec:
     spec:
       containers:
         - name: vllm
-          image: vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e
+          image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
           resources:
             requests:
               cpu: "12"

@@ -14,7 +14,7 @@ kubectl wait --for=condition=Available deployment/cert-manager \
   -n cert-manager --timeout=120s
 
 # ── 2. Gateway API CRDs ──────────────────────────────────────────
-# The v1.6.2 bundle aligns with Gateway API Go library v1.6.2, GIE v1.6.2,
+# Keep the v1.6.2 bundle with GIE v1.6.2 pending conformance with Go library v1.6.3
 # and Envoy Gateway v1.9.2 / Agent Router v1.2.0. Force field ownership during an
 # intentional version upgrade so a prior Helm-managed bundle does not make
 # the profile non-idempotent.

@@ -8,8 +8,8 @@ This catalog documents the runtime engines, protocol standards, data plane compo
 
 | Component | Version | Image reference or source | Protocols and ports | Qualification status |
 |---|---|---|---|---|
-| **vLLM runtime** | `v0.35.0` | `vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56` | HTTP/REST 8000, Metrics 8000 | CUDA 13.2.1, PyTorch 2.14.0, hardware acceptance pending |
-| **vLLM CPU** | `v0.35.0` | `vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710` | HTTP/REST 8000 | linux/amd64 and linux/arm64 manifests checked, runtime pending |
+| **vLLM runtime** | `v0.35.0` | `vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2` | HTTP/REST 8000, Metrics 8000 | CUDA 13.2.1, PyTorch 2.14.0, hardware acceptance pending |
+| **vLLM CPU** | `v0.35.0` | `vllm/vllm-openai-cpu:v0.36.0@sha256:f68ab4301af46098e1127e47b6d8349eb677b587fc5d9a3f67838d77159f9620` | HTTP/REST 8000 | linux/amd64 and linux/arm64 manifests checked, runtime pending |
 | **SGLang** | `v0.5.22` | `lmsysorg/sglang:v0.5.22@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae` | HTTP/REST 8000 | `ADMITTED` (implements `ConformanceTierServed` / Tier 1 in Go adapter contract) |
 | **TensorFold** | `v1.0.0` | `tensorfold/tensorfold:v1.0.0@sha256:d8e5f2a1b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0` | HTTP/REST 8000 | `ADMITTED` |
 | **Baidu Unlimited-OCR-2** | `3B` | `baidu/Unlimited-OCR-2` | HTTP/REST 8000 (`/v1/chat/completions`) | `VERIFIED` for task `ocr` with SR-SWA |

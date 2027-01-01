@@ -13,9 +13,9 @@ dependency reconciliation, and reproducible `>= 8 GiB` qualification runbook.
 ## Immutable Linux images
 
 Both indexes use the tag v0.35.0. The CPU index for vllm/vllm-openai-cpu is
-`sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710`.
+`sha256:f68ab4301af46098e1127e47b6d8349eb677b587fc5d9a3f67838d77159f9620`.
 The CUDA index for vllm/vllm-openai is
-`sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56`.
+`sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2`.
 The worker resolves the index when its architecture is unknown at render
 time. A kubernetes.io/arch node selector narrows built-in defaults to the
 matching platform manifest. Record the runtime manifest separately from
@@ -23,10 +23,10 @@ the image config ID. Registry metadata alone cannot establish execution.
 
 | Image | Platform | Docker Hub manifest |
 |---|---|---|
-| vllm-openai | amd64 | [sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff](https://hub.docker.com/layers/vllm/vllm-openai/v0.35.0/images/sha256-2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff) |
-| vllm-openai | arm64 | [sha256:4f8ede6850009b356bbc25ef0844dbde8fe2583d2b754968ce9776eb4b16e55b](https://hub.docker.com/layers/vllm/vllm-openai/v0.35.0/images/sha256-4f8ede6850009b356bbc25ef0844dbde8fe2583d2b754968ce9776eb4b16e55b) |
-| vllm-openai-cpu | amd64 | [sha256:5af55dea0e78377c16e1c54d328e6a39134d62ea6c88374fd6bebe2918977a35](https://hub.docker.com/layers/vllm/vllm-openai-cpu/v0.35.0/images/sha256-5af55dea0e78377c16e1c54d328e6a39134d62ea6c88374fd6bebe2918977a35) |
-| vllm-openai-cpu | arm64/v8 | [sha256:c3eb008c0ff31c675c057face076405c7a678fb29bb4fe27846c938b984c0511](https://hub.docker.com/layers/vllm/vllm-openai-cpu/v0.35.0/images/sha256-c3eb008c0ff31c675c057face076405c7a678fb29bb4fe27846c938b984c0511) |
+| vllm-openai | amd64 | [sha256:c2e25b009b8319d13555ef770547208444d6d5d8ab6eed6ef407871863a32ec1](https://hub.docker.com/layers/vllm/vllm-openai/v0.35.0/images/sha256-c2e25b009b8319d13555ef770547208444d6d5d8ab6eed6ef407871863a32ec1) |
+| vllm-openai | arm64 | [sha256:9007d5ec6d68eaa46ce396b0c69fa260e970a7ac16be78e89d74c07ebba42fea](https://hub.docker.com/layers/vllm/vllm-openai/v0.35.0/images/sha256-9007d5ec6d68eaa46ce396b0c69fa260e970a7ac16be78e89d74c07ebba42fea) |
+| vllm-openai-cpu | amd64 | [sha256:453d726453697120c4cb337f75b51252e8e65134163cc2d06fe215edf907c4eb](https://hub.docker.com/layers/vllm/vllm-openai-cpu/v0.35.0/images/sha256-453d726453697120c4cb337f75b51252e8e65134163cc2d06fe215edf907c4eb) |
+| vllm-openai-cpu | arm64/v8 | [sha256:285fc0a44769c35eb97b5e8f024fd3d7226fa3a59c7fff2a3cfdad77e7838d12](https://hub.docker.com/layers/vllm/vllm-openai-cpu/v0.35.0/images/sha256-285fc0a44769c35eb97b5e8f024fd3d7226fa3a59c7fff2a3cfdad77e7838d12) |
 
 ## Native gates
 

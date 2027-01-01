@@ -18,9 +18,9 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation/field"
 )
 
-const RuntimeAcceptanceVersion = "vllm-v0.35.0"
+const RuntimeAcceptanceVersion = "vllm-v0.36.0"
 
-// Adapter renders the vLLM 0.35 command-line contract.
+// Adapter renders the vLLM 0.36 command-line contract.
 type Adapter struct{}
 
 func (Adapter) Name() string { return "vllm" }
@@ -33,8 +33,8 @@ func (Adapter) Tier() inferenceruntime.ConformanceTier {
 func (Adapter) Image() inferenceruntime.ImageContract {
 	return inferenceruntime.ImageContract{
 		Repository: "vllm/vllm-openai",
-		Tag:        "v0.35.0",
-		Digest:     "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+		Tag:        "v0.36.0",
+		Digest:     "sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
 	}
 }
 
@@ -46,7 +46,7 @@ func (Adapter) MetricsContract() inferenceruntime.MetricsContract {
 	return inferenceruntime.MetricsContract{Path: "/metrics"}
 }
 
-// Capabilities declares the vLLM v0.35.0 capability matrix.
+// Capabilities declares the vLLM v0.36.0 capability matrix.
 // The upstream release retains NVFP4, expert-parallel, fast-restart, and
 // FlashMLA support. Hardware-specific execution still requires local evidence.
 func (Adapter) Capabilities() inferenceruntime.CapabilityMatrix {
@@ -170,13 +170,13 @@ func validateContainerArgs(args []string, i int) field.ErrorList {
 		if option == "--tokenizer-mode=slow" || (option == "--tokenizer-mode" && j+1 < len(args) && args[j+1] == "slow") {
 			errs = append(errs, field.Forbidden(
 				field.NewPath("spec", "template", "spec", "containers").Index(i).Child("args"),
-				"tokenizer_mode 'slow' is not supported by the vLLM v0.35.0 contract; use 'auto' or 'mistral'",
+				"tokenizer_mode 'slow' is not supported by the vLLM v0.36.0 contract; use 'auto' or 'mistral'",
 			))
 		}
 		if matchesLongOption(option, "--mamba-cache-mode") {
 			errs = append(errs, field.Forbidden(
 				field.NewPath("spec", "template", "spec", "containers").Index(i).Child("args").Index(j),
-				"--mamba-cache-mode was deprecated and has no effect in vLLM v0.35.0",
+				"--mamba-cache-mode was deprecated and has no effect in vLLM v0.36.0",
 			))
 		}
 		if option == "--no-disable-fastapi-docs" || option == "--enable-fastapi-docs" {

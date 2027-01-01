@@ -99,13 +99,13 @@ func platformDefault(image string, hw HardwareType, arch string) string {
 	switch {
 	case hw == HardwareNVIDIA && image == api.VLLMImage:
 		digest = map[string]string{
-			"amd64": "2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
-			"arm64": "4f8ede6850009b356bbc25ef0844dbde8fe2583d2b754968ce9776eb4b16e55b",
+			"amd64": "c2e25b009b8319d13555ef770547208444d6d5d8ab6eed6ef407871863a32ec1",
+			"arm64": "9007d5ec6d68eaa46ce396b0c69fa260e970a7ac16be78e89d74c07ebba42fea",
 		}[arch]
 	case image == VLLMGenericImage && (hw == HardwareGenericX86 || hw == HardwareAppleSilicon):
 		digest = map[string]string{
-			"amd64": "5af55dea0e78377c16e1c54d328e6a39134d62ea6c88374fd6bebe2918977a35",
-			"arm64": "c3eb008c0ff31c675c057face076405c7a678fb29bb4fe27846c938b984c0511",
+			"amd64": "453d726453697120c4cb337f75b51252e8e65134163cc2d06fe215edf907c4eb",
+			"arm64": "285fc0a44769c35eb97b5e8f024fd3d7226fa3a59c7fff2a3cfdad77e7838d12",
 		}[arch]
 	}
 	if digest == "" {

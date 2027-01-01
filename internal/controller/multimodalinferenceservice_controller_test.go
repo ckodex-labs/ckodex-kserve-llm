@@ -144,7 +144,7 @@ func TestBuildMultimodalContainer_VLLMDefaults(t *testing.T) {
 	c := r.buildMultimodalContainer(svc)
 
 	assert.Equal(t, multimodalContainerName, c.Name)
-	assert.Equal(t, "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56", c.Image)
+	assert.Equal(t, "vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2", c.Image)
 	assert.Equal(t, int32(servingv1alpha2.MultimodalServerPort), c.Ports[0].ContainerPort)
 
 	// Model ID must be stripped of hf:// prefix.
@@ -231,7 +231,7 @@ func TestMultimodalEndpointURL(t *testing.T) {
 // TestDefaultMultimodalRuntimeImage verifies correct defaults per runtime.
 func TestDefaultMultimodalRuntimeImage(t *testing.T) {
 	assert.Equal(t,
-		"vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+		"vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
 		servingv1alpha2.DefaultMultimodalRuntimeImage(servingv1alpha2.MultimodalRuntimeVLLM),
 	)
 }

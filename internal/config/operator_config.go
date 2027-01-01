@@ -322,12 +322,12 @@ func DefaultOperatorConfig() OperatorConfig {
 		Features: DefaultFeatureGates(),
 		Defaults: DefaultsConfig{
 			// Pinned to a specific version — :latest is a supply chain risk and air-gapped blocker.
-			RuntimeImage:                     "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+			RuntimeImage:                     "vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
 			KServeMultiNodeRuntime:           "kserve-huggingfaceserver-multinode",
 			SchedulerImage:                   "ghcr.io/llm-d/llm-d-router-endpoint-picker@sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c",
 			StorageInitializerImage:          "kserve/storage-initializer:v0.21.0@sha256:3a3a6a8053478c8d8d90f96fc5e54c1892c07784102dda70104374d4f89a3672",
 			CustomStorageInitializerImage:    "ckodex/storage-initializer:v0.1.0",
-			HuggingFaceInitializerImage:      "ghcr.io/ckodex-labs/ckodex-kserve-llm-huggingface-initializer:v0.20.1",
+			HuggingFaceInitializerImage:      "ghcr.io/ckodex-labs/ckodex-kserve-llm-huggingface-initializer:v0.21.0-rc.1",
 			DefaultReplicas:                  1,
 			VLLMCPURequest:                   "2",
 			VLLMMemoryRequest:                "4Gi",

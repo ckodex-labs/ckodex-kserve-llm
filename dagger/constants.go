@@ -5,7 +5,7 @@ const (
 	golangciLintVersion = "v2.15.0"
 	trivyVersion        = "0.72.0"
 	cosignVersion       = "v3.1.7"
-	distrolessImage     = "gcr.io/distroless/static:nonroot"
+	distrolessImage     = "gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5"
 	// setup-envtest is published as a release binary. Pin the release and
 	// verify its platform-specific digest so CI does not compile its dependency
 	// graph inside the integration timeout.

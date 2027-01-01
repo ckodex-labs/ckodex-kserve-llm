@@ -1,0 +1,63 @@
+Date: 2026-12-31 / 2027-01-01 UTC
+Host: linux-dev (<linux-gpu-host>, <home-lan-gpu-host>, Home LAN)
+Target operator revision: dec662daaad6e61c715ee13519eb38d46de850ae (PR #68 merged)
+
+=== HOST HARDWARE / DRIVER / TOOLKIT ===
+OS: Ubuntu 24.04.5 LTS
+Kernel: 7.0.0-44-generic x86_64
+GPU: NVIDIA RTX 3500 Ada Generation Laptop GPU (12282 MiB VRAM, compute capability 8.9, VBIOS 95.04.3C.40.84)
+NVIDIA Driver: 580.196.07 (CUDA Version: 13.0)
+NVIDIA Container Toolkit: 1.20.1
+Docker: 29.9.3 (systemd cgroup v2)
+Host RAM: 31 GiB total, 22 GiB available after syft completed
+
+=== APPROVED LOCAL MODEL (ZERO DOWNLOADS) ===
+Path: <linux-user-home>/ckodex-inference-gme-001/models/Josiefied-Qwen2-0.5B-Instruct-abliterated
+Architecture: Qwen2ForCausalLM
+Bind-mounted read-only inside ckodex-gpu-validation-control-plane at: /var/ckodex-test-model (PVC ckodex-gpu-smoke/model)
+model.safetensors SHA-256: 8741f6ae8b48c6566466bac576d3bd9f7ec46e1086c0a5dc7330c3ccf64a57c4
+config.json SHA-256: eeae7f12055d44ecf9f6ad682de7661e67e06c5e272abb23e3b441a5afae97f1
+
+=== OPERATOR IMAGE BUILT FROM CLEAN dec662d WORKTREE ===
+Binary: /tmp/manager-dec662d (linux/amd64, SHA-256 6c2250e12c8b862ca57f101c256af574c89fe8853a9f3676bf31c6f5cb5550b8)
+Image: ckodex-operator:v035-dec662d (sha256:3daa4971d0ba74e884416a01dfe3c3c7971cb10dceb815c1a4f95f7dd505c485)
+Reported operator version in logs: v0.20.2-rc.1-dec662d
+Operational catch: pre-existing Deployment carried stale CKODEX_RUNTIME_IMAGE=vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e, which overrode the dec662d v0.35.0 default until unset.
+
+=== CACHED SERVING IMAGES INSIDE KIND CONTAINERD (ZERO PULL) ===
+vLLM v0.35.0 CUDA index: docker.io/vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56 (image ID sha256:0096fc94b83c5...)
+vLLM v0.33.0 rollback index: vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e (image ID sha256:ce429874fcb2f...)
+
+=== OBSERVED ADMISSION & RECONCILIATION RESULTS ===
+1. Admission webhook (vllminferenceservice-v1.kb.io) rejected mismatched CPU requests/limits:
+   "admission webhook \"vllminferenceservice-v1.kb.io\" denied the request: validation failed: CPU requests (2) must match limits (4) for GPU workloads to ensure Guaranteed QoS"
+2. Ordinary LLMInferenceService/vllm-035-qual (no serving.ckodex.com/runtime-qualification annotation, no profile label, no explicit container.image, no nodeSelector, Guaranteed QoS cpu=2/2 memory=12Gi/12Gi nvidia.com/gpu=1/1) reconciled at check 1:
+   - vllm=vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e3701c27926e89acec55a6cc3c56 (pull=IfNotPresent)
+   - vector=timberio/vector:0.58.0-distroless-static (pull=IfNotPresent)
+3. Gateway/gpu-test-gateway: Accepted=True(Accepted) Programmed=True(Programmed)
+4. HTTPRoute/vllm-035-qual-httproute: Accepted=True(Accepted) ResolvedRefs=True(ResolvedRefs)
+5. GRPCRoute: none created for vllm-035-qual (only pre-existing gpu-smoke-grpcroute and scheduler-grpc-deny-probe on grpc.ckodex.test)
+
+=== GPU INIT & HOST CGROUP BUDGET BLOCKER ===
+Host service: kind-budget-enforcer.service ("Hard Kernel cgroup v2 Resource Budget Enforcer for KinD Clusters")
+Enforced limit on ckodex-gpu-validation-control-plane: MemoryMax=4294967296 (4 GiB), MemorySwapMax=536870912 (512 MiB), NanoCpus=4000000000 (4 CPUs)
+Note: kind-budget-enforcer.service was NOT modified, stopped, or bypassed.
+
+Observed memory footprint inside the 4 GiB KinD cgroup:
+- Baseline Kubernetes + Envoy + operator + paused shared-kv: 2.114 GiB / 4 GiB (52.86%)
+- Pre-existing unrelated ckodex-lmcache-smoke/shared-kv DaemonSet (temporarily paused): 2.53 GiB RSS
+- vllm/vllm-openai:v0.35.0 API server (PID 917350): 1.32 GiB RSS (1318568 KB)
+- vllm/vllm-openai:v0.35.0 VLLM::EngineCore (PID 918270): 1.37 GiB RSS (1368656 KB)
+- Combined vLLM V1 2-process worker RSS: 2.69 GiB
+- Total required (baseline + vLLM V1): ~4.80 GiB > 4.00 GiB hard ceiling
+- Observed cgroup saturation: 3.998 GiB / 4 GiB (99.94%), CPU 402.32%, kube-apiserver stalled on TLS handshake timeout
+- Observed GPU VRAM during vLLM v0.35.0 startup on Driver 580.196.07:
+  "NVIDIA RTX 3500 Ada Generation Laptop GPU, 580.196.07, 1565 MiB, 12282 MiB, 0 %"
+
+Upstream source verification inside cached v0.35.0 image:
+- VLLM_ENABLE_V1_MULTIPROCESSING=0 only affects offline LLMEngine (vllm/v1/engine/llm_engine.py:174).
+- vllm serve (AsyncLLM) unconditionally spawns VLLM::EngineCore even when VLLM_ENABLE_V1_MULTIPROCESSING=0, --enforce-eager, and --gpu-memory-utilization 0.60 are set.
+
+Qualification outcome:
+- Gateway HTTP/JSON/SSE streaming, auth refusal, worker-observed cancellation/retirement/reuse, restart recovery, and live v0.33.0 rollback through Gateway were NOT completed on linux-dev due to the 4 GiB kind-budget-enforcer.service cap.
+- Recorded honestly as HOLD/BLOCKED. Zero simulated GPU pass claimed.

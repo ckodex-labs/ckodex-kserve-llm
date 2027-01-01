@@ -1,0 +1,81 @@
+{
+  "vllm_035_cuda_index": {
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "entry_count": 2,
+    "entries": [
+      {
+        "uuid": "108e9186e8c5677ab35f3472fd57daffbc041e68b1f8a5fd5adb193145e3088d3c507ab4948025ed",
+        "logIndex": 4341712155,
+        "integratedTime": 1796966247,
+        "kind": "dsse",
+        "payloadHash": {
+          "algorithm": "sha256",
+          "value": "2fe50c946240ffbb57584df87b606ade72b552fcd93387dc139b38b2e3d98e25"
+        },
+        "certificates": [
+          {
+            "issuer": "O=sigstore.dev, CN=sigstore-intermediate",
+            "san_uri": "https://github.com/ops-forgeai/ragaas/.github/workflows/release.yaml@refs/tags/v0.9.92-rc1",
+            "oidc_issuer": "https://token.actions.githubusercontent.com",
+            "source_repo": "ops-forgeai/ragaas",
+            "source_ref": "refs/tags/v0.9.92-rc1",
+            "workflow_ref": "https://github.com/ops-forgeai/ragaas/.github/workflows/release.yaml@refs/tags/v0.9.92-rc1",
+            "run_uri": "https://github.com/ops-forgeai/ragaas/actions/runs/48718017132/attempts/1",
+            "not_before": "Dec 11 05:17:26 2026 GMT",
+            "not_after": "Dec 11 05:27:26 2026 GMT"
+          }
+        ],
+        "matches_upstream_vllm": false
+      },
+      {
+        "uuid": "3f28651b144fe93c15c4beac7e8b051b5fcd6754d437d20ffdf017fde71febf4124bef0b3209291f",
+        "logIndex": 4368040267,
+        "integratedTime": 1797072115,
+        "kind": "dsse",
+        "payloadHash": {
+          "algorithm": "sha256",
+          "value": "2fe50c946240ffbb57584df87b606ade72b552fcd93387dc139b38b2e3d98e25"
+        },
+        "certificates": [
+          {
+            "issuer": "O=sigstore.dev, CN=sigstore-intermediate",
+            "san_uri": "https://github.com/ops-forgeai/ragaas/.github/workflows/release.yaml@refs/tags/v0.9.92",
+            "oidc_issuer": "https://token.actions.githubusercontent.com",
+            "source_repo": "ops-forgeai/ragaas",
+            "source_ref": "refs/tags/v0.9.92",
+            "workflow_ref": "https://github.com/ops-forgeai/ragaas/.github/workflows/release.yaml@refs/tags/v0.9.92",
+            "run_uri": "https://github.com/ops-forgeai/ragaas/actions/runs/48963756023/attempts/1",
+            "not_before": "Dec 12 10:41:54 2026 GMT",
+            "not_after": "Dec 12 10:51:54 2026 GMT"
+          }
+        ],
+        "matches_upstream_vllm": false
+      }
+    ]
+  },
+  "vllm_035_cuda_amd64": {
+    "digest": "sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "entry_count": 0,
+    "entries": []
+  },
+  "vllm_035_cuda_arm64": {
+    "digest": "sha256:4f8ede6850009b356bbc25ef0844dbde8fe2583d2b754968ce9776eb4b16e55b",
+    "entry_count": 0,
+    "entries": []
+  },
+  "vllm_035_cpu_index": {
+    "digest": "sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
+    "entry_count": 0,
+    "entries": []
+  },
+  "vllm_035_cpu_amd64": {
+    "digest": "sha256:5af55dea0e78377c16e1c54d328e6a39134d62ea6c88374fd6bebe2918977a35",
+    "entry_count": 0,
+    "entries": []
+  },
+  "vllm_035_cpu_arm64": {
+    "digest": "sha256:c3eb008c0ff31c675c057face076405c7a678fb29bb4fe27846c938b984c0511",
+    "entry_count": 0,
+    "entries": []
+  }
+}

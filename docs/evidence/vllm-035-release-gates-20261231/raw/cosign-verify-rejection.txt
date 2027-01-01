@@ -1,0 +1,19 @@
+# cosign verify against expected upstream vllm-project/vllm identity (fresh TUF root)
+### cosign initialize
+setting TUF refresh period to 24h0m0s
+### cosign verify CUDA index sha256:626d4b15...
+setting TUF refresh period to 24h0m0s
+Error: no signatures found
+error during command execution: no signatures found
+EXIT_CODE=10
+### cosign verify CUDA amd64 sha256:2bc6605f...
+setting TUF refresh period to 24h0m0s
+Error: no signatures found
+error during command execution: no signatures found
+EXIT_CODE=10
+### cosign verify-attestation CUDA index sha256:626d4b15...
+setting TUF refresh period to 24h0m0s
+setting TUF refresh period to 24h0m0s
+Error: no matching attestations: 
+error during command execution: no matching attestations: 
+EXIT_CODE=1

@@ -5,7 +5,10 @@ uses Python 3.14 and CUDA 13.2.1 for the default CUDA build. This branch
 selects v0.35.0 without a qualification annotation. Release remains on hold
 until a normal workload passes through a real Gateway. Existing explicit
 image overrides survive upgrades. Inspect reused Helm values and stored
-workload templates before comparing defaults.
+workload templates before comparing defaults. See the
+[2026-12-31 release gate evidence package](../evidence/vllm-035-release-gates-20261231/README.md)
+for the current **HOLD** disposition, serving-image SBOM/provenance audit,
+dependency reconciliation, and reproducible `>= 8 GiB` qualification runbook.
 
 ## Immutable Linux images
 

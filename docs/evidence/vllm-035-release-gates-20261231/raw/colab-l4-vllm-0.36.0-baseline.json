@@ -1,0 +1,102 @@
+{
+  "attestation_class": "STANDALONE_COLAB_L4_SMOKE (NO_KUBERNETES_GATEWAY)",
+  "target_vllm": "0.36.0",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "timestamp_utc": "2027-01-01T02:32:49Z",
+  "installed_versions": {
+    "vllm": "0.36.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "huggingface-hub": "2.9.0",
+    "nvidia-cublas": "13.1.1.3",
+    "nvidia-nccl-cu13": "2.30.7"
+  },
+  "python": "3.13.18",
+  "gpu_before": "NVIDIA L4, 580.82.07, 0 MiB, 23034 MiB, 0 %",
+  "startup_ready": true,
+  "startup_elapsed_s": 94.0,
+  "gpu_after_startup": "NVIDIA L4, 580.82.07, 21120 MiB, 23034 MiB, 0 %",
+  "models_status": 200,
+  "models": [
+    "Qwen/Qwen2.5-0.5B-Instruct"
+  ],
+  "auth_checks": {
+    "unauthenticated_status": 401,
+    "invalid_bearer_status": 401
+  },
+  "sse_smoke": {
+    "stream": {
+      "request_id": "colab-036-sse-01",
+      "status": 200,
+      "chunks": 20,
+      "saw_done": true,
+      "cancelled_early": false,
+      "ttft_s": 0.361,
+      "elapsed_s": 0.453,
+      "mid_stream_metrics": null
+    },
+    "gen_tokens_delta": 21.0
+  },
+  "cancel_and_reuse": {
+    "baseline_metrics": {
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_cache_perc": 0.0,
+      "gen_tokens_total": 21.0,
+      "request_success_abort_total": 0.0
+    },
+    "cancel_stream": {
+      "request_id": "colab-036-cancel-01",
+      "status": 200,
+      "chunks": 8,
+      "saw_done": false,
+      "cancelled_early": true,
+      "ttft_s": 0.025,
+      "elapsed_s": 0.066,
+      "mid_stream_metrics": {
+        "running": 1.0,
+        "waiting": 0.0,
+        "kv_cache_perc": 3.783436116677752e-05,
+        "gen_tokens_total": 29.0,
+        "request_success_abort_total": 0.0
+      }
+    },
+    "post_cancel_t1s": {
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_cache_perc": 0.0,
+      "gen_tokens_total": 30.0,
+      "request_success_abort_total": 0.0
+    },
+    "post_cancel_t3s": {
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_cache_perc": 0.0,
+      "gen_tokens_total": 30.0,
+      "request_success_abort_total": 0.0
+    },
+    "post_cancel_t5s": {
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_cache_perc": 0.0,
+      "gen_tokens_total": 30.0,
+      "request_success_abort_total": 0.0
+    },
+    "tokens_delta_t3_to_t5": 0.0,
+    "worker_abort_log_lines": [
+      "(APIServer pid=3557) INFO 01-01 02:34:22 [launcher.py:220] Route: /inference/v1/abort_requests, Methods: POST (disabled)"
+    ],
+    "reuse_stream": {
+      "request_id": "colab-036-reuse-01",
+      "status": 200,
+      "chunks": 24,
+      "saw_done": true,
+      "cancelled_early": false,
+      "ttft_s": 0.026,
+      "elapsed_s": 0.133,
+      "mid_stream_metrics": null
+    }
+  },
+  "gpu_after_stop": "NVIDIA L4, 580.82.07, 0 MiB, 23034 MiB, 100 %",
+  "runtime_cleanup": "deleted via delete_runtime; verified 0 active runtimes"
+}

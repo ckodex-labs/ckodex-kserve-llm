@@ -1,0 +1,46 @@
+{
+  "operator_head_sha": "dec662daaad6e61c715ee13519eb38d46de850ae",
+  "dagger_stack_rev": "a83c62db0f63259be888605c26a1a5d24bbaf408",
+  "provenance": {
+    "image_ref": "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "oci_referrer_count": 0,
+    "cosign_signature_verified": false,
+    "attestation_verified": false,
+    "rekor_oidc_issuer": "https://token.actions.githubusercontent.com",
+    "rekor_source_repo": "ops-forgeai/ragaas"
+  },
+  "sbom": {
+    "subject_image_ref": "vllm/vllm-openai:v0.35.0@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "format": "CycloneDX",
+    "spec_version": "1.7",
+    "component_count": 18046,
+    "sbom_tools_score": 64,
+    "fixed_critical_count": 1,
+    "fixed_high_count": 27,
+    "unfixed_critical_count": 1,
+    "unfixed_high_count": 2
+  },
+  "gpu_qualification": {
+    "executed_on_native_linux_gpu": true,
+    "image_ref": "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "gateway_streaming_ok": false,
+    "auth_refusal_ok": false,
+    "worker_cancel_observed": false,
+    "worker_running_dropped_to_zero": false,
+    "worker_abort_counter_incremented": false,
+    "worker_tokens_stopped_advancing": false,
+    "capacity_reuse_ok": false,
+    "model_digest_recorded": true,
+    "driver_compatible": true
+  },
+  "rollback": {
+    "image_ref": "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e",
+    "gateway_verified": false,
+    "auth_refusal_verified": false,
+    "streaming_verified": false
+  },
+  "grpc_cutover_requested": false,
+  "grpc_qualified": false,
+  "two_node_ray_nccl_separate": true,
+  "pr65_kept_separate": true
+}

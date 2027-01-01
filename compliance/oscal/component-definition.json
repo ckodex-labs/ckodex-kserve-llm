@@ -1,0 +1,156 @@
+{
+  "component-definition": {
+    "uuid": "281ff1d6-c1b7-515d-8c51-cfa25118cfe5",
+    "metadata": {
+      "title": "ckodex-kserve-llm Component Definition",
+      "last-modified": "2027-01-01T02:59:22Z",
+      "version": "v0.20.2-rc.1",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "System Owner"
+        },
+        {
+          "id": "assessor",
+          "title": "Automated Governance Assessor"
+        },
+        {
+          "id": "author",
+          "title": "Engineering Team"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "0251c71b-6ff8-5c37-8ce6-ee545b3783a9",
+          "type": "organization",
+          "name": "CKODEX Engineering",
+          "email-addresses": [
+            "security@ckodex.dev"
+          ]
+        }
+      ]
+    },
+    "components": [
+      {
+        "uuid": "4120fe91-bbfb-52f7-bb9c-6a0257a20f71",
+        "type": "software",
+        "title": "ckodex-kserve-llm",
+        "description": "Software repository ckodex-kserve-llm vv0.20.2-rc.1 governed by syft CycloneDX 1.7 SBOM and OSCAL 1.2.3.",
+        "purpose": "Implements repository functionality with supply-chain verification and compliance artifacts.",
+        "props": [
+          {
+            "name": "version",
+            "value": "v0.20.2-rc.1"
+          },
+          {
+            "name": "sbom-generator",
+            "value": "syft"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "f10a9c10-8762-5b23-aff5-8345e1847ee1",
+            "source": "urn:nist:sp800-53:rev5",
+            "description": "NIST SP 800-53 Rev. 5 controls enforced for ckodex-kserve-llm.",
+            "implemented-requirements": [
+              {
+                "uuid": "5ae30604-da05-5681-8024-409e20fbf9fb",
+                "control-id": "cm-3",
+                "description": "ckodex-kserve-llm enforces control cm-3 via syft CycloneDX 1.7 SBOM grading (sbom-tools 0.5.0) and OSCAL 1.2.3 gates."
+              },
+              {
+                "uuid": "fd98f03b-0d34-5c29-807e-b9d394090df3",
+                "control-id": "sa-11",
+                "description": "ckodex-kserve-llm enforces control sa-11 via syft CycloneDX 1.7 SBOM grading (sbom-tools 0.5.0) and OSCAL 1.2.3 gates."
+              },
+              {
+                "uuid": "cd499ba4-8151-57d0-82b6-1088f318b5ca",
+                "control-id": "sa-15",
+                "description": "ckodex-kserve-llm enforces control sa-15 via syft CycloneDX 1.7 SBOM grading (sbom-tools 0.5.0) and OSCAL 1.2.3 gates."
+              },
+              {
+                "uuid": "94dd33fa-19d9-523f-aa2b-306cf588edf5",
+                "control-id": "si-7",
+                "description": "ckodex-kserve-llm enforces control si-7 via syft CycloneDX 1.7 SBOM grading (sbom-tools 0.5.0) and OSCAL 1.2.3 gates."
+              },
+              {
+                "uuid": "bba15f41-e14c-50e6-8672-ad34a8dacfc4",
+                "control-id": "sc-13",
+                "description": "ckodex-kserve-llm enforces control sc-13 via syft CycloneDX 1.7 SBOM grading (sbom-tools 0.5.0) and OSCAL 1.2.3 gates."
+              },
+              {
+                "uuid": "a44fbaa2-adbe-56bc-a28a-48858c63599a",
+                "control-id": "ac-4",
+                "description": "ckodex-kserve-llm enforces control ac-4 via syft CycloneDX 1.7 SBOM grading (sbom-tools 0.5.0) and OSCAL 1.2.3 gates."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "a266ad09-f702-50eb-98c3-678b039d3955",
+          "title": "ckodex-kserve-llm CycloneDX 1.7 SBOM (syft, ML-DSA-87 signed)",
+          "description": "Authoritative syft-generated CycloneDX 1.7 SBOM signed with FIPS 204 ML-DSA-87 (JSF) and validated/graded with sbom-tools 0.5.0.",
+          "props": [
+            {
+              "name": "generator",
+              "value": "syft"
+            },
+            {
+              "name": "bom-format",
+              "value": "CycloneDX"
+            },
+            {
+              "name": "spec-version",
+              "value": "1.7"
+            },
+            {
+              "name": "sbom-tools-version",
+              "value": "0.5.0"
+            },
+            {
+              "name": "signature-algorithm",
+              "value": "ML-DSA-87"
+            },
+            {
+              "name": "signature-key-id",
+              "value": "sha384:460bd955e0af62284060b89ce316cd2a9770125407942014cfaac50b3e8a7416db03cd464c93ea8025a8e7c557b994ad"
+            },
+            {
+              "name": "component-count",
+              "value": "877"
+            },
+            {
+              "name": "quality-score",
+              "value": "89.21"
+            },
+            {
+              "name": "quality-grade",
+              "value": "B"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../sbom/ckodex-kserve-llm.cdx.json",
+              "media-type": "application/vnd.cyclonedx+json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-384",
+                  "value": "43d8e08cd408d77f8d71b7c97619158dc3d3c74408a2bc6662b1ca63ae5e418b1209dd4632562c134b2f8b1b8ff2710c"
+                },
+                {
+                  "algorithm": "SHA-256",
+                  "value": "604e47c6d496232435a0c6fbbdf5f37dc0eb8178528bdcbe3e01a867fca19cbf"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

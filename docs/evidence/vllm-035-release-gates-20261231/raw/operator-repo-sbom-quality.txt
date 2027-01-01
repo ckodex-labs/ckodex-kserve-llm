@@ -1,0 +1,48 @@
+SBOM Quality Report: ckodex-kserve-llm.cdx.json
+Profile: standard
+
+Overall Score: 89.2/100 (Grade: B)
+
+Category Scores:
+  Completeness:    99.1/100
+  Identifiers:     100.0/100
+  Licenses:        88.2/100
+  Vulnerabilities: N/A
+  Dependencies:    29.4/100
+
+Compliance (Standard): COMPLIANT (0 errors, 5 warnings)
+
+Detailed Metrics:
+  Total Components: 878
+  With Version:     100.0%
+  With PURL:        100.0%
+  With License:     97.5%
+  With Supplier:    100.0%
+  With Hashes:      98.1%
+
+  Identifier Quality:
+    Valid PURLs:    878
+    Valid CPEs:     857
+    Missing IDs:    0
+    Ecosystems:     cargo, generic, github, golang, npm
+
+  Dependency Graph:
+    Total Edges:    1416
+    Orphan Nodes:   0
+    Complexity:     59/100 (Moderate)
+      Volume: 0.32  Depth: 0.53  Fanout: 1.00  Cycles: 0.02  Fragmentation: 0.00
+
+Recommendations:
+  [P3] 1 dependency cycle(s) detected — review dependency graph (1 affected, +10.0 impact)
+  [P3] Replace NOASSERTION with actual license information (22 affected, +5.0 impact)
+
+sbomqs-Comparable Scores (sbomqs v2.1.2 score model, 0-10):
+  NTIA-minimum-elements  10.0/10
+  Semantic                9.9/10
+  Quality                 9.9/10
+  Sharing                10.0/10
+  Structural             10.0/10
+  avg_score               9.9/10  (sbomqs grade: A)
+  Recomputed per-feature from the SBOM with sbomqs' formulas — NOT the
+  0-100 score above divided by 10 (the scales are not convertible).
+  Full detail: --output sbomqs-json

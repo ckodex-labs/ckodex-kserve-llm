@@ -1,0 +1,17 @@
+[package]
+name = "ckodex-kserve-release-gate"
+version = "0.20.2-rc.1"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[features]
+default = []
+fips = ["dagger-client/fips", "libdagger-adapters/fips"]
+
+[dependencies]
+dagger-client = { git = "https://github.com/ckodex-labs/dagger-stack.git", rev = "a83c62db0f63259be888605c26a1a5d24bbaf408" }
+libdagger-domain = { git = "https://github.com/ckodex-labs/dagger-stack.git", rev = "a83c62db0f63259be888605c26a1a5d24bbaf408" }
+libdagger-adapters = { git = "https://github.com/ckodex-labs/dagger-stack.git", rev = "a83c62db0f63259be888605c26a1a5d24bbaf408" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"

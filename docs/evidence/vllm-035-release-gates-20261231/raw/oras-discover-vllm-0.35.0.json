@@ -1,0 +1,44 @@
+[
+  {
+    "reference": "docker.io/vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "mediaType": "application/vnd.docker.distribution.manifest.list.v2+json",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "size": 743,
+    "referrers": []
+  },
+  {
+    "reference": "docker.io/vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "digest": "sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "size": 8484,
+    "referrers": []
+  },
+  {
+    "reference": "docker.io/vllm/vllm-openai@sha256:4f8ede6850009b356bbc25ef0844dbde8fe2583d2b754968ce9776eb4b16e55b",
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "digest": "sha256:4f8ede6850009b356bbc25ef0844dbde8fe2583d2b754968ce9776eb4b16e55b",
+    "size": 8487,
+    "referrers": []
+  },
+  {
+    "reference": "docker.io/vllm/vllm-openai-cpu@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
+    "mediaType": "application/vnd.docker.distribution.manifest.list.v2+json",
+    "digest": "sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
+    "size": 772,
+    "referrers": []
+  },
+  {
+    "reference": "docker.io/vllm/vllm-openai-cpu@sha256:5af55dea0e78377c16e1c54d328e6a39134d62ea6c88374fd6bebe2918977a35",
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "digest": "sha256:5af55dea0e78377c16e1c54d328e6a39134d62ea6c88374fd6bebe2918977a35",
+    "size": 3882,
+    "referrers": []
+  },
+  {
+    "reference": "docker.io/vllm/vllm-openai-cpu@sha256:c3eb008c0ff31c675c057face076405c7a678fb29bb4fe27846c938b984c0511",
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "digest": "sha256:c3eb008c0ff31c675c057face076405c7a678fb29bb4fe27846c938b984c0511",
+    "size": 3882,
+    "referrers": []
+  }
+]

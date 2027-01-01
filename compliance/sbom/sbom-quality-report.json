@@ -5,17 +5,17 @@
     "ai_readiness_metrics": null,
     "auditability_metrics": {
       "components_with_advisories": 1,
-      "components_with_any_external_ref": 851,
-      "components_with_vcs": 851,
+      "components_with_any_external_ref": 856,
+      "components_with_vcs": 856,
       "components_with_website": 21,
       "has_security_contact": true,
       "has_vuln_disclosure_url": true
     },
     "completeness_metrics": {
-      "components_with_cpe": 97.53231048583984,
+      "components_with_cpe": 97.5467300415039,
       "components_with_description": 100.0,
-      "components_with_hashes": 98.00234985351562,
-      "components_with_licenses": 97.41480255126953,
+      "components_with_hashes": 98.01402282714844,
+      "components_with_licenses": 97.4299087524414,
       "components_with_purl": 100.0,
       "components_with_supplier": 100.0,
       "components_with_version": 100.0,
@@ -25,10 +25,10 @@
       "missing_hashes": 17,
       "missing_supplier": 0,
       "missing_version": 0,
-      "package_components": 851,
-      "total_components": 851
+      "package_components": 856,
+      "total_components": 856
     },
-    "completeness_score": 99.0546646118164,
+    "completeness_score": 99.06019592285156,
     "compliance": {
       "applicability": {
         "status": "applicable"
@@ -137,10 +137,10 @@
     },
     "cryptography_score": null,
     "dependency_metrics": {
-      "avg_depth": 3.1151585578918457,
+      "avg_depth": 3.1028037071228027,
       "complexity_factors": {
-        "cycle_ratio": 0.023501763120293617,
-        "dependency_volume": 0.32306593656539917,
+        "cycle_ratio": 0.023364486172795296,
+        "dependency_volume": 0.32259729504585266,
         "fanout_concentration": 1.0,
         "fragmentation": 0.0,
         "normalized_depth": 0.5333333611488342
@@ -151,30 +151,30 @@
       "graph_analysis_skipped": false,
       "island_count": 1,
       "max_depth": 8,
-      "max_out_degree": 326,
+      "max_out_degree": 331,
       "orphan_components": 0,
       "root_components": 1,
-      "software_complexity_index": 59.17131805419922,
-      "total_dependencies": 1389
+      "software_complexity_index": 59.18812561035156,
+      "total_dependencies": 1394
     },
-    "dependency_score": 30.52941131591797,
+    "dependency_score": 30.321636199951172,
     "grade": "B",
     "hash_quality_metrics": {
       "algorithm_distribution": {
-        "SHA-256": 329,
+        "SHA-256": 334,
         "SHA-384": 7,
         "SHA-512": 498
       },
-      "components_with_any_hash": 834,
-      "components_with_strong_hash": 834,
+      "components_with_any_hash": 839,
+      "components_with_strong_hash": 839,
       "components_with_weak_only": 0,
-      "total_hashes": 834,
-      "vendor_components_total": 851,
-      "vendor_components_with_hash": 834,
-      "vendor_components_with_strong_hash": 834
+      "total_hashes": 839,
+      "vendor_components_total": 856,
+      "vendor_components_with_hash": 839,
+      "vendor_components_with_strong_hash": 839
     },
     "identifier_metrics": {
-      "components_with_valid_id": 851,
+      "components_with_valid_id": 856,
       "ecosystems": [
         "cargo",
         "generic",
@@ -185,12 +185,12 @@
       "invalid_cpes": 0,
       "invalid_purls": 0,
       "missing_all_identifiers": 0,
-      "valid_cpes": 830,
-      "valid_purls": 851,
+      "valid_cpes": 835,
+      "valid_purls": 856,
       "with_swid": 0
     },
     "identifier_score": 100.0,
-    "integrity_score": 98.00234985351562,
+    "integrity_score": 98.01402282714844,
     "license_metrics": {
       "copyleft_license_ids": [
         "LGPL-3.0-or-later"
@@ -232,11 +232,11 @@
         "Unlicense",
         "Unlicense OR MIT"
       ],
-      "valid_spdx_expressions": 829,
+      "valid_spdx_expressions": 834,
       "with_concluded": 0,
-      "with_declared": 829
+      "with_declared": 834
     },
-    "license_score": 88.19036102294922,
+    "license_score": 88.20093536376953,
     "lifecycle_metrics": {
       "archived_components": 0,
       "deprecated_components": 0,
@@ -247,7 +247,7 @@
       "stale_components": 0
     },
     "lifecycle_score": null,
-    "overall_score": 89.31417846679688,
+    "overall_score": 89.29395294189453,
     "profile": "Standard",
     "provenance_metrics": {
       "citations_count": 0,

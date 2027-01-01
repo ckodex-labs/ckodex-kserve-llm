@@ -8,12 +8,12 @@ Category Scores:
   Identifiers:     100.0/100
   Licenses:        88.2/100
   Vulnerabilities: N/A
-  Dependencies:    30.5/100
+  Dependencies:    30.3/100
 
 Compliance (Standard): COMPLIANT (0 errors, 5 warnings)
 
 Detailed Metrics:
-  Total Components: 851
+  Total Components: 856
   With Version:     100.0%
   With PURL:        100.0%
   With License:     97.4%
@@ -21,13 +21,13 @@ Detailed Metrics:
   With Hashes:      98.0%
 
   Identifier Quality:
-    Valid PURLs:    851
-    Valid CPEs:     830
+    Valid PURLs:    856
+    Valid CPEs:     835
     Missing IDs:    0
     Ecosystems:     cargo, generic, github, golang, npm
 
   Dependency Graph:
-    Total Edges:    1389
+    Total Edges:    1394
     Orphan Nodes:   0
     Complexity:     59/100 (Moderate)
       Volume: 0.32  Depth: 0.53  Fanout: 1.00  Cycles: 0.02  Fragmentation: 0.00

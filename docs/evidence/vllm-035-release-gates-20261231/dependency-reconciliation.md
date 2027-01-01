@@ -21,7 +21,7 @@ This matrix reconciles direct and notable transitive dependencies against the ex
 |---|---|---:|---:|---:|---|
 | Root operator `go.mod` | `trivy fs` + `govulncheck` | 0 | 0 | 0 | `govulncheck ./...`: `No vulnerabilities found.` Upgraded `go.opentelemetry.io/otel*` to `v1.48.0`, `brotli v1.3.0`, `distribution/v3 v3.1.5`, `grpc v1.86.0`, `grpc-gateway/v2 v2.35.0`, `golang.org/x/*`, `prometheus/*`, `circl v1.6.5`, etc. |
 | `ci/dagger-rs/Cargo.lock` | `trivy fs` + `cargo update --dry-run` | 0 | 0 | 0 | Pinned to `ckodex-labs/dagger-stack` `a83c62db0f63259be888605c26a1a5d24bbaf408`; `0` compatible updates pending. |
-| `dagger/go.mod` | `trivy fs` | 0 | 0 | 0 | Upgraded `grpc-gateway/v2` to `v2.29.0` and `google.golang.org/grpc` to `v1.83.2`; `0` outdated indirects remaining. |
+| `dagger/go.mod` | `trivy fs` | 0 | 0 | 0 | Restored SDK requires, dropped 4 stale `v0.16.0` OTel replace pins, upgraded `github.com/dagger/otel-go` to `v1.47.0`, `go.opentelemetry.io/otel*` to `v1.48.0`, `grpc-gateway/v2` to `v2.35.0`, and `google.golang.org/grpc` to `v1.86.0` (cleared all 29 Trivy CVEs). |
 | `console/package-lock.json` | `trivy fs` | 0 | 0 | 0 | `0` CRITICAL, `0` HIGH, `0` MEDIUM in `trivy fs`. |
 | `console/` (`--omit=dev`) | `npm audit` | 0 | 0 | 0 | `found 0 vulnerabilities`. |
 | `console/` (all prod + dev) | `npm audit` | 0 | 0 | 0 | `found 0 vulnerabilities`. `npm run lint`, `npm test` (43/43), and `npm run build` passed. |
@@ -57,9 +57,11 @@ This matrix reconciles direct and notable transitive dependencies against the ex
 
 | Component | Current pin | Latest / fix version | License | Decision | Rationale | Evidence |
 |---|---|---|---|---|---|---|
-| Dagger engine (`dagger.json`) | `v0.21.9` (plus 4 OTel replace directives) | `v1.0.1` | Apache-2.0 | HOLD | Keep existing Go Dagger module unchanged pending full migration; side-by-side Rust SDK added in `ci/dagger-rs/` pinned to `dagger-stack` `a83c62d`. | `dagger.json`, `ci/dagger-rs/Cargo.lock` |
-| `github.com/grpc-ecosystem/grpc-gateway/v2` (indirect) | `v2.29.0` | fix `2.29.0` | BSD-3-Clause | UPGRADE (applied) | Fixed `CVE-2026-37236` (CRITICAL) in `dagger/go.mod`. All 4 OTel replace directives preserved; `go mod verify` passed. | `dagger/go.mod`, `raw/trivy-fs-fixed.json` |
-| `google.golang.org/grpc` (indirect) | `v1.83.2` | fix `1.83.2` | Apache-2.0 | UPGRADE (applied) | Fixed `CVE-2026-84304` and `CVE-2026-84445` (HIGH) in `dagger/go.mod`. All 4 OTel replace directives preserved; `go mod verify` passed. | `dagger/go.mod`, `raw/trivy-fs-fixed.json` |
+| Dagger engine (`dagger.json`) | `v0.21.9` | `v1.0.1` | Apache-2.0 | HOLD | Keep existing Go Dagger module engine pin pending full migration; side-by-side Rust SDK added in `ci/dagger-rs/` pinned to `dagger-stack` `a83c62d`. | `dagger.json`, `ci/dagger-rs/Cargo.lock` |
+| `github.com/dagger/otel-go` | `v1.47.0` | `v1.47.0` | Apache-2.0 | UPGRADE (applied) | Restored SDK requires dropped by earlier tidy without generated SDK code and removed 4 stale `v0.16.0` OTel replace directives that caused an import cycle with `otel v1.48.0`. | `dagger/go.mod`, `raw/trivy-fs-fixed.json` |
+| `go.opentelemetry.io/otel*` (module set) | `v1.48.0` | `v1.48.0` | Apache-2.0 | UPGRADE (applied) | Aligned with `otel-go v1.47.0` (including `exporters/otlp/otlptrace v1.48.0`), clearing all OTel MEDIUM CVEs in `dagger/go.mod`. | `dagger/go.mod`, `raw/trivy-fs-fixed.json` |
+| `github.com/grpc-ecosystem/grpc-gateway/v2` (indirect) | `v2.35.0` | fix `2.29.0` | BSD-3-Clause | UPGRADE (applied) | Fixed `CVE-2026-37236` (CRITICAL) in `dagger/go.mod`; `go mod verify` passed. | `dagger/go.mod`, `raw/trivy-fs-fixed.json` |
+| `google.golang.org/grpc` (indirect) | `v1.86.0` | fix `1.83.2` | Apache-2.0 | UPGRADE (applied) | Fixed `CVE-2026-84304`, `CVE-2026-84445` (HIGH), and `CVE-2026-84303` (MEDIUM) in `dagger/go.mod`; `go mod verify` passed. | `dagger/go.mod`, `raw/trivy-fs-fixed.json` |
 
 ### Console (`console/package.json`, `console/package-lock.json`, 0 prod CRITICAL/HIGH after fix)
 

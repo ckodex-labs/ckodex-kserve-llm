@@ -3,7 +3,7 @@
     "uuid": "2ff8166e-5d2d-5957-b201-20a58a4c9a16",
     "metadata": {
       "title": "ckodex-kserve-llm Assessment Plan",
-      "last-modified": "2027-01-01T02:34:30Z",
+      "last-modified": "2027-01-01T02:50:29Z",
       "version": "v0.20.2-rc.1",
       "oscal-version": "1.2.3",
       "roles": [
@@ -134,11 +134,11 @@
             },
             {
               "name": "component-count",
-              "value": "850"
+              "value": "855"
             },
             {
               "name": "quality-score",
-              "value": "89.31"
+              "value": "89.29"
             },
             {
               "name": "quality-grade",
@@ -152,11 +152,11 @@
               "hashes": [
                 {
                   "algorithm": "SHA-384",
-                  "value": "6db10e1a849b3822d445d884045cdb682479461bd5aa598b4615d227d83e64131f42e438e5a4ef26a1f769128d3a9062"
+                  "value": "b5276dd4209a224b80a11068019082f9fa935246a27a104fa86f696618e77386ed574749ecb335a1f55a818697e6401b"
                 },
                 {
                   "algorithm": "SHA-256",
-                  "value": "0153d73788592a68ae66040a6961e20c65e36d69c1bf5c2b2d960097e06541d7"
+                  "value": "93b372a2512659ded5ff4d06fdfe2ac11017f96c453c4b259004305d390d8e41"
                 }
               ]
             }

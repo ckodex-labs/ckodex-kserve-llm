@@ -172,7 +172,7 @@ func TestBuilder_Build_SelectsHardwareDefaultBeforeRuntimeFallback(t *testing.T)
 	service := newDefaultBuildService()
 	builder := &Builder{
 		Client:       fake.NewClientBuilder().Build(),
-		RuntimeImage: "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+		RuntimeImage: "vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
 	}
 
 	dep := builder.Build(context.Background(), service, 1, HardwareAppleSilicon, nil)
@@ -199,7 +199,7 @@ func TestBuilder_Build_PreservesExplicitRuntimeImageOnHardwareMismatch(t *testin
 	service.Spec.Template.Spec.Containers[0].Image = "registry.example/custom-vllm:v1"
 	builder := &Builder{
 		Client:       fake.NewClientBuilder().Build(),
-		RuntimeImage: "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+		RuntimeImage: "vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
 	}
 
 	dep := builder.Build(context.Background(), service, 1, HardwareAppleSilicon, nil)

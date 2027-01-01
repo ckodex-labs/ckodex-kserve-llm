@@ -8,9 +8,9 @@ Modifying operator defaults requires restarting the operator Deployment. Explici
 
 | Environment variable | Default value in v0.20.1 | Description |
 |---|---|---|
-| `CKODEX_RUNTIME_IMAGE` | `vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56` | Pinned default vLLM container image (PyTorch 2.14.0, CUDA 13.2.1) |
+| `CKODEX_RUNTIME_IMAGE` | `vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2` | Pinned default vLLM container image (PyTorch 2.14.0, CUDA 13.2.1) |
 | `CKODEX_CUSTOM_STORAGE_INITIALIZER_IMAGE` | `kserve/storage-initializer:v0.21.0@sha256:3a3a6a8053478c8d8d90f96fc5e54c1892c07784102dda70104374d4f89a3672` | Init container image for S3, GCS, and OCI model downloads |
-| `CKODEX_HUGGING_FACE_INITIALIZER_IMAGE` | `ghcr.io/ckodex-labs/ckodex-kserve-llm-huggingface-initializer:v0.20.1` | Initializer image for `hf://` model downloads with signature verification |
+| `CKODEX_HUGGING_FACE_INITIALIZER_IMAGE` | `ghcr.io/ckodex-labs/ckodex-kserve-llm-huggingface-initializer:v0.21.0-rc.1` | Initializer image for `hf://` model downloads with signature verification |
 | `CKODEX_VLLM_CPU_REQUEST` | `2` | Default CPU core request for vLLM and reranker workloads |
 | `CKODEX_VLLM_MEMORY_REQUEST` | `4Gi` | Default memory request for vLLM workloads |
 | `CKODEX_TERMINATION_GRACE_PERIOD_SECONDS` | `60` | Default termination grace period for graceful inference stream draining |

@@ -3,8 +3,8 @@
     "uuid": "7ea5dea2-d158-57af-9173-720cac5eda6d",
     "metadata": {
       "title": "ckodex-kserve-llm Plan of Action and Milestones (POA&M)",
-      "last-modified": "2027-01-01T02:59:22Z",
-      "version": "v0.20.2-rc.1",
+      "last-modified": "2027-01-01T04:16:01Z",
+      "version": "v0.21.0-rc.1",
       "oscal-version": "1.2.3",
       "roles": [
         {
@@ -90,11 +90,11 @@
               "hashes": [
                 {
                   "algorithm": "SHA-384",
-                  "value": "43d8e08cd408d77f8d71b7c97619158dc3d3c74408a2bc6662b1ca63ae5e418b1209dd4632562c134b2f8b1b8ff2710c"
+                  "value": "f9a82e44aec9d9d3021bea56e3e74f3992cbf9d422a8c109d55be782d53f23b88abf710a2b82b4f89463d5ef4efef8fb"
                 },
                 {
                   "algorithm": "SHA-256",
-                  "value": "604e47c6d496232435a0c6fbbdf5f37dc0eb8178528bdcbe3e01a867fca19cbf"
+                  "value": "d76f0c978161bbe1c5ce6ed2965256f6fcb7d572f23605b5605a304437a16d37"
                 }
               ]
             }

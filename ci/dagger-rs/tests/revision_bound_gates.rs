@@ -8,8 +8,8 @@ use std::thread;
 use ckodex_kserve_release_gate::{
     DAGGER_STACK_REV, EXPECTED_ABI_VERSION, EXPECTED_UPSTREAM_VLLM_REPO, GateDecision, GateInputs,
     OPERATOR_TARGET_REV, ProvenanceEvidence, QualificationEvidence, RollbackEvidence, SbomEvidence,
-    VLLM_033_ROLLBACK_CUDA, VLLM_035_CUDA_AMD64, VLLM_035_CUDA_INDEX, build_local_evidence_receipt,
-    build_release_gate_graph, evaluate_release_gates,
+    VLLM_033_ROLLBACK_CUDA, VLLM_035_CUDA_AMD64, VLLM_035_CUDA_INDEX, VLLM_036_CUDA_INDEX,
+    build_local_evidence_receipt, build_release_gate_graph, evaluate_release_gates,
 };
 use dagger_client::{CancelToken, CryptoProfile, DaggerClient, DaggerRuntime};
 
@@ -132,10 +132,10 @@ fn repo_pins_and_cargo_lock_match_exact_revisions() {
     let chart = fs::read_to_string(repo_root.join("charts/ckodex-kserve-llm-operator/values.yaml")).unwrap();
     let lock = fs::read_to_string(manifest_dir.join("Cargo.lock")).unwrap();
 
-    assert!(adapter.contains("sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"));
+    assert!(adapter.contains("sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2"));
     assert!(qual.contains("sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e"));
-    assert!(helm.contains(VLLM_035_CUDA_INDEX));
-    assert!(chart.contains(VLLM_035_CUDA_INDEX));
+    assert!(helm.contains(VLLM_036_CUDA_INDEX));
+    assert!(chart.contains(VLLM_036_CUDA_INDEX));
     assert!(lock.contains(DAGGER_STACK_REV));
 }
 

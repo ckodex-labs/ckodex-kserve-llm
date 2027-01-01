@@ -23,8 +23,8 @@ func TestVLLM035QualificationSample(t *testing.T) {
 	for _, tc := range []struct {
 		name, image, arg, fieldPath string
 	}{
-		{name: "tag only", image: "vllm/vllm-openai:v0.35.0", fieldPath: "spec.template.spec.containers[0].image"},
-		{name: "wrong digest", image: "vllm/vllm-openai:v0.35.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e", fieldPath: "spec.template.spec.containers[0].image"},
+		{name: "tag only", image: "vllm/vllm-openai:v0.36.0", fieldPath: "spec.template.spec.containers[0].image"},
+		{name: "wrong digest", image: "vllm/vllm-openai:v0.36.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e", fieldPath: "spec.template.spec.containers[0].image"},
 		{name: "removed flag", arg: "--disable-cascade-attn", fieldPath: "spec.template.spec.containers[0].args[0]"},
 		{name: "removed flag alias", arg: "--log_config_file=local.json", fieldPath: "spec.template.spec.containers[0].args[0]"},
 		{name: "removed indexer setting", arg: "--indexer-tp-shard-min-rows=10", fieldPath: "spec.template.spec.containers[0].args[0]"},

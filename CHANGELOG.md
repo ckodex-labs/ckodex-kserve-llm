@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-- Default CPU and CUDA serving to digest-pinned vLLM 0.35.0. Preserve explicit 0.33 rollback.
+## v0.21.0-rc.1 (pre-release) — 2026-12-31
+
+- Upgrade default CPU and CUDA serving images to digest-pinned vLLM `v0.36.0` (`sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2` CUDA, `sha256:f68ab4301af46098e1127e47b6d8349eb677b587fc5d9a3f67838d77159f9620` CPU), resolving both Critical CVEs in `v0.35.0` (`PyJWT 2.15.1`, `orjson` removed) as well as `cryptography` and `urllib3` High CVEs. Preserve explicit `v0.33.0` rollback.
+- Remediate repository transitive CVEs across root `go.mod` (`govulncheck`: 0 vulnerabilities), `dagger/go.mod` (`0` CRITICAL/HIGH while staying compatible with Dagger `v0.21.9`), `console/` (`npm audit`: 0 prod/dev vulnerabilities), and hashed Python initializer requirements.
+- Pin distroless runtime base images to immutable digests, align `golangci-lint` to `v2.15.0`, add side-by-side `ci/dagger-rs/`, and publish the verified CycloneDX 1.7 SBOM with the five-file OSCAL 1.2.3 compliance suite.
+- Document time-bounded pre-release accepted risk (unsigned upstream `v0.36.0` image and pending live `>= 8 GiB` Linux GPU Gateway qualification before GA) in [docs/releases/v0.21.0-rc.1-derogation.md](docs/releases/v0.21.0-rc.1-derogation.md).
 - Reject removed CLI flags on ordinary workloads. Review [native acceptance and rollback](docs/runbooks/vllm-v0.35-qualification.md) before upgrading.
 - Update Kubernetes, Gateway API, go-jose and compress. Scope console Undici overrides by major.
 

@@ -6,7 +6,7 @@
           "description": "The SBOM document this assessment examined. Every observation names it as a subject.",
           "document-ids": [
             {
-              "identifier": "urn:uuid:535235ab-fb96-4f1c-901f-5a7804ed4a0d"
+              "identifier": "urn:uuid:065f8330-b452-43fd-82b1-41ae877ef87e"
             }
           ],
           "props": [
@@ -17,7 +17,7 @@
             {
               "name": "sha256",
               "ns": "https://sbom.tools/ns/oscal",
-              "value": "93b372a2512659ded5ff4d06fdfe2ac11017f96c453c4b259004305d390d8e41"
+              "value": "604e47c6d496232435a0c6fbbdf5f37dc0eb8178528bdcbe3e01a867fca19cbf"
             },
             {
               "name": "format",
@@ -37,7 +37,7 @@
             {
               "name": "component-count",
               "ns": "https://sbom.tools/ns/oscal",
-              "value": "856"
+              "value": "878"
             },
             {
               "name": "duplicate-components",
@@ -60,14 +60,14 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "93b372a2512659ded5ff4d06fdfe2ac11017f96c453c4b259004305d390d8e41"
+                  "value": "604e47c6d496232435a0c6fbbdf5f37dc0eb8178528bdcbe3e01a867fca19cbf"
                 }
               ],
-              "href": "urn:uuid:535235ab-fb96-4f1c-901f-5a7804ed4a0d"
+              "href": "urn:uuid:065f8330-b452-43fd-82b1-41ae877ef87e"
             }
           ],
           "title": "ckodex-kserve-llm (CycloneDX 1.7 SBOM)",
-          "uuid": "39b445a6-3631-5477-a7a7-68ed83d8e0e7"
+          "uuid": "7f0c85e5-00af-574b-a143-bd968f46371d"
         }
       ]
     },
@@ -75,7 +75,7 @@
       "href": "urn:sbom-tools:assessment-plan:validation"
     },
     "metadata": {
-      "last-modified": "2027-01-01T02:50:29Z",
+      "last-modified": "2027-01-01T02:59:21Z",
       "oscal-version": "1.2.3",
       "title": "sbom-tools validation assessment results",
       "version": "0.5.0"
@@ -94,7 +94,7 @@
               "type": "objective-id"
             },
             "title": "CISA 2026 Minimum Elements compliance roll-up",
-            "uuid": "85f12391-683a-50f1-9c9e-63e8e9d0bfba"
+            "uuid": "1a1c027d-6dc4-54c1-9583-7ad2c7c07fc1"
           }
         ],
         "props": [
@@ -157,9 +157,9 @@
             }
           ]
         },
-        "start": "2027-01-01T02:50:29Z",
+        "start": "2027-01-01T02:59:21Z",
         "title": "sbom-tools validation assessment — CISA 2026 Minimum Elements",
-        "uuid": "ca00b12f-3c88-5b9c-8cfb-799b507ca286"
+        "uuid": "9bc97c87-45b2-5051-81c3-84c365523647"
       },
       {
         "description": "Validation results for NTIA Minimum Elements, derived only from the supplied SBOM.",
@@ -174,7 +174,7 @@
               "type": "objective-id"
             },
             "title": "NTIA Minimum Elements compliance roll-up",
-            "uuid": "ac01288e-c972-5c2f-82da-d368bdc48a91"
+            "uuid": "711f6cd5-ec89-5553-9a21-27b0712bbc1f"
           }
         ],
         "props": [
@@ -237,9 +237,9 @@
             }
           ]
         },
-        "start": "2027-01-01T02:50:29Z",
+        "start": "2027-01-01T02:59:21Z",
         "title": "sbom-tools validation assessment — NTIA Minimum Elements",
-        "uuid": "9013efa9-3661-5d01-a2c0-4391e1587140"
+        "uuid": "ddd2b05d-442d-5fd6-85bc-cff1a0ac6404"
       },
       {
         "description": "Validation results for NIST SSDF (SP 800-218), derived only from the supplied SBOM.",
@@ -254,7 +254,7 @@
               "type": "objective-id"
             },
             "title": "NIST SSDF (SP 800-218) compliance roll-up",
-            "uuid": "fcbd61a0-8d23-5e43-a2b5-e544f1c79fbc"
+            "uuid": "8d172a6f-66e4-564b-8441-3ccf0aadcbff"
           }
         ],
         "props": [
@@ -317,11 +317,11 @@
             }
           ]
         },
-        "start": "2027-01-01T02:50:29Z",
+        "start": "2027-01-01T02:59:21Z",
         "title": "sbom-tools validation assessment — NIST SSDF (SP 800-218)",
-        "uuid": "a646edad-35e6-5a50-b9eb-e5ee6f8a4523"
+        "uuid": "17045c6e-62e1-52ee-a10a-30b22693176b"
       }
     ],
-    "uuid": "c4ba11ec-6424-5317-99ca-472f33f26681"
+    "uuid": "e1df4889-cd43-50d6-a57c-759b38d12637"
   }
 }

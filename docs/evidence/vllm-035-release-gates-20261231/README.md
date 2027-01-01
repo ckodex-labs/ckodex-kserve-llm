@@ -50,7 +50,7 @@ Modified on branch `release/vllm-035-gates` based on `dec662d`:
 - [gate-inputs.json](gate-inputs.json) and [rust-dagger-release-evidence.json](rust-dagger-release-evidence.json): revision-bound CLI input and signed `LOCAL_DEV_ATTESTATION` (`ML-DSA-87` + SHA-384 Merkle) output.
 - [independent-review.md](independent-review.md): fresh-context independent review audit.
 - `raw/`: raw manifests, `oras discover`, `cosign` rejections, decoded Rekor certs, `trivy fs`, `npm audit`, `sbom-tools` reports, `serving-sbom-trivy-summary.json`, `vllm-0.36.0-in-image-audit.json`, `colab-l4-vllm-0.36.0-baseline.json`, and `linux-dev-gpu-attempt.txt`.
-- `compliance/` (repository root): `ckx-compliance-bom` CycloneDX 1.7 SBOM (`89.3/100` Grade `B`, `ML-DSA-87` signed, `0` errors across Standard, CISA 2026, NTIA, and NIST SSDF, `sbomqs 9.9/10` Grade `A`) and all 5 OSCAL `1.2.3` artifacts (`component-definition.json`, `system-security-plan.json`, `assessment-plan.json`, `sbom-assessment-results.json`, `plan-of-action-and-milestones.json`), verified by `ckx-compliance-bom --check-only --min-score 80`.
+- `compliance/` (repository root): `ckx-compliance-bom` CycloneDX 1.7 SBOM (`89.2/100` Grade `B`, `ML-DSA-87` signed, `0` errors across Standard, CISA 2026, NTIA, and NIST SSDF, `sbomqs 9.9/10` Grade `A`) and all 5 OSCAL `1.2.3` artifacts (`component-definition.json`, `system-security-plan.json`, `assessment-plan.json`, `sbom-assessment-results.json`, `plan-of-action-and-milestones.json`), verified by `ckx-compliance-bom --check-only --min-score 80`.
 
 ## Prioritized path to unblock
 

@@ -3,8 +3,8 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2cf27-7aa8-7c7b-bfb0-e41927aafad8",
-  "CreatedAt": "2026-12-31T21:50:00.74482-05:00",
+  "ReportID": "01a2cf2f-a5c5-75d8-9569-1c0e35eff83f",
+  "CreatedAt": "2026-12-31T21:58:56.069384-05:00",
   "ArtifactName": "<repo-root>",
   "ArtifactType": "filesystem",
   "Results": [
@@ -13942,17 +13942,17 @@
           "Name": "dagger/ckodex-operator",
           "Identifier": {
             "PURL": "pkg:golang/dagger/ckodex-operator",
-            "UID": "c83f8a62bdadb00f"
+            "UID": "6d0ea3361af1d4fb"
           },
           "Relationship": "root",
           "DependsOn": [
             "github.com/Khan/genqlient@v0.8.1",
-            "github.com/dagger/otel-go@v1.47.0",
+            "github.com/dagger/otel-go@v1.43.0",
             "github.com/dagger/querybuilder@v0.0.0-20260402040506-574a5e81cb59",
             "github.com/vektah/gqlparser/v2@v2.5.36",
-            "go.opentelemetry.io/otel/sdk@v1.48.0",
-            "go.opentelemetry.io/otel/trace@v1.48.0",
-            "go.opentelemetry.io/otel@v1.48.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0",
+            "go.opentelemetry.io/otel@v1.46.0",
             "golang.org/x/sync@v0.25.0"
           ],
           "AnalyzedBy": "gomod"
@@ -13983,34 +13983,38 @@
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "github.com/dagger/otel-go@v1.47.0",
+          "ID": "github.com/dagger/otel-go@v1.43.0",
           "Name": "github.com/dagger/otel-go",
           "Identifier": {
-            "PURL": "pkg:golang/github.com/dagger/otel-go@v1.47.0",
-            "UID": "a1081481d17bc077"
+            "PURL": "pkg:golang/github.com/dagger/otel-go@v1.43.0",
+            "UID": "e1b0ec3fffe9b723"
           },
-          "Version": "v1.47.0",
+          "Version": "v1.43.0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Relationship": "direct",
           "DependsOn": [
-            "go.opentelemetry.io/otel@v1.48.0",
-            "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.48.0",
-            "go.opentelemetry.io/otel/log@v1.48.0",
-            "go.opentelemetry.io/otel/metric@v1.48.0",
-            "go.opentelemetry.io/otel/sdk@v1.48.0",
-            "go.opentelemetry.io/otel/sdk/log@v1.48.0",
-            "go.opentelemetry.io/otel/sdk/metric@v1.48.0",
-            "go.opentelemetry.io/otel/trace@v1.48.0",
-            "go.opentelemetry.io/proto/otlp@v1.11.0",
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.16.0",
+            "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@v0.16.0",
+            "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@v1.41.0",
+            "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@v1.43.0",
+            "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.41.0",
+            "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.43.0",
+            "go.opentelemetry.io/otel/log@v0.16.0",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/log@v0.16.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0",
+            "go.opentelemetry.io/proto/otlp@v1.10.0",
             "golang.org/x/sync@v0.25.0",
-            "google.golang.org/grpc@v1.86.0",
-            "google.golang.org/protobuf@v1.36.12"
+            "google.golang.org/grpc@v1.83.2"
           ],
           "Digests": [
             {
-              "Digest": "sha256:e949168dadb0da1341394096dd0afff403d1bc60d65fd2377b7fe7d92e8adf4b",
+              "Digest": "sha256:0180a701a9969b1b52c628163d3802fbc116aa258f7036447a087ccb4e60749f",
               "Source": "go-module-h1"
             }
           ],
@@ -14062,13 +14066,13 @@
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/otel@v1.48.0",
+          "ID": "go.opentelemetry.io/otel@v1.46.0",
           "Name": "go.opentelemetry.io/otel",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/otel@v1.48.0",
-            "UID": "a3b8a63e2d2d1042"
+            "PURL": "pkg:golang/go.opentelemetry.io/otel@v1.46.0",
+            "UID": "c8b1520b28cd5737"
           },
-          "Version": "v1.48.0",
+          "Version": "v1.46.0",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
@@ -14078,27 +14082,26 @@
             "github.com/cespare/xxhash/v2@v2.3.0",
             "github.com/go-logr/logr@v1.4.4",
             "github.com/go-logr/stdr@v1.2.2",
-            "go.opentelemetry.io/auto/sdk@v1.2.2",
-            "go.opentelemetry.io/otel/log@v1.48.0",
-            "go.opentelemetry.io/otel/metric@v1.48.0",
-            "go.opentelemetry.io/otel/trace@v1.48.0"
+            "go.opentelemetry.io/auto/sdk@v1.2.1",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0"
           ],
           "Digests": [
             {
-              "Digest": "sha256:f81fa9f49d8cb7c8cd1736d075d43306de5d7302338d8655791135a4f69323a6",
+              "Digest": "sha256:147b79fc20f25718bff08335087ed513fad182ade42c76b69924d530ef005b27",
               "Source": "go-module-h1"
             }
           ],
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/otel/sdk@v1.48.0",
+          "ID": "go.opentelemetry.io/otel/sdk@v1.46.0",
           "Name": "go.opentelemetry.io/otel/sdk",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.48.0",
-            "UID": "86b9c4218e81e228"
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.46.0",
+            "UID": "b4779ea3e1e2dd"
           },
-          "Version": "v1.48.0",
+          "Version": "v1.46.0",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
@@ -14107,39 +14110,39 @@
           "DependsOn": [
             "github.com/go-logr/logr@v1.4.4",
             "github.com/google/uuid@v1.6.0",
-            "go.opentelemetry.io/otel@v1.48.0",
-            "go.opentelemetry.io/otel/metric@v1.48.0",
-            "go.opentelemetry.io/otel/sdk/metric@v1.48.0",
-            "go.opentelemetry.io/otel/trace@v1.48.0",
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0",
             "golang.org/x/sys@v0.50.0"
           ],
           "Digests": [
             {
-              "Digest": "sha256:aa5b03081d311c6d85a7431194f008a0afc8eda30a28924909b2df63b53bb902",
+              "Digest": "sha256:87908d4108c46ee41763f25f66d82dde2ec75455776873ced8e0303b679360f2",
               "Source": "go-module-h1"
             }
           ],
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/otel/trace@v1.48.0",
+          "ID": "go.opentelemetry.io/otel/trace@v1.46.0",
           "Name": "go.opentelemetry.io/otel/trace",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/otel/trace@v1.48.0",
-            "UID": "8b34b3db8520868a"
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/trace@v1.46.0",
+            "UID": "121f3495fad03a16"
           },
-          "Version": "v1.48.0",
+          "Version": "v1.46.0",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Relationship": "direct",
           "DependsOn": [
-            "go.opentelemetry.io/otel@v1.48.0"
+            "go.opentelemetry.io/otel@v1.46.0"
           ],
           "Digests": [
             {
-              "Digest": "sha256:8877cd68711b184b91f8a6c423d039dcf3b3eb9a2a64de04b7e41c4666b68869",
+              "Digest": "sha256:3942f2edc71d26766d27450360538819a0a6896cc9f158b61bf46cbbad2ab357",
               "Source": "go-module-h1"
             }
           ],
@@ -14170,7 +14173,7 @@
           "Name": "github.com/99designs/gqlgen",
           "Identifier": {
             "PURL": "pkg:golang/github.com/99designs/gqlgen@v0.17.89",
-            "UID": "e24077435fd40cd5"
+            "UID": "f9aa74b5107bcba3"
           },
           "Version": "v0.17.89",
           "Licenses": [
@@ -14183,11 +14186,33 @@
             "github.com/sosodev/duration@v1.4.0",
             "github.com/vektah/gqlparser/v2@v2.5.36",
             "golang.org/x/sync@v0.25.0",
-            "google.golang.org/protobuf@v1.36.12"
+            "golang.org/x/text@v0.44.0",
+            "google.golang.org/protobuf@v1.36.11"
           ],
           "Digests": [
             {
               "Digest": "sha256:2b311cc4f88c810a0cc379bf13ce5ab54107c99cadd0f6c07e53226b92b0f33f",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/cenkalti/backoff/v5@v5.0.3",
+          "Name": "github.com/cenkalti/backoff/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/cenkalti/backoff/v5@v5.0.3",
+            "UID": "d002aff576b89792"
+          },
+          "Version": "v5.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:64df8831aef9dca7d7e6177cbd568c8b18e7a91677cbc0ae24a44a8f5c5cb123",
               "Source": "go-module-h1"
             }
           ],
@@ -14281,25 +14306,30 @@
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "github.com/grpc-ecosystem/grpc-gateway/v2@v2.35.0",
+          "ID": "github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0",
           "Name": "github.com/grpc-ecosystem/grpc-gateway/v2",
           "Identifier": {
-            "PURL": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.35.0",
-            "UID": "a5782c8755c86ba2"
+            "PURL": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0",
+            "UID": "7a4fa9522c90c6f6"
           },
-          "Version": "v2.35.0",
+          "Version": "v2.30.0",
           "Licenses": [
             "BSD-3-Clause"
           ],
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "google.golang.org/grpc@v1.86.0",
-            "google.golang.org/protobuf@v1.36.12"
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "golang.org/x/text@v0.44.0",
+            "google.golang.org/genproto/googleapis/api@v0.0.0-20260803160001-6ac0973c030d",
+            "google.golang.org/genproto/googleapis/rpc@v0.0.0-20260803160001-6ac0973c030d",
+            "google.golang.org/grpc@v1.83.2",
+            "google.golang.org/protobuf@v1.36.11"
           ],
           "Digests": [
             {
-              "Digest": "sha256:6fc7342064578353a507e0c1084a28e96fa9ee847c5f27793181bb94ea2bbc9f",
+              "Digest": "sha256:fd39e971bd84d0fcffb4df6cddb7c463643c78f0845fd8ae4be727794c27727c",
               "Source": "go-module-h1"
             }
           ],
@@ -14327,38 +14357,172 @@
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/auto/sdk@v1.2.2",
+          "ID": "go.opentelemetry.io/auto/sdk@v1.2.1",
           "Name": "go.opentelemetry.io/auto/sdk",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.2",
-            "UID": "116b8174a537b312"
+            "PURL": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.1",
+            "UID": "3cfe7d7a76292def"
           },
-          "Version": "v1.2.2",
+          "Version": "v1.2.1",
           "Licenses": [
             "Apache-2.0"
           ],
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "go.opentelemetry.io/otel@v1.48.0",
-            "go.opentelemetry.io/otel/trace@v1.48.0"
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0"
           ],
           "Digests": [
             {
-              "Digest": "sha256:12b367ecd5b6b7517d08504b6fd8b23ccc8b45b704774ee5e66fd2b427bd0041",
+              "Digest": "sha256:8d7b272782e69ea775d64c24055d8b80ba053192a2cdb0a2e5f359fe2a5a67ae",
               "Source": "go-module-h1"
             }
           ],
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.48.0",
+          "ID": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.16.0",
+          "Name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.16.0",
+            "UID": "1b4a38cdc6d82a04"
+          },
+          "Version": "v0.16.0",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/cenkalti/backoff/v5@v5.0.3",
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/log@v0.16.0",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/log@v0.16.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0",
+            "go.opentelemetry.io/proto/otlp@v1.10.0",
+            "google.golang.org/genproto/googleapis/rpc@v0.0.0-20260803160001-6ac0973c030d",
+            "google.golang.org/grpc@v1.83.2",
+            "google.golang.org/protobuf@v1.36.11"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:65583e9025f177d2ed01a40d281c40bc9e4da4c7fb2e9bc4af830866a6f44cc4",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@v0.16.0",
+          "Name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@v0.16.0",
+            "UID": "1e805a30797ad09e"
+          },
+          "Version": "v0.16.0",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/cenkalti/backoff/v5@v5.0.3",
+            "github.com/go-logr/logr@v1.4.4",
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/log@v0.16.0",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/log@v0.16.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0",
+            "go.opentelemetry.io/proto/otlp@v1.10.0",
+            "google.golang.org/protobuf@v1.36.11"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:763af1bc3c407b8e26254aca6ad6946ce8422a147717c402c96b9c3b5ea14d0b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@v1.41.0",
+          "Name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@v1.41.0",
+            "UID": "31a74214f73cdbe8"
+          },
+          "Version": "v1.41.0",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/cenkalti/backoff/v5@v5.0.3",
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/proto/otlp@v1.10.0",
+            "google.golang.org/genproto/googleapis/rpc@v0.0.0-20260803160001-6ac0973c030d",
+            "google.golang.org/grpc@v1.83.2",
+            "google.golang.org/protobuf@v1.36.11"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:54edc12fa3995d1435c9073c5ba1157c9cc835e277e419221f1e0c61fa107f8e",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@v1.43.0",
+          "Name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@v1.43.0",
+            "UID": "44300c4761621af"
+          },
+          "Version": "v1.43.0",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/cenkalti/backoff/v5@v5.0.3",
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/proto/otlp@v1.10.0",
+            "google.golang.org/grpc@v1.83.2",
+            "google.golang.org/protobuf@v1.36.11"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:c352bea422683e94227ee569b0a6a651d9fd534cccdf15338953aab0692c52b6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.43.0",
           "Name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.48.0",
-            "UID": "8a793812940f4db5"
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.43.0",
+            "UID": "2aae9220b6caa08f"
           },
-          "Version": "v1.48.0",
+          "Version": "v1.43.0",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
@@ -14366,29 +14530,98 @@
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "github.com/go-logr/logr@v1.4.4",
-            "go.opentelemetry.io/otel@v1.48.0",
-            "go.opentelemetry.io/otel/sdk@v1.48.0",
-            "go.opentelemetry.io/otel/trace@v1.48.0",
-            "go.opentelemetry.io/proto/otlp@v1.11.0",
-            "google.golang.org/protobuf@v1.36.12"
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0",
+            "go.opentelemetry.io/proto/otlp@v1.10.0",
+            "google.golang.org/protobuf@v1.36.11"
           ],
           "Digests": [
             {
-              "Digest": "sha256:0ae5cb5f427c4eba2467a0b55e6058949810cd5976193b4c718e63136dedfe18",
+              "Digest": "sha256:f3c638b360bca13ba2d4b18ce9b4d6930d0808670e2c2008e65eb3b03d63db49",
               "Source": "go-module-h1"
             }
           ],
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/otel/log@v1.48.0",
+          "ID": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.41.0",
+          "Name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.41.0",
+            "UID": "f0f54955a3bb854a"
+          },
+          "Version": "v1.41.0",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/cenkalti/backoff/v5@v5.0.3",
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.43.0",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0",
+            "go.opentelemetry.io/proto/otlp@v1.10.0",
+            "google.golang.org/genproto/googleapis/rpc@v0.0.0-20260803160001-6ac0973c030d",
+            "google.golang.org/grpc@v1.83.2",
+            "google.golang.org/protobuf@v1.36.11"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:9aafd071fdbc4d6cfbd7d944dff84c0782a4c83b8b248be026714671dd241142",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.43.0",
+          "Name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.43.0",
+            "UID": "7a735329b9873239"
+          },
+          "Version": "v1.43.0",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/cenkalti/backoff/v5@v5.0.3",
+            "github.com/go-logr/logr@v1.4.4",
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.43.0",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0",
+            "go.opentelemetry.io/proto/otlp@v1.10.0",
+            "google.golang.org/grpc@v1.83.2",
+            "google.golang.org/protobuf@v1.36.11"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:de26492a5099b9fc91ccfce542150859599f96dad7b86c9f8d112018fdd45237",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel/log@v0.16.0",
           "Name": "go.opentelemetry.io/otel/log",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/otel/log@v1.48.0",
-            "UID": "989442675eaa7ab3"
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/log@v0.16.0",
+            "UID": "659aa34627131269"
           },
-          "Version": "v1.48.0",
+          "Version": "v0.16.0",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
@@ -14396,24 +14629,25 @@
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "go.opentelemetry.io/otel@v1.48.0"
+            "github.com/go-logr/logr@v1.4.4",
+            "go.opentelemetry.io/otel@v1.46.0"
           ],
           "Digests": [
             {
-              "Digest": "sha256:12777b91f1e34ce4fb9b6690c5ab08797ca4d375641a36bc38bcbfcf5d43ccec",
+              "Digest": "sha256:0deb813ea0a2ea9430b422b4a4ee1fbcc079781abab0dc449ee4ecf3ca63b0de",
               "Source": "go-module-h1"
             }
           ],
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/otel/metric@v1.48.0",
+          "ID": "go.opentelemetry.io/otel/metric@v1.46.0",
           "Name": "go.opentelemetry.io/otel/metric",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/otel/metric@v1.48.0",
-            "UID": "adf4a8dff9f6690e"
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/metric@v1.46.0",
+            "UID": "1f5c97fd5331eae6"
           },
-          "Version": "v1.48.0",
+          "Version": "v1.46.0",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
@@ -14421,24 +14655,24 @@
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "go.opentelemetry.io/otel@v1.48.0"
+            "go.opentelemetry.io/otel@v1.46.0"
           ],
           "Digests": [
             {
-              "Digest": "sha256:727136c47dfdfc0cd92f0b82b3967c7f4cbdda476c92e033db971253eb425e20",
+              "Digest": "sha256:c819e45ef815ec05c520b65ce4ae8865efc2045177392ec127ca2febf963d0af",
               "Source": "go-module-h1"
             }
           ],
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/otel/sdk/log@v1.48.0",
+          "ID": "go.opentelemetry.io/otel/sdk/log@v0.16.0",
           "Name": "go.opentelemetry.io/otel/sdk/log",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/otel/sdk/log@v1.48.0",
-            "UID": "b3c41d2128028f7f"
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/sdk/log@v0.16.0",
+            "UID": "4e8019e8de35b1ea"
           },
-          "Version": "v1.48.0",
+          "Version": "v0.16.0",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
@@ -14448,29 +14682,29 @@
           "DependsOn": [
             "github.com/go-logr/logr@v1.4.4",
             "github.com/go-logr/stdr@v1.2.2",
-            "go.opentelemetry.io/otel@v1.48.0",
-            "go.opentelemetry.io/otel/log@v1.48.0",
-            "go.opentelemetry.io/otel/metric@v1.48.0",
-            "go.opentelemetry.io/otel/sdk@v1.48.0",
-            "go.opentelemetry.io/otel/sdk/metric@v1.48.0",
-            "go.opentelemetry.io/otel/trace@v1.48.0"
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/log@v0.16.0",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0"
           ],
           "Digests": [
             {
-              "Digest": "sha256:b19b6850a7a385cf1a1af370d71a7103cd573f938fef008c1c72a76e9a3b2e8e",
+              "Digest": "sha256:7bf6f86dd950c02e5f9c6b46ddd95752b34e9cfedcf182d54a949f1012244e72",
               "Source": "go-module-h1"
             }
           ],
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/otel/sdk/metric@v1.48.0",
+          "ID": "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
           "Name": "go.opentelemetry.io/otel/sdk/metric",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@v1.48.0",
-            "UID": "413e2b88ef6dc80"
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "UID": "7f939e84e060a796"
           },
-          "Version": "v1.48.0",
+          "Version": "v1.46.0",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
@@ -14480,40 +14714,40 @@
           "DependsOn": [
             "github.com/go-logr/logr@v1.4.4",
             "github.com/go-logr/stdr@v1.2.2",
-            "go.opentelemetry.io/otel@v1.48.0",
-            "go.opentelemetry.io/otel/metric@v1.48.0",
-            "go.opentelemetry.io/otel/sdk@v1.48.0",
-            "go.opentelemetry.io/otel/trace@v1.48.0"
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0"
           ],
           "Digests": [
             {
-              "Digest": "sha256:ceeedc0d5f04f8cfd93121ee1b8c57a7e9897abcc967d1af77d3d5ab33cf6b8b",
+              "Digest": "sha256:d29899dba106e1105f79b6f68e10c7e84442607a1559db9cde42e03c2c129d21",
               "Source": "go-module-h1"
             }
           ],
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "go.opentelemetry.io/proto/otlp@v1.11.0",
+          "ID": "go.opentelemetry.io/proto/otlp@v1.10.0",
           "Name": "go.opentelemetry.io/proto/otlp",
           "Identifier": {
-            "PURL": "pkg:golang/go.opentelemetry.io/proto/otlp@v1.11.0",
-            "UID": "f5302debeea48b0c"
+            "PURL": "pkg:golang/go.opentelemetry.io/proto/otlp@v1.10.0",
+            "UID": "d8710cced5d5ad0e"
           },
-          "Version": "v1.11.0",
+          "Version": "v1.10.0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "github.com/grpc-ecosystem/grpc-gateway/v2@v2.35.0",
-            "google.golang.org/grpc@v1.86.0",
-            "google.golang.org/protobuf@v1.36.12"
+            "github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0",
+            "google.golang.org/grpc@v1.83.2",
+            "google.golang.org/protobuf@v1.36.11"
           ],
           "Digests": [
             {
-              "Digest": "sha256:e6bad8b34624ca3e74b1d53f254d31f1eb54f8bb9b5d66fe8040fa4db11d3089",
+              "Digest": "sha256:210456813e6cace0987e25a7a6a518cfd09599b3bc6c598a730631a6e0922f68",
               "Source": "go-module-h1"
             }
           ],
@@ -14524,7 +14758,7 @@
           "Name": "golang.org/x/net",
           "Identifier": {
             "PURL": "pkg:golang/golang.org/x/net@v0.64.0",
-            "UID": "31477c9c486a992e"
+            "UID": "9da6058f24207662"
           },
           "Version": "v0.64.0",
           "Licenses": [
@@ -14533,7 +14767,8 @@
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "golang.org/x/sys@v0.50.0"
+            "golang.org/x/sys@v0.50.0",
+            "golang.org/x/text@v0.44.0"
           ],
           "Digests": [
             {
@@ -14565,13 +14800,84 @@
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "google.golang.org/grpc@v1.86.0",
+          "ID": "golang.org/x/text@v0.44.0",
+          "Name": "golang.org/x/text",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/text@v0.44.0",
+            "UID": "a6c92e2aa53739a3"
+          },
+          "Version": "v0.44.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:608b5da7f9903469ec9ab82971d039c90ddb9d1c427e8fd38ff881c865bd186a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "google.golang.org/genproto/googleapis/api@v0.0.0-20260803160001-6ac0973c030d",
+          "Name": "google.golang.org/genproto/googleapis/api",
+          "Identifier": {
+            "PURL": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20260803160001-6ac0973c030d",
+            "UID": "9cc6154194f65055"
+          },
+          "Version": "v0.0.0-20260803160001-6ac0973c030d",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "google.golang.org/genproto/googleapis/rpc@v0.0.0-20260803160001-6ac0973c030d",
+            "google.golang.org/grpc@v1.83.2",
+            "google.golang.org/protobuf@v1.36.11"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:15aad78bce341095921d84cddc44640036cf5a3977d3bf851ab036d8a0158e37",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "google.golang.org/genproto/googleapis/rpc@v0.0.0-20260803160001-6ac0973c030d",
+          "Name": "google.golang.org/genproto/googleapis/rpc",
+          "Identifier": {
+            "PURL": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20260803160001-6ac0973c030d",
+            "UID": "c09bda67b3d5192"
+          },
+          "Version": "v0.0.0-20260803160001-6ac0973c030d",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "google.golang.org/protobuf@v1.36.11"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:20be21747cdc52fda5fe0720f7cfd18f715bb44e9ac70aac94e5bc496d02f92d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "google.golang.org/grpc@v1.83.2",
           "Name": "google.golang.org/grpc",
           "Identifier": {
-            "PURL": "pkg:golang/google.golang.org/grpc@v1.86.0",
-            "UID": "98174e0b56d30658"
+            "PURL": "pkg:golang/google.golang.org/grpc@v1.83.2",
+            "UID": "f886b7ef0ab61fe3"
           },
-          "Version": "v1.86.0",
+          "Version": "v1.83.2",
           "Licenses": [
             "Apache-2.0"
           ],
@@ -14580,32 +14886,33 @@
           "DependsOn": [
             "github.com/cespare/xxhash/v2@v2.3.0",
             "github.com/google/uuid@v1.6.0",
-            "go.opentelemetry.io/otel@v1.48.0",
-            "go.opentelemetry.io/otel/metric@v1.48.0",
-            "go.opentelemetry.io/otel/sdk@v1.48.0",
-            "go.opentelemetry.io/otel/sdk/metric@v1.48.0",
-            "go.opentelemetry.io/otel/trace@v1.48.0",
+            "go.opentelemetry.io/otel@v1.46.0",
+            "go.opentelemetry.io/otel/metric@v1.46.0",
+            "go.opentelemetry.io/otel/sdk@v1.46.0",
+            "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+            "go.opentelemetry.io/otel/trace@v1.46.0",
             "golang.org/x/net@v0.64.0",
             "golang.org/x/sync@v0.25.0",
             "golang.org/x/sys@v0.50.0",
-            "google.golang.org/protobuf@v1.36.12"
+            "google.golang.org/genproto/googleapis/rpc@v0.0.0-20260803160001-6ac0973c030d",
+            "google.golang.org/protobuf@v1.36.11"
           ],
           "Digests": [
             {
-              "Digest": "sha256:e9f8d0d9d3fbd2bd6d044d21bbef49c13a894053380edc163ff9e1db5cadf7b9",
+              "Digest": "sha256:10c6a7791a264ce6c0d0153b23cbd7820ffbf2e139309f4cf01dfd117d96b1c5",
               "Source": "go-module-h1"
             }
           ],
           "AnalyzedBy": "gomod"
         },
         {
-          "ID": "google.golang.org/protobuf@v1.36.12",
+          "ID": "google.golang.org/protobuf@v1.36.11",
           "Name": "google.golang.org/protobuf",
           "Identifier": {
-            "PURL": "pkg:golang/google.golang.org/protobuf@v1.36.12",
-            "UID": "97616d61f31c2641"
+            "PURL": "pkg:golang/google.golang.org/protobuf@v1.36.11",
+            "UID": "3b8c962fc01c867e"
           },
-          "Version": "v1.36.12",
+          "Version": "v1.36.11",
           "Licenses": [
             "BSD-3-Clause"
           ],
@@ -14613,7 +14920,7 @@
           "Relationship": "indirect",
           "Digests": [
             {
-              "Digest": "sha256:a4938a0c33b279712b52ba028a11407792d0bb05c14a9567286ae3e68fdfc317",
+              "Digest": "sha256:7d5e99c21368703c812cad1d8fe7e0f1e92d7157a0041b84a25a5b4d0c813551",
               "Source": "go-module-h1"
             }
           ],

@@ -1,0 +1,244 @@
+{
+  "system-security-plan": {
+    "uuid": "781066a4-f26c-591f-9533-e28522c2df45",
+    "metadata": {
+      "title": "ckodex-kserve-llm System Security Plan",
+      "last-modified": "2027-01-01T02:34:30Z",
+      "version": "v0.20.2-rc.1",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "System Owner"
+        },
+        {
+          "id": "assessor",
+          "title": "Automated Governance Assessor"
+        },
+        {
+          "id": "author",
+          "title": "Engineering Team"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "0251c71b-6ff8-5c37-8ce6-ee545b3783a9",
+          "type": "organization",
+          "name": "CKODEX Engineering",
+          "email-addresses": [
+            "security@ckodex.dev"
+          ]
+        }
+      ]
+    },
+    "import-profile": {
+      "href": "urn:nist:sp800-53:rev5:moderate"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "identifier-type": "https://ietf.org/rfc/rfc4122",
+          "id": "188db9c5-ed56-501e-b906-6ca2216e2416"
+        }
+      ],
+      "system-name": "ckodex-kserve-llm",
+      "description": "Repository ckodex-kserve-llm with automated syft CycloneDX 1.7 SBOM grading and OSCAL 1.2.3 compliance maintenance.",
+      "security-sensitivity-level": "moderate",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "d5df8fb6-1e37-5f67-8e8e-b99c415a1aa8",
+            "title": "Supply Chain and Compliance Evidence",
+            "description": "syft-generated CycloneDX 1.7 SBOM, sbom-tools 0.5.0 quality report, and OSCAL 1.2.3 artifacts.",
+            "confidentiality-impact": {
+              "base": "fips-199-moderate"
+            },
+            "integrity-impact": {
+              "base": "fips-199-high"
+            },
+            "availability-impact": {
+              "base": "fips-199-moderate"
+            }
+          }
+        ]
+      },
+      "security-impact-level": {
+        "security-objective-confidentiality": "fips-199-moderate",
+        "security-objective-integrity": "fips-199-high",
+        "security-objective-availability": "fips-199-moderate"
+      },
+      "status": {
+        "state": "operational"
+      },
+      "authorization-boundary": {
+        "description": "Bounded by repository ckodex-kserve-llm source tree, dependency locks, and compliance artifacts."
+      }
+    },
+    "system-implementation": {
+      "users": [
+        {
+          "uuid": "6409e90c-23da-5247-a9fe-f66064967c7b",
+          "title": "Repository Maintainer",
+          "role-ids": [
+            "system-owner"
+          ],
+          "authorized-privileges": [
+            {
+              "title": "Generate and verify SBOM and OSCAL 1.2.3 artifacts",
+              "functions-performed": [
+                "scan-syft",
+                "grade-sbom",
+                "verify-oscal"
+              ]
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "uuid": "4120fe91-bbfb-52f7-bb9c-6a0257a20f71",
+          "type": "software",
+          "title": "ckodex-kserve-llm",
+          "description": "Repository ckodex-kserve-llm vv0.20.2-rc.1.",
+          "status": {
+            "state": "operational"
+          }
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "Automated supply-chain and compliance controls.",
+      "implemented-requirements": [
+        {
+          "uuid": "ff963878-0e74-59a4-88e6-db6f39f2f084",
+          "control-id": "cm-3",
+          "by-components": [
+            {
+              "component-uuid": "4120fe91-bbfb-52f7-bb9c-6a0257a20f71",
+              "uuid": "ffb66915-f522-561e-8c86-0ab095696b51",
+              "description": "Control cm-3 verified via ckx-compliance-bom (syft + sbom-tools 0.5.0 + OSCAL 1.2.3)."
+            }
+          ]
+        },
+        {
+          "uuid": "548f28b7-a60c-53e6-b053-c7f14242791c",
+          "control-id": "sa-11",
+          "by-components": [
+            {
+              "component-uuid": "4120fe91-bbfb-52f7-bb9c-6a0257a20f71",
+              "uuid": "651a3b78-1afa-5311-8e1a-b5745a02cdff",
+              "description": "Control sa-11 verified via ckx-compliance-bom (syft + sbom-tools 0.5.0 + OSCAL 1.2.3)."
+            }
+          ]
+        },
+        {
+          "uuid": "ccdc50d0-eec0-5642-879d-00e2bdcc2f0d",
+          "control-id": "sa-15",
+          "by-components": [
+            {
+              "component-uuid": "4120fe91-bbfb-52f7-bb9c-6a0257a20f71",
+              "uuid": "353daee8-b524-5047-b536-71d1d00981ff",
+              "description": "Control sa-15 verified via ckx-compliance-bom (syft + sbom-tools 0.5.0 + OSCAL 1.2.3)."
+            }
+          ]
+        },
+        {
+          "uuid": "724c8fbc-f0f5-5824-bba7-eb91a27f686d",
+          "control-id": "si-7",
+          "by-components": [
+            {
+              "component-uuid": "4120fe91-bbfb-52f7-bb9c-6a0257a20f71",
+              "uuid": "2a6fb936-29a8-5270-be6f-0a4d1ee8ffe8",
+              "description": "Control si-7 verified via ckx-compliance-bom (syft + sbom-tools 0.5.0 + OSCAL 1.2.3)."
+            }
+          ]
+        },
+        {
+          "uuid": "77062862-df16-51d7-90f7-4e5648f12e0a",
+          "control-id": "sc-13",
+          "by-components": [
+            {
+              "component-uuid": "4120fe91-bbfb-52f7-bb9c-6a0257a20f71",
+              "uuid": "cf22e46a-97e1-54be-bee9-b7e96bba82c8",
+              "description": "Control sc-13 verified via ckx-compliance-bom (syft + sbom-tools 0.5.0 + OSCAL 1.2.3)."
+            }
+          ]
+        },
+        {
+          "uuid": "5cb3669d-25ac-5003-9e3c-81ba6e221feb",
+          "control-id": "ac-4",
+          "by-components": [
+            {
+              "component-uuid": "4120fe91-bbfb-52f7-bb9c-6a0257a20f71",
+              "uuid": "3ecf6d11-b6f9-547c-92b6-cafa18de0cd9",
+              "description": "Control ac-4 verified via ckx-compliance-bom (syft + sbom-tools 0.5.0 + OSCAL 1.2.3)."
+            }
+          ]
+        }
+      ]
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "a266ad09-f702-50eb-98c3-678b039d3955",
+          "title": "ckodex-kserve-llm CycloneDX 1.7 SBOM (syft, ML-DSA-87 signed)",
+          "description": "Authoritative syft-generated CycloneDX 1.7 SBOM signed with FIPS 204 ML-DSA-87 (JSF) and validated/graded with sbom-tools 0.5.0.",
+          "props": [
+            {
+              "name": "generator",
+              "value": "syft"
+            },
+            {
+              "name": "bom-format",
+              "value": "CycloneDX"
+            },
+            {
+              "name": "spec-version",
+              "value": "1.7"
+            },
+            {
+              "name": "sbom-tools-version",
+              "value": "0.5.0"
+            },
+            {
+              "name": "signature-algorithm",
+              "value": "ML-DSA-87"
+            },
+            {
+              "name": "signature-key-id",
+              "value": "sha384:460bd955e0af62284060b89ce316cd2a9770125407942014cfaac50b3e8a7416db03cd464c93ea8025a8e7c557b994ad"
+            },
+            {
+              "name": "component-count",
+              "value": "850"
+            },
+            {
+              "name": "quality-score",
+              "value": "89.31"
+            },
+            {
+              "name": "quality-grade",
+              "value": "B"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../sbom/ckodex-kserve-llm.cdx.json",
+              "media-type": "application/vnd.cyclonedx+json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-384",
+                  "value": "6db10e1a849b3822d445d884045cdb682479461bd5aa598b4615d227d83e64131f42e438e5a4ef26a1f769128d3a9062"
+                },
+                {
+                  "algorithm": "SHA-256",
+                  "value": "0153d73788592a68ae66040a6961e20c65e36d69c1bf5c2b2d960097e06541d7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

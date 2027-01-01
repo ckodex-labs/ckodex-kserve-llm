@@ -1,0 +1,106 @@
+{
+  "plan-of-action-and-milestones": {
+    "uuid": "7ea5dea2-d158-57af-9173-720cac5eda6d",
+    "metadata": {
+      "title": "ckodex-kserve-llm Plan of Action and Milestones (POA&M)",
+      "last-modified": "2027-01-01T02:34:30Z",
+      "version": "v0.20.2-rc.1",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "System Owner"
+        },
+        {
+          "id": "assessor",
+          "title": "Automated Governance Assessor"
+        },
+        {
+          "id": "author",
+          "title": "Engineering Team"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "0251c71b-6ff8-5c37-8ce6-ee545b3783a9",
+          "type": "organization",
+          "name": "CKODEX Engineering",
+          "email-addresses": [
+            "security@ckodex.dev"
+          ]
+        }
+      ]
+    },
+    "import-ssp": {
+      "href": "./system-security-plan.json"
+    },
+    "system-id": {
+      "identifier-type": "https://ietf.org/rfc/rfc4122",
+      "id": "188db9c5-ed56-501e-b906-6ca2216e2416"
+    },
+    "poam-items": [],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "a266ad09-f702-50eb-98c3-678b039d3955",
+          "title": "ckodex-kserve-llm CycloneDX 1.7 SBOM (syft, ML-DSA-87 signed)",
+          "description": "Authoritative syft-generated CycloneDX 1.7 SBOM signed with FIPS 204 ML-DSA-87 (JSF) and validated/graded with sbom-tools 0.5.0.",
+          "props": [
+            {
+              "name": "generator",
+              "value": "syft"
+            },
+            {
+              "name": "bom-format",
+              "value": "CycloneDX"
+            },
+            {
+              "name": "spec-version",
+              "value": "1.7"
+            },
+            {
+              "name": "sbom-tools-version",
+              "value": "0.5.0"
+            },
+            {
+              "name": "signature-algorithm",
+              "value": "ML-DSA-87"
+            },
+            {
+              "name": "signature-key-id",
+              "value": "sha384:460bd955e0af62284060b89ce316cd2a9770125407942014cfaac50b3e8a7416db03cd464c93ea8025a8e7c557b994ad"
+            },
+            {
+              "name": "component-count",
+              "value": "850"
+            },
+            {
+              "name": "quality-score",
+              "value": "89.31"
+            },
+            {
+              "name": "quality-grade",
+              "value": "B"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../sbom/ckodex-kserve-llm.cdx.json",
+              "media-type": "application/vnd.cyclonedx+json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-384",
+                  "value": "6db10e1a849b3822d445d884045cdb682479461bd5aa598b4615d227d83e64131f42e438e5a4ef26a1f769128d3a9062"
+                },
+                {
+                  "algorithm": "SHA-256",
+                  "value": "0153d73788592a68ae66040a6961e20c65e36d69c1bf5c2b2d960097e06541d7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

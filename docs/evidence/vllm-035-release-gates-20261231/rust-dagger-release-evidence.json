@@ -1,0 +1,67 @@
+{
+  "abi_version": "0x00010200",
+  "evaluation": {
+    "blocking_reasons": [
+      "serving_provenance: missing verified upstream attestation (observed source_repo=ops-forgeai/ragaas, referrers=0)",
+      "serving_sbom: policy-blocking fixed CVEs present: critical=1, high=27",
+      "native_gpu_qualification: incomplete Gateway or worker-side cancellation/reuse evidence",
+      "v033_rollback: v0.33.0 rollback Gateway checks incomplete"
+    ],
+    "overall": "HOLD",
+    "results": [
+      {
+        "decision": "GO",
+        "gate": "revision_binding",
+        "reason": "operator and dagger-stack commits match exact pins"
+      },
+      {
+        "decision": "HOLD",
+        "gate": "serving_provenance",
+        "reason": "missing verified upstream attestation (observed source_repo=ops-forgeai/ragaas, referrers=0)"
+      },
+      {
+        "decision": "HOLD",
+        "gate": "serving_sbom",
+        "reason": "policy-blocking fixed CVEs present: critical=1, high=27"
+      },
+      {
+        "decision": "HOLD",
+        "gate": "native_gpu_qualification",
+        "reason": "incomplete Gateway or worker-side cancellation/reuse evidence"
+      },
+      {
+        "decision": "HOLD",
+        "gate": "v033_rollback",
+        "reason": "v0.33.0 rollback Gateway checks incomplete"
+      },
+      {
+        "decision": "GO",
+        "gate": "transport_and_scope",
+        "reason": "HTTP/SSE preserved; gRPC, #42, and PR #65 kept separate"
+      }
+    ]
+  },
+  "pipeline_queries": [
+    "go_mod_verify",
+    "vllm_and_gateway_tests",
+    "helm_contract",
+    "public_release_contract"
+  ],
+  "receipt": {
+    "attestation_class": "LOCAL_DEV_ATTESTATION",
+    "dagger_stack_rev": "a83c62db0f63259be888605c26a1a5d24bbaf408",
+    "ephemeral_local_key": true,
+    "inclusion_proof_verified": true,
+    "merkle_leaf_count": 6,
+    "merkle_root_sha384": "2639856ddbf63135e23533de1c890997d7cd9ea3ced9f0560b986185534e630139e43f4abdf38c7888102b718c20a6c4",
+    "operator_head_sha": "dec662daaad6e61c715ee13519eb38d46de850ae",
+    "overall_decision": "HOLD",
+    "payload_sha384": "9b79397cf3bec8b0539e7a5dcd958ea2ebfc7ba8ea0cb9023d49773fbea65bff729ec6923a34bbe8ed6a703a5a4c91f2",
+    "schema": "ckodex.kserve.vllm035.release-evidence.v1",
+    "signature_algorithm": "ML-DSA-87",
+    "signature_hex_len": 9254,
+    "signature_verified": true,
+    "state_vector": "StateVector { presence: Present, valence: Negative, coherence: Decoherent, evidence_status: Unverified, lifecycle: Quarantined, epoch: 1, anti_relations: [] }",
+    "verifying_key_hex_len": 5184
+  }
+}

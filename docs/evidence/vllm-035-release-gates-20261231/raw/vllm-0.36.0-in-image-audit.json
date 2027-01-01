@@ -1,0 +1,81 @@
+{
+  "release_tag": "v0.36.0",
+  "published_at": "2026-12-25T10:21:27Z",
+  "build_commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+  "build_url": "https://buildkite.com/vllm/release-v2/builds/13912",
+  "digests": {
+    "cuda_index": "sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
+    "cuda_amd64": "sha256:c2e25b009b8319d13555ef770547208444d6d5d8ab6eed6ef407871863a32ec1",
+    "cuda_arm64": "sha256:9007d5ec6d68eaa46ce396b0c69fa260e970a7ac16be78e89d74c07ebba42fea",
+    "cpu_index": "sha256:f68ab4301af46098e1127e47b6d8349eb677b587fc5d9a3f67838d77159f9620",
+    "cpu_amd64": "sha256:453d726453697120c4cb337f75b51252e8e65134163cc2d06fe215edf907c4eb",
+    "cpu_arm64_v8": "sha256:285fc0a44769c35eb97b5e8f024fd3d7226fa3a59c7fff2a3cfdad77e7838d12"
+  },
+  "provenance": {
+    "oci_referrers_cuda_index": 0,
+    "oci_referrers_cuda_amd64": 0,
+    "cosign_verify": "Error: no signatures found",
+    "cosign_verify_attestation": "Error: no matching attestations",
+    "github_attestations_api": "HTTP 404 Not Found",
+    "rekor_entries_cuda_index": 0,
+    "rekor_entries_cuda_amd64": 0,
+    "disposition": "HOLD (unsigned upstream image)"
+  },
+  "in_image_runtime": {
+    "os": "Ubuntu 24.04.4 LTS",
+    "python": "3.14.11",
+    "cuda_version": "13.2.1",
+    "nvcc": "release 13.2, V13.2.86",
+    "libcublas_sha256": "c7983bdbcfc3628f9d964c6c82ca506f8f28bf29b8ab6dd9d27365a2b5a0cbca",
+    "deb_packages": {
+      "apt": "2.8.3",
+      "openssl": "3.0.13-0ubuntu3.9",
+      "libssl3t64": "3.0.13-0ubuntu3.9"
+    },
+    "python_packages": {
+      "vllm": "0.36.0",
+      "torch": "2.14.0+cu132",
+      "torchaudio": "2.11.1+cu132",
+      "torchvision": "0.29.2+cu132",
+      "transformers": "5.27.0",
+      "huggingface-hub": "2.6.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0",
+      "fastapi": "0.136.3",
+      "uvicorn": "0.35.0",
+      "pydantic": "2.14.3",
+      "protobuf": "6.33.6",
+      "grpcio": "1.78.0",
+      "flashinfer-python": "0.7.6.post1",
+      "triton": "3.8.0",
+      "lmcache": "0.5.8",
+      "hf-xet": "1.8.0",
+      "ray": "NOT_INSTALLED",
+      "nvidia-cublas": "13.8.2.12",
+      "nvidia-cudnn-cu13": "9.24.0.43",
+      "nvidia-nccl-cu13": "2.32.3",
+      "cuda-bindings": "13.4.4",
+      "cuda-python": "13.4.4",
+      "PyJWT": "2.15.1",
+      "orjson": "NOT_INSTALLED",
+      "cryptography": "50.0.1",
+      "urllib3": "2.8.0",
+      "httplib2": "0.20.4",
+      "oauthlib": "3.2.2"
+    }
+  },
+  "cve_delta_vs_v035": {
+    "resolved_by_v036": [
+      "PyJWT 2.7.0 -> 2.15.1 (fixes CVE-2026-102268 CRITICAL + 4 HIGH)",
+      "orjson 3.13.0 -> NOT_INSTALLED (eliminates CVE-2026-120506 unfixed CRITICAL + 2 HIGH)",
+      "cryptography 41.0.7 -> 50.0.1 (fixes 4 HIGH including GHSA-537c-gmf6-5ccf)",
+      "urllib3 1.26.13 -> 2.8.0 (fixes 4+ HIGH)"
+    ],
+    "still_present_in_v036": [
+      "apt 2.8.3 (CVE-2026-109518 HIGH, fixed in 2.8.4ubuntu0.1)",
+      "openssl 3.0.13-0ubuntu3.9 (CVE-2026-45447, CVE-2026-84782 HIGH)",
+      "httplib2 0.20.4 (CVE-2026-59939 HIGH, fixed in 0.32.0)",
+      "oauthlib 3.2.2 (CVE-2026-118669 HIGH, fixed in 4.0.0)"
+    ]
+  }
+}

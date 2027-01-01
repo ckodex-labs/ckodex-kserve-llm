@@ -1,0 +1,168 @@
+{
+  "assessment-plan": {
+    "uuid": "2ff8166e-5d2d-5957-b201-20a58a4c9a16",
+    "metadata": {
+      "title": "ckodex-kserve-llm Assessment Plan",
+      "last-modified": "2027-01-01T02:34:30Z",
+      "version": "v0.20.2-rc.1",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "System Owner"
+        },
+        {
+          "id": "assessor",
+          "title": "Automated Governance Assessor"
+        },
+        {
+          "id": "author",
+          "title": "Engineering Team"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "0251c71b-6ff8-5c37-8ce6-ee545b3783a9",
+          "type": "organization",
+          "name": "CKODEX Engineering",
+          "email-addresses": [
+            "security@ckodex.dev"
+          ]
+        }
+      ]
+    },
+    "import-ssp": {
+      "href": "./system-security-plan.json"
+    },
+    "reviewed-controls": {
+      "description": "Baseline supply-chain and integrity controls.",
+      "control-selections": [
+        {
+          "description": "CKODEX baseline assessed control set",
+          "include-controls": [
+            {
+              "control-id": "cm-3"
+            },
+            {
+              "control-id": "sa-11"
+            },
+            {
+              "control-id": "sa-15"
+            },
+            {
+              "control-id": "si-7"
+            },
+            {
+              "control-id": "sc-13"
+            },
+            {
+              "control-id": "ac-4"
+            }
+          ]
+        }
+      ]
+    },
+    "assessment-assets": {
+      "components": [
+        {
+          "uuid": "d3637ddf-e2d5-537f-ab14-55d7e1ba8f82",
+          "type": "software",
+          "title": "syft",
+          "description": "CycloneDX 1.7 SBOM generator.",
+          "status": {
+            "state": "operational"
+          }
+        },
+        {
+          "uuid": "d23439a6-2b7f-5f92-adaf-c76d416633fe",
+          "type": "software",
+          "title": "transparency (ML-DSA-87)",
+          "description": "FIPS 204 ML-DSA-87 CycloneDX JSF signer and verifier.",
+          "status": {
+            "state": "operational"
+          }
+        },
+        {
+          "uuid": "1936dc8d-f60c-590b-9e2d-554b4c248a48",
+          "type": "software",
+          "title": "sbom-tools 0.5.0",
+          "description": "SBOM quality grader, compliance validator, and OSCAL 1.2.3 emitter.",
+          "status": {
+            "state": "operational"
+          }
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "uuid": "bc967aa8-7575-52df-b62b-a99bcacfefcc",
+        "type": "action",
+        "title": "Generate CycloneDX 1.7 SBOM with syft and grade with sbom-tools 0.5.0",
+        "description": "Fail closed on SPDX, CycloneDX < 1.7, missing syft provenance, low grade, or stale/invalid OSCAL 1.2.3 artifacts."
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "a266ad09-f702-50eb-98c3-678b039d3955",
+          "title": "ckodex-kserve-llm CycloneDX 1.7 SBOM (syft, ML-DSA-87 signed)",
+          "description": "Authoritative syft-generated CycloneDX 1.7 SBOM signed with FIPS 204 ML-DSA-87 (JSF) and validated/graded with sbom-tools 0.5.0.",
+          "props": [
+            {
+              "name": "generator",
+              "value": "syft"
+            },
+            {
+              "name": "bom-format",
+              "value": "CycloneDX"
+            },
+            {
+              "name": "spec-version",
+              "value": "1.7"
+            },
+            {
+              "name": "sbom-tools-version",
+              "value": "0.5.0"
+            },
+            {
+              "name": "signature-algorithm",
+              "value": "ML-DSA-87"
+            },
+            {
+              "name": "signature-key-id",
+              "value": "sha384:460bd955e0af62284060b89ce316cd2a9770125407942014cfaac50b3e8a7416db03cd464c93ea8025a8e7c557b994ad"
+            },
+            {
+              "name": "component-count",
+              "value": "850"
+            },
+            {
+              "name": "quality-score",
+              "value": "89.31"
+            },
+            {
+              "name": "quality-grade",
+              "value": "B"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../sbom/ckodex-kserve-llm.cdx.json",
+              "media-type": "application/vnd.cyclonedx+json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-384",
+                  "value": "6db10e1a849b3822d445d884045cdb682479461bd5aa598b4615d227d83e64131f42e438e5a4ef26a1f769128d3a9062"
+                },
+                {
+                  "algorithm": "SHA-256",
+                  "value": "0153d73788592a68ae66040a6961e20c65e36d69c1bf5c2b2d960097e06541d7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

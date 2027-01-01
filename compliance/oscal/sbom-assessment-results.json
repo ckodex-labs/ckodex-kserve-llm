@@ -1,0 +1,327 @@
+{
+  "assessment-results": {
+    "back-matter": {
+      "resources": [
+        {
+          "description": "The SBOM document this assessment examined. Every observation names it as a subject.",
+          "document-ids": [
+            {
+              "identifier": "urn:uuid:5ffbf2f7-5bc8-44f6-a664-74abdd3b5eaf"
+            }
+          ],
+          "props": [
+            {
+              "name": "type",
+              "value": "artifact"
+            },
+            {
+              "name": "sha256",
+              "ns": "https://sbom.tools/ns/oscal",
+              "value": "0153d73788592a68ae66040a6961e20c65e36d69c1bf5c2b2d960097e06541d7"
+            },
+            {
+              "name": "format",
+              "ns": "https://sbom.tools/ns/oscal",
+              "value": "CycloneDX"
+            },
+            {
+              "name": "spec-version",
+              "ns": "https://sbom.tools/ns/oscal",
+              "value": "1.7"
+            },
+            {
+              "name": "file-name",
+              "ns": "https://sbom.tools/ns/oscal",
+              "value": "ckodex-kserve-llm.cdx.json"
+            },
+            {
+              "name": "component-count",
+              "ns": "https://sbom.tools/ns/oscal",
+              "value": "851"
+            },
+            {
+              "name": "duplicate-components",
+              "ns": "https://sbom.tools/ns/oscal",
+              "value": "0"
+            },
+            {
+              "name": "duplicate-entries",
+              "ns": "https://sbom.tools/ns/oscal",
+              "value": "0"
+            },
+            {
+              "name": "timestamp-unparsed",
+              "ns": "https://sbom.tools/ns/oscal",
+              "value": "false"
+            }
+          ],
+          "rlinks": [
+            {
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "0153d73788592a68ae66040a6961e20c65e36d69c1bf5c2b2d960097e06541d7"
+                }
+              ],
+              "href": "urn:uuid:5ffbf2f7-5bc8-44f6-a664-74abdd3b5eaf"
+            }
+          ],
+          "title": "ckodex-kserve-llm (CycloneDX 1.7 SBOM)",
+          "uuid": "bc84507c-163c-5f42-aeb2-5e437eca911f"
+        }
+      ]
+    },
+    "import-ap": {
+      "href": "urn:sbom-tools:assessment-plan:validation"
+    },
+    "metadata": {
+      "last-modified": "2027-01-01T02:34:30Z",
+      "oscal-version": "1.2.3",
+      "title": "sbom-tools validation assessment results",
+      "version": "0.5.0"
+    },
+    "results": [
+      {
+        "description": "Validation results for CISA 2026 Minimum Elements, derived only from the supplied SBOM.",
+        "findings": [
+          {
+            "description": "Overall verdict for CISA 2026 Minimum Elements: 0 error(s), 0 warning(s), 0 informational finding(s).",
+            "target": {
+              "status": {
+                "state": "satisfied"
+              },
+              "target-id": "cisa-2026-compliance",
+              "type": "objective-id"
+            },
+            "title": "CISA 2026 Minimum Elements compliance roll-up",
+            "uuid": "fc7e5d00-d75e-5ab7-afc7-bc3ac5262009"
+          }
+        ],
+        "props": [
+          {
+            "name": "standard",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "cisa-2026"
+          },
+          {
+            "name": "standard-name",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "CISA 2026 Minimum Elements"
+          },
+          {
+            "name": "is-compliant",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "true"
+          },
+          {
+            "name": "applicability",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "applicable"
+          },
+          {
+            "name": "error-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "warning-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "info-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "passed-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "score",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "100"
+          },
+          {
+            "name": "excluded-components",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "17"
+          }
+        ],
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "description": "Controls represented by the selected sbom-tools validation standards.",
+              "include-all": {}
+            }
+          ]
+        },
+        "start": "2027-01-01T02:34:30Z",
+        "title": "sbom-tools validation assessment — CISA 2026 Minimum Elements",
+        "uuid": "142035b6-c97d-5e2b-9fc1-9138e47ba9a3"
+      },
+      {
+        "description": "Validation results for NTIA Minimum Elements, derived only from the supplied SBOM.",
+        "findings": [
+          {
+            "description": "Overall verdict for NTIA Minimum Elements: 0 error(s), 0 warning(s), 0 informational finding(s).",
+            "target": {
+              "status": {
+                "state": "satisfied"
+              },
+              "target-id": "ntia-compliance",
+              "type": "objective-id"
+            },
+            "title": "NTIA Minimum Elements compliance roll-up",
+            "uuid": "a0b15f05-435d-5d52-bf9d-f8790ef47f07"
+          }
+        ],
+        "props": [
+          {
+            "name": "standard",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "ntia"
+          },
+          {
+            "name": "standard-name",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "NTIA Minimum Elements"
+          },
+          {
+            "name": "is-compliant",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "true"
+          },
+          {
+            "name": "applicability",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "applicable"
+          },
+          {
+            "name": "error-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "warning-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "info-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "passed-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "score",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "100"
+          },
+          {
+            "name": "excluded-components",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "17"
+          }
+        ],
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "description": "Controls represented by the selected sbom-tools validation standards.",
+              "include-all": {}
+            }
+          ]
+        },
+        "start": "2027-01-01T02:34:30Z",
+        "title": "sbom-tools validation assessment — NTIA Minimum Elements",
+        "uuid": "4417669a-309e-5d2b-a676-252d6da82f07"
+      },
+      {
+        "description": "Validation results for NIST SSDF (SP 800-218), derived only from the supplied SBOM.",
+        "findings": [
+          {
+            "description": "Overall verdict for NIST SSDF (SP 800-218): 0 error(s), 0 warning(s), 0 informational finding(s).",
+            "target": {
+              "status": {
+                "state": "satisfied"
+              },
+              "target-id": "ssdf-compliance",
+              "type": "objective-id"
+            },
+            "title": "NIST SSDF (SP 800-218) compliance roll-up",
+            "uuid": "4f8dbdef-183e-55f4-ae62-467b6890271d"
+          }
+        ],
+        "props": [
+          {
+            "name": "standard",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "ssdf"
+          },
+          {
+            "name": "standard-name",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "NIST SSDF (SP 800-218)"
+          },
+          {
+            "name": "is-compliant",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "true"
+          },
+          {
+            "name": "applicability",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "applicable"
+          },
+          {
+            "name": "error-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "warning-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "info-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "passed-count",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "0"
+          },
+          {
+            "name": "score",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "100"
+          },
+          {
+            "name": "excluded-components",
+            "ns": "https://sbom.tools/ns/oscal",
+            "value": "17"
+          }
+        ],
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "description": "Controls represented by the selected sbom-tools validation standards.",
+              "include-all": {}
+            }
+          ]
+        },
+        "start": "2027-01-01T02:34:30Z",
+        "title": "sbom-tools validation assessment — NIST SSDF (SP 800-218)",
+        "uuid": "328213f5-03df-5982-9ce3-8f6e7bb7c939"
+      }
+    ],
+    "uuid": "8c6889d3-1c49-5ba4-8247-94fa7a9cd6d6"
+  }
+}

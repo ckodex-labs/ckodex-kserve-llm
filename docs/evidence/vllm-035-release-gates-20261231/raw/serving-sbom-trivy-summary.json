@@ -1,0 +1,484 @@
+{
+  "image": "vllm/vllm-openai:v0.35.0@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+  "sbom_format": "CycloneDX 1.7",
+  "trivy_fixed_critical_high": {
+    "total": 28,
+    "unique_id_pkg": 28,
+    "by_severity": {
+      "HIGH": 27,
+      "CRITICAL": 1
+    },
+    "by_type": {
+      "ubuntu": 3,
+      "gobinary": 6,
+      "python-pkg": 19
+    },
+    "top_findings": [
+      {
+        "id": "CVE-2026-102268",
+        "severity": "CRITICAL",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.14.0",
+        "type": "python-pkg",
+        "title": "pyjwt: PyJWT: Authentication bypass via improper public key validation"
+      },
+      {
+        "id": "CVE-2026-109518",
+        "severity": "HIGH",
+        "pkg": "apt",
+        "installed": "2.8.3",
+        "fixed": "2.8.4ubuntu0.1",
+        "type": "ubuntu",
+        "title": "apt: apt: Remote code execution via hard link reuse during package download retries"
+      },
+      {
+        "id": "CVE-2023-50782",
+        "severity": "HIGH",
+        "pkg": "cryptography",
+        "installed": "41.0.7",
+        "fixed": "42.0.0",
+        "type": "python-pkg",
+        "title": "python-cryptography: Bleichenbacher timing oracle attack against RSA decryption - incomplete fix for CVE-2020-25659"
+      },
+      {
+        "id": "CVE-2024-26130",
+        "severity": "HIGH",
+        "pkg": "cryptography",
+        "installed": "41.0.7",
+        "fixed": "42.0.4",
+        "type": "python-pkg",
+        "title": "python-cryptography: NULL pointer dereference with pkcs12.serialize_key_and_certificates when called with a non-matching"
+      },
+      {
+        "id": "CVE-2026-26007",
+        "severity": "HIGH",
+        "pkg": "cryptography",
+        "installed": "41.0.7",
+        "fixed": "46.0.5",
+        "type": "python-pkg",
+        "title": "cryptography: cryptography Subgroup Attack Due to Missing Subgroup Validation for SECT Curves"
+      },
+      {
+        "id": "GHSA-537c-gmf6-5ccf",
+        "severity": "HIGH",
+        "pkg": "cryptography",
+        "installed": "41.0.7",
+        "fixed": "48.0.1",
+        "type": "python-pkg",
+        "title": "Vulnerable OpenSSL included in cryptography wheels"
+      },
+      {
+        "id": "CVE-2026-78661",
+        "severity": "HIGH",
+        "pkg": "golang.org/x/net",
+        "installed": "v0.60.0",
+        "fixed": "0.62.0",
+        "type": "gobinary",
+        "title": "golang.org/x/net/html: golang.org/x/net/html: Denial of Service via crafted HTML input"
+      },
+      {
+        "id": "CVE-2026-97044",
+        "severity": "HIGH",
+        "pkg": "golang.org/x/net",
+        "installed": "v0.60.0",
+        "fixed": "0.64.0",
+        "type": "gobinary",
+        "title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion"
+      },
+      {
+        "id": "CVE-2026-59939",
+        "severity": "HIGH",
+        "pkg": "httplib2",
+        "installed": "0.20.4",
+        "fixed": "0.32.0",
+        "type": "python-pkg",
+        "title": "httplib2: httplib2: Denial of Service via unbounded decompression of HTTP response bodies"
+      },
+      {
+        "id": "CVE-2026-118669",
+        "severity": "HIGH",
+        "pkg": "oauthlib",
+        "installed": "3.2.2",
+        "fixed": "4.0.0",
+        "type": "python-pkg",
+        "title": "oauthlib: oauthlib: privilege escalation via client identity confusion in token grant handlers"
+      },
+      {
+        "id": "CVE-2026-45447",
+        "severity": "HIGH",
+        "pkg": "openssl",
+        "installed": "3.0.13-0ubuntu3.9",
+        "fixed": "3.0.13-0ubuntu3.11",
+        "type": "ubuntu",
+        "title": "openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()"
+      },
+      {
+        "id": "CVE-2026-84782",
+        "severity": "HIGH",
+        "pkg": "openssl",
+        "installed": "3.0.13-0ubuntu3.9",
+        "fixed": "3.0.13-0ubuntu3.16",
+        "type": "ubuntu",
+        "title": "openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission"
+      },
+      {
+        "id": "CVE-2026-102267",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.14.0",
+        "type": "python-pkg",
+        "title": "pyjwt: pyjwt: Verification key substitution via unvalidated JWKS redirects"
+      },
+      {
+        "id": "CVE-2026-102271",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.14.0",
+        "type": "python-pkg",
+        "title": "pyjwt: PyJWT: Authentication bypass via acceptance of DER public keys as HMAC secrets"
+      },
+      {
+        "id": "CVE-2026-32597",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.12.0",
+        "type": "python-pkg",
+        "title": "pyjwt: PyJWT accepts unknown `crit` header extensions (RFC 7515 \u00a74.1.11 MUST violation)"
+      },
+      {
+        "id": "CVE-2026-48526",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.13.0",
+        "type": "python-pkg",
+        "title": "python-pyjwt: PyJWT: Authentication bypass due to forged JSON Web Tokens"
+      },
+      {
+        "id": "GHSA-pxh4-856f-4h89",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.14.0",
+        "type": "python-pkg",
+        "title": "PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery"
+      },
+      {
+        "id": "CVE-2026-97044",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "1.26.10",
+        "fixed": "1.26.12, 1.27.5",
+        "type": "gobinary",
+        "title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion"
+      },
+      {
+        "id": "CVE-2026-97048",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "1.26.10",
+        "fixed": "1.26.12, 1.27.5",
+        "type": "gobinary",
+        "title": "A maliciously-crafted Content-Type or Content-Disposition header could ..."
+      },
+      {
+        "id": "CVE-2026-97049",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "1.26.10",
+        "fixed": "1.26.12, 1.27.5",
+        "type": "gobinary",
+        "title": "A Content-Disposition header containing a small field and/or file name ..."
+      },
+      {
+        "id": "CVE-2026-97053",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "1.26.10",
+        "fixed": "1.26.12, 1.27.5",
+        "type": "gobinary",
+        "title": "Under certain circumstances, an HTTPS proxy could observe the content  ..."
+      },
+      {
+        "id": "CVE-2023-43804",
+        "severity": "HIGH",
+        "pkg": "urllib3",
+        "installed": "1.26.13",
+        "fixed": "2.0.6, 1.26.17",
+        "type": "python-pkg",
+        "title": "python-urllib3: Cookie request header isn't stripped during cross-origin redirects"
+      },
+      {
+        "id": "CVE-2025-66418",
+        "severity": "HIGH",
+        "pkg": "urllib3",
+        "installed": "1.26.13",
+        "fixed": "2.6.0",
+        "type": "python-pkg",
+        "title": "urllib3: urllib3: Unbounded decompression chain leads to resource exhaustion"
+      },
+      {
+        "id": "CVE-2025-66471",
+        "severity": "HIGH",
+        "pkg": "urllib3",
+        "installed": "1.26.13",
+        "fixed": "2.6.0",
+        "type": "python-pkg",
+        "title": "urllib3: urllib3 Streaming API improperly handles highly compressed data"
+      },
+      {
+        "id": "CVE-2026-21441",
+        "severity": "HIGH",
+        "pkg": "urllib3",
+        "installed": "1.26.13",
+        "fixed": "2.6.3",
+        "type": "python-pkg",
+        "title": "urllib3: urllib3 vulnerable to decompression-bomb safeguard bypass when following HTTP redirects (streaming API)"
+      }
+    ]
+  },
+  "trivy_all_critical_high": {
+    "total": 31,
+    "unique_id_pkg": 31,
+    "by_severity": {
+      "HIGH": 29,
+      "CRITICAL": 2
+    },
+    "by_type": {
+      "ubuntu": 3,
+      "gobinary": 6,
+      "python-pkg": 22
+    },
+    "top_findings": [
+      {
+        "id": "CVE-2026-120506",
+        "severity": "CRITICAL",
+        "pkg": "orjson",
+        "installed": "3.13.0",
+        "fixed": "",
+        "type": "python-pkg",
+        "title": "orjson: orjson: Arbitrary code execution via heap buffer overflow during JSON serialization"
+      },
+      {
+        "id": "CVE-2026-102268",
+        "severity": "CRITICAL",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.14.0",
+        "type": "python-pkg",
+        "title": "pyjwt: PyJWT: Authentication bypass via improper public key validation"
+      },
+      {
+        "id": "CVE-2026-109518",
+        "severity": "HIGH",
+        "pkg": "apt",
+        "installed": "2.8.3",
+        "fixed": "2.8.4ubuntu0.1",
+        "type": "ubuntu",
+        "title": "apt: apt: Remote code execution via hard link reuse during package download retries"
+      },
+      {
+        "id": "CVE-2023-50782",
+        "severity": "HIGH",
+        "pkg": "cryptography",
+        "installed": "41.0.7",
+        "fixed": "42.0.0",
+        "type": "python-pkg",
+        "title": "python-cryptography: Bleichenbacher timing oracle attack against RSA decryption - incomplete fix for CVE-2020-25659"
+      },
+      {
+        "id": "CVE-2024-26130",
+        "severity": "HIGH",
+        "pkg": "cryptography",
+        "installed": "41.0.7",
+        "fixed": "42.0.4",
+        "type": "python-pkg",
+        "title": "python-cryptography: NULL pointer dereference with pkcs12.serialize_key_and_certificates when called with a non-matching"
+      },
+      {
+        "id": "CVE-2026-26007",
+        "severity": "HIGH",
+        "pkg": "cryptography",
+        "installed": "41.0.7",
+        "fixed": "46.0.5",
+        "type": "python-pkg",
+        "title": "cryptography: cryptography Subgroup Attack Due to Missing Subgroup Validation for SECT Curves"
+      },
+      {
+        "id": "GHSA-537c-gmf6-5ccf",
+        "severity": "HIGH",
+        "pkg": "cryptography",
+        "installed": "41.0.7",
+        "fixed": "48.0.1",
+        "type": "python-pkg",
+        "title": "Vulnerable OpenSSL included in cryptography wheels"
+      },
+      {
+        "id": "CVE-2026-78661",
+        "severity": "HIGH",
+        "pkg": "golang.org/x/net",
+        "installed": "v0.60.0",
+        "fixed": "0.62.0",
+        "type": "gobinary",
+        "title": "golang.org/x/net/html: golang.org/x/net/html: Denial of Service via crafted HTML input"
+      },
+      {
+        "id": "CVE-2026-97044",
+        "severity": "HIGH",
+        "pkg": "golang.org/x/net",
+        "installed": "v0.60.0",
+        "fixed": "0.64.0",
+        "type": "gobinary",
+        "title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion"
+      },
+      {
+        "id": "CVE-2026-59939",
+        "severity": "HIGH",
+        "pkg": "httplib2",
+        "installed": "0.20.4",
+        "fixed": "0.32.0",
+        "type": "python-pkg",
+        "title": "httplib2: httplib2: Denial of Service via unbounded decompression of HTTP response bodies"
+      },
+      {
+        "id": "CVE-2026-118669",
+        "severity": "HIGH",
+        "pkg": "oauthlib",
+        "installed": "3.2.2",
+        "fixed": "4.0.0",
+        "type": "python-pkg",
+        "title": "oauthlib: oauthlib: privilege escalation via client identity confusion in token grant handlers"
+      },
+      {
+        "id": "CVE-2026-45447",
+        "severity": "HIGH",
+        "pkg": "openssl",
+        "installed": "3.0.13-0ubuntu3.9",
+        "fixed": "3.0.13-0ubuntu3.11",
+        "type": "ubuntu",
+        "title": "openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()"
+      },
+      {
+        "id": "CVE-2026-84782",
+        "severity": "HIGH",
+        "pkg": "openssl",
+        "installed": "3.0.13-0ubuntu3.9",
+        "fixed": "3.0.13-0ubuntu3.16",
+        "type": "ubuntu",
+        "title": "openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission"
+      },
+      {
+        "id": "CVE-2026-111182",
+        "severity": "HIGH",
+        "pkg": "orjson",
+        "installed": "3.13.0",
+        "fixed": "",
+        "type": "python-pkg",
+        "title": "orjson: orjson: Access control bypass via JSON key cache poisoning"
+      },
+      {
+        "id": "CVE-2026-111186",
+        "severity": "HIGH",
+        "pkg": "orjson",
+        "installed": "3.13.0",
+        "fixed": "",
+        "type": "python-pkg",
+        "title": "orjson: orjson: Arbitrary code execution via heap buffer overflow during container serialization"
+      },
+      {
+        "id": "CVE-2026-102267",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.14.0",
+        "type": "python-pkg",
+        "title": "pyjwt: pyjwt: Verification key substitution via unvalidated JWKS redirects"
+      },
+      {
+        "id": "CVE-2026-102271",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.14.0",
+        "type": "python-pkg",
+        "title": "pyjwt: PyJWT: Authentication bypass via acceptance of DER public keys as HMAC secrets"
+      },
+      {
+        "id": "CVE-2026-32597",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.12.0",
+        "type": "python-pkg",
+        "title": "pyjwt: PyJWT accepts unknown `crit` header extensions (RFC 7515 \u00a74.1.11 MUST violation)"
+      },
+      {
+        "id": "CVE-2026-48526",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.13.0",
+        "type": "python-pkg",
+        "title": "python-pyjwt: PyJWT: Authentication bypass due to forged JSON Web Tokens"
+      },
+      {
+        "id": "GHSA-pxh4-856f-4h89",
+        "severity": "HIGH",
+        "pkg": "pyjwt",
+        "installed": "2.7.0",
+        "fixed": "2.14.0",
+        "type": "python-pkg",
+        "title": "PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery"
+      },
+      {
+        "id": "CVE-2026-97044",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "1.26.10",
+        "fixed": "1.26.12, 1.27.5",
+        "type": "gobinary",
+        "title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion"
+      },
+      {
+        "id": "CVE-2026-97048",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "1.26.10",
+        "fixed": "1.26.12, 1.27.5",
+        "type": "gobinary",
+        "title": "A maliciously-crafted Content-Type or Content-Disposition header could ..."
+      },
+      {
+        "id": "CVE-2026-97049",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "1.26.10",
+        "fixed": "1.26.12, 1.27.5",
+        "type": "gobinary",
+        "title": "A Content-Disposition header containing a small field and/or file name ..."
+      },
+      {
+        "id": "CVE-2026-97053",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "1.26.10",
+        "fixed": "1.26.12, 1.27.5",
+        "type": "gobinary",
+        "title": "Under certain circumstances, an HTTPS proxy could observe the content  ..."
+      },
+      {
+        "id": "CVE-2023-43804",
+        "severity": "HIGH",
+        "pkg": "urllib3",
+        "installed": "1.26.13",
+        "fixed": "2.0.6, 1.26.17",
+        "type": "python-pkg",
+        "title": "python-urllib3: Cookie request header isn't stripped during cross-origin redirects"
+      }
+    ]
+  }
+}

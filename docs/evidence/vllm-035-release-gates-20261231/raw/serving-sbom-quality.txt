@@ -1,0 +1,28 @@
+2027-01-01T00:18:57.344682Z  INFO Parsing SBOM: "<local-workspace>/.gemini/antigravity-cli/brain/c7763aef-cc84-4578-bcd4-5408126942fd/scratch/vllm-0.35.0-amd64.cdx.json"
+2027-01-01T00:18:57.407246Z  INFO Parsed 17508 components
+2027-01-01T00:18:57.407288Z  INFO Canonical ID collisions: 539 entries repeat a component listed before them (535 components listed more than once); each component's entries were merged. collision_count=539 duplicated_components=535
+2027-01-01T00:18:57.407529Z  INFO Running quality assessment with Standard profile
+SBOM Quality Report: vllm-0.35.0-amd64.cdx.json
+Profile: standard
+
+Overall Score: 64.6/100 (Grade: D)
+
+Category Scores:
+  Completeness:    62.2/100
+  Identifiers:     99.8/100
+  Licenses:        49.9/100
+  Vulnerabilities: N/A
+  Dependencies:    31.8/100
+
+Compliance (Standard): NON-COMPLIANT (10 errors, 591 warnings)
+
+sbomqs-Comparable Scores (sbomqs v2.1.2 score model, 0-10):
+  NTIA-minimum-elements   4.5/10
+  Semantic                6.6/10
+  Quality                 6.5/10
+  Sharing                 0.0/10
+  Structural             10.0/10
+  avg_score               6.2/10  (sbomqs grade: D)
+  Recomputed per-feature from the SBOM with sbomqs' formulas — NOT the
+  0-100 score above divided by 10 (the scales are not convertible).
+  Full detail: --output sbomqs-json

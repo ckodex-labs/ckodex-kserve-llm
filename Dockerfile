@@ -103,7 +103,7 @@ USER 65532:65532
 ENTRYPOINT ["/huggingface-initializer"]
 
 # Storage Initializer stage
-FROM gcr.io/distroless/static:nonroot AS storage-initializer
+FROM gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 AS storage-initializer
 WORKDIR /
 COPY --from=builder /workspace/storage-initializer .
 COPY --from=cosign /ko-app/cosign /cosign
@@ -114,7 +114,7 @@ ENTRYPOINT ["/storage-initializer"]
 # This is the final stage so that `docker build` without --target produces the
 # manager image expected by the Helm chart. The storage-initializer and
 # huggingface-initializer images are built with explicit --target flags.
-FROM gcr.io/distroless/static:nonroot AS manager
+FROM gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 AS manager
 WORKDIR /
 COPY --from=builder /workspace/manager .
 COPY --from=cosign /ko-app/cosign /cosign

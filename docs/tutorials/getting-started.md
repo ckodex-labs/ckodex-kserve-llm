@@ -42,7 +42,17 @@ You should see `llminferenceservices.serving.ckodex.com` in the output.
 
 ## Step 2: Deploy the operator controller manager
 
-Deploy the operator into the `ckodex-system` namespace using the canonical Helm chart in `deploy/helm`:
+Deploy the operator into the `ckodex-system` namespace from the published `v0.21.0` OCI Helm chart:
+
+```bash
+helm upgrade --install ckodex-operator oci://ghcr.io/ckodex-labs/charts/ckodex-kserve-llm-operator \
+  --version 0.21.0 \
+  --namespace ckodex-system \
+  --create-namespace \
+  --wait
+```
+
+Or deploy directly from the local chart in `deploy/helm`:
 
 ```bash
 helm upgrade --install ckodex-operator deploy/helm \

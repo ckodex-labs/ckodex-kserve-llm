@@ -1,0 +1,48 @@
+{
+  "contract": 1,
+  "source_sha256": "d05c9bc1da398df6d898c0747347a10d4eefe07f62bb0325a16cae5a00cdfd9c",
+  "results": {
+    "claim.contract-tests": {
+      "ok": true,
+      "count": 8
+    },
+    "claim.core-go-tests": {
+      "ok": true,
+      "count": 231
+    },
+    "claim.dagger-rs-tests": {
+      "ok": true,
+      "count": 4
+    },
+    "claim.helm-lint": {
+      "ok": true
+    },
+    "need.1": {
+      "ok": true
+    },
+    "need.2": {
+      "ok": true
+    },
+    "need.3": {
+      "ok": true
+    },
+    "start.1": {
+      "ok": true
+    },
+    "start.2": {
+      "ok": true
+    },
+    "start.3": {
+      "ok": true
+    },
+    "task.1": {
+      "ok": true
+    },
+    "task.2": {
+      "ok": true
+    },
+    "task.3": {
+      "ok": true
+    }
+  }
+}

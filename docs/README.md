@@ -28,7 +28,10 @@ Follow guided lessons designed for newcomers to gain practical experience withou
 
 Solve specific production tasks and operational challenges:
 
-- **[Deploy a vLLM inference service](how-to/deploy-vllm-service.md)**: Deploy vLLM v0.35.0 workloads with GPU acceleration and tensor parallelism.
+- **[Deploy a vLLM inference service](how-to/deploy-vllm-service.md)**: Deploy vLLM v0.36.0 workloads with GPU acceleration and tensor parallelism.
+- **[vLLM v0.36.0 qualification and rollback](runbooks/vllm-v0.35-qualification.md)**: Immutable digests, acceptance gates, and `v0.33.0` rollback instructions.
+- **[Live GPU qualification evidence (2027-01-02)](evidence/vllm-036-live-gpu-qualification-20270102/README.md)**: Gate 4 (`v0.36.0`) and Gate 5 (`v0.33.0` rollback) RTX 3500 Ada evidence.
+- **[Release v0.21.0 serving-image policy](releases/v0.21.0-serving-image-policy.md)**: Explicit accepted-risk record for upstream `vllm/vllm-openai:v0.36.0`.
 - **[Deploy multimodal foundation models with OCR and SAM 3](how-to/deploy-multimodal-ocr-sam3.md)**: Run Baidu Unlimited-OCR-2 and Meta SAM 3 for document parsing and concept segmentation.
 - **[Author and bind UTCP tools](how-to/author-utcp-tools.md)**: Declare UTCP v1.0.1 manuals, package immutable AIPacks, and bind tools to autonomous agents.
 - **[Configure LMCache prefix caching](how-to/configure-lmcache-prefix-caching.md)**: Reduce time-to-first-token latency by up to 85% with shared-memory KV caching.

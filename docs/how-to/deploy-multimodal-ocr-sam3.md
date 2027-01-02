@@ -15,7 +15,7 @@ The operator provides dedicated controllers and admission policies for multimoda
 - GPU VRAM requirements:
   - Unlimited-OCR-2: Minimum 1x GPU with 12 GiB VRAM (RTX 3500 Ada, L4, or A10).
   - Meta SAM 3: Minimum 1x GPU with 16 to 24 GiB VRAM (RTX 4090, RTX PRO 6000 Ada, L40S, or A100).
-- Operator version v0.20.0 installed with CRD `multimodalinferenceservices.serving.ckodex.com` present.
+- Operator version v0.21.0 (or v0.20.0+) installed with CRD `multimodalinferenceservices.serving.ckodex.com` present.
 
 ## Step 1: Deploy Baidu Unlimited-OCR-2
 

@@ -29,7 +29,7 @@ component-definition:
   metadata:
     title: CKodex KServe LLM Operator Component Definition
     last-modified: "2026-11-06T00:00:00Z"
-    version: "v0.20.0"
+    version: "v0.21.0"
     oscal-version: "1.1.2"
   components:
     - uuid: 11111111-2222-3333-4444-555555555555

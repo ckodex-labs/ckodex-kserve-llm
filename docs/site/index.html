@@ -23,11 +23,11 @@
           <a class="button button--primary" href="https://github.com/ckodex-labs/ckodex-kserve-llm">
             View repository
           </a>
-          <a class="button button--primary" href="https://github.com/ckodex-labs/ckodex-kserve-llm/releases/tag/v0.19.0">
+          <a class="button button--primary" href="https://github.com/ckodex-labs/ckodex-kserve-llm/releases/tag/v0.21.0">
             Latest release
           </a>
-          <a class="button button--secondary" href="https://github.com/ckodex-labs/ckodex-kserve-llm/releases/tag/v0.18.0-beta.5">
-            Stable baseline
+          <a class="button button--secondary" href="https://github.com/ckodex-labs/ckodex-kserve-llm/releases/tag/v0.20.1">
+            Previous release (v0.20.1)
           </a>
           <a class="button button--secondary" href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/explanation/overview.md">
             Read the overview
@@ -49,14 +49,14 @@
           <h2>Where to start</h2>
           <p>
             Follow the getting-started guide for local deployment, then use the
-            small CPU fixture to exercise a local inference flow.
+            OCI Helm chart and qualification runbook to exercise a serving flow.
           </p>
         </article>
         <article class="card">
           <h2>Verification</h2>
           <p>
-            Run the repo’s Dagger-based verification pipeline locally before release
-            or promotion to collect the operator’s contract and test evidence.
+            Run the repo's Dagger pipeline and readme-contract checks before release
+            or promotion to collect contract, test, and compliance evidence.
           </p>
         </article>
       </section>
@@ -64,22 +64,23 @@
       <section class="release" aria-label="Current release">
         <div>
           <p class="eyebrow">Latest published release</p>
-          <h2>v0.19.0</h2>
+          <h2>v0.21.0</h2>
           <p>
-            The latest published GA release passed release verification, signed
-            image and binary publication, provenance generation, chart
-            publication, and anonymous artifact acceptance.
+            The v0.21.0 GA release ships digest-pinned vLLM v0.36.0 defaults with
+            preserved v0.33.0 rollback, live RTX 3500 Ada Gateway qualification and
+            rollback evidence, Strict-Transport-Security headers on HTTPRoute, and
+            zero CRITICAL/HIGH CVEs across repository, console, and initializer manifests.
           </p>
           <p>
-            General Availability release with TensorFold engine integration,
-            vLLM v0.31 upgrade, 4x RTX PRO 6000 Ada hardware profile,
-            Pure Semantic Kernel, and 12-class conformance suite.
+            First-party containers, binaries, and the OCI Helm chart ship with Cosign
+            signatures and SLSA L3 provenance. Upstream vLLM v0.36.0 serving images are
+            covered by the explicit v0.21.0 accepted-risk policy.
           </p>
         </div>
         <dl class="release__facts">
           <div>
             <dt>Published</dt>
-            <dd>2026-10-10</dd>
+            <dd>2027-01-02</dd>
           </div>
           <div>
             <dt>Release status</dt>
@@ -87,7 +88,7 @@
           </div>
           <div>
             <dt>Release page</dt>
-            <dd><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/releases/tag/v0.19.0">open</a></dd>
+            <dd><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/releases/tag/v0.21.0">open</a></dd>
           </div>
         </dl>
       </section>
@@ -96,18 +97,20 @@
         <h2>Documentation</h2>
         <ul>
           <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/tutorials/getting-started.md">Getting started</a></li>
-          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/explanation/overview.md">Big picture</a></li>
-          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/archive/release-verification.md">Release verification</a></li>
-          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/roadmap/local-first-serving-plan.md">Execution plan</a></li>
+          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/README.md">Documentation index</a></li>
+          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/explanation/overview.md">Architecture overview</a></li>
+          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/COMPONENTS.md">Component catalog</a></li>
+          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/runbooks/vllm-v0.35-qualification.md">vLLM v0.36.0 qualification and rollback</a></li>
+          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/evidence/vllm-036-live-gpu-qualification-20270102/README.md">Live GPU qualification evidence</a></li>
+          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/releases/v0.21.0-serving-image-policy.md">v0.21.0 serving-image policy</a></li>
           <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/CHANGELOG.md">Changelog</a></li>
-          <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/docs/runbooks/glm5-next-tiny.md">Tiny GLM fixture</a></li>
           <li><a href="https://github.com/ckodex-labs/ckodex-kserve-llm/blob/main/SECURITY.md">Security</a></li>
         </ul>
       </section>
 
       <section class="code-block">
         <h2>Quick proof commands</h2>
-        <pre><code>TAG=v0.19.0
+        <pre><code>TAG=v0.21.0
 helm pull oci://ghcr.io/ckodex-labs/charts/ckodex-kserve-llm-operator --version "${TAG#v}"
 gh release download "$TAG" --repo ckodex-labs/ckodex-kserve-llm --dir release-assets
 (cd release-assets && sha256sum -c checksums.txt)</code></pre>

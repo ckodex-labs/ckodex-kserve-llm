@@ -12,7 +12,7 @@ For a step-by-step introduction, start with the [getting started tutorial](docs/
 
 ## Runtime default on this branch
 
-Release v0.21.0-rc.1 selects vLLM v0.36.0 for CPU and CUDA. See the
+Release v0.21.0 selects vLLM v0.36.0 for CPU and CUDA. See the
 [image pins and acceptance gates](docs/runbooks/vllm-v0.35-qualification.md).
 Published v0.20.1 retains its earlier defaults.
 

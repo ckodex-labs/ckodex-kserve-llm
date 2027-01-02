@@ -1,10 +1,10 @@
 # Deploy a vLLM inference service
 
-This guide describes how to deploy a language model inference service using the vLLM v0.35.0 runtime engine with hardware acceleration.
+This guide describes how to deploy a language model inference service using the vLLM v0.36.0 runtime engine with hardware acceleration.
 
 ## Overview
 
-The operator selects vLLM v0.35.0 (CUDA 13.2.1, PyTorch 2.14.0) through the `LLMInferenceService` custom resource (`serving.ckodex.com/v1`). The operator coordinates storage downloads, container argument rendering, GPU resource scheduling, health probes, and ingress routing.
+The operator selects vLLM v0.36.0 (CUDA 13.2.1, PyTorch 2.14.0) through the `LLMInferenceService` custom resource (`serving.ckodex.com/v1`). The operator coordinates storage downloads, container argument rendering, GPU resource scheduling, health probes, and ingress routing.
 
 ## Prerequisites
 

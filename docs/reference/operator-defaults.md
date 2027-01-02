@@ -6,7 +6,7 @@ Modifying operator defaults requires restarting the operator Deployment. Explici
 
 ## Environment variables and default pins
 
-| Environment variable | Default value in v0.20.1 | Description |
+| Environment variable | Default value in v0.21.0 | Description |
 |---|---|---|
 | `CKODEX_RUNTIME_IMAGE` | `vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2` | Pinned default vLLM container image (PyTorch 2.14.0, CUDA 13.2.1) |
 | `CKODEX_CUSTOM_STORAGE_INITIALIZER_IMAGE` | `kserve/storage-initializer:v0.21.0@sha256:3a3a6a8053478c8d8d90f96fc5e54c1892c07784102dda70104374d4f89a3672` | Init container image for S3, GCS, and OCI model downloads |
@@ -25,7 +25,7 @@ Modifying operator defaults requires restarting the operator Deployment. Explici
 | Subsystem | Supported baseline | Notes |
 |---|---|---|
 | **Kubernetes** | `1.30` through `1.32+` | Tested on Kind `v1.35.8` and Kubernetes 1.32 |
-| **Inference engine** | vLLM `v0.35.0` | Default CUDA build 13.2.1, CPU qualified separately |
+| **Inference engine** | vLLM `v0.36.0` | CUDA 13.2.1; live RTX 3500 Ada Gate 4 and `v0.33.0` rollback verified |
 | **Clustering runtime** | Ray `2.45.1` | Used for multinode tensor and pipeline parallel execution |
 | **Ingress gateway** | Envoy Gateway `1.2.0` | Supports HTTPRoute and GRPCRoute with route fencing |
 | **Gateway API** | `v1.6.2` | Core Gateway API standard conformance |

@@ -10,7 +10,7 @@ The operator provides pure-domain UTCP serialization, validation, and conversion
 
 ## Prerequisites
 
-- Operator version v0.20.0 installed in your cluster.
+- Operator version v0.21.0 (or v0.20.0+) installed in your cluster.
 - The `oras` CLI installed for packaging OCI artifacts.
 - The `cosign` CLI installed for signing artifacts.
 - An OCI container registry accessible by your cluster.

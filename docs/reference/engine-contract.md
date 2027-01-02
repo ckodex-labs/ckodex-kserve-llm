@@ -22,7 +22,7 @@ Runtimes are categorized into four formal conformance tiers:
 |---|---|---|---|
 | **Tier 3** | Governed | Full OpenAI API, health probes, Prometheus metrics, disaggregated prefill/decode, KV-aware scheduling (EndpointPicker), LoRA hot-swap, deterministic replay, execution receipts | Requires separate acceptance |
 | **Tier 2** | Routed | OpenAI API, health probes, metrics, KV-cache-aware scheduling via EndpointPicker series | Target tier for scheduled engines |
-| **Tier 1** | Served | Standard `/v1/chat/completions` and `/v1/models` endpoints, health probes, basic metrics | **vLLM v0.35.0**, **SGLang v0.5.22**, **TensorFold v1.0.0**, **llama.cpp** |
+| **Tier 1** | Served | Standard `/v1/chat/completions` and `/v1/models` endpoints, health probes, basic metrics | **vLLM v0.36.0**, **SGLang v0.5.22**, **TensorFold v1.0.0**, **llama.cpp** |
 | **Tier 0** | Experimental | Feature-gated development runtimes; rejected in production admission | Untested community runtimes |
 
 ## The eight architectural clauses
@@ -72,7 +72,7 @@ Runtimes are categorized into four formal conformance tiers:
 - Remote code execution requires explicit opt-in (`--trust-remote-code`).
 - CORS parameters reject wildcard (`*`) origins and require explicit trusted domains.
 
-## Feature annotations for vLLM v0.35.0
+## Feature annotations for vLLM v0.36.0
 
 The vLLM adapter in `internal/runtime/vllm/adapter.go` recognizes declarative workload annotations:
 

@@ -1,0 +1,65 @@
+contract: 1
+name: ckodex-kserve-llm
+kind: cli
+summary: "Kubernetes operator for vLLM, SGLang, TensorFold, and multimodal serving on KServe with Gateway routing and compliance evidence."
+stage:
+  is: stable
+  means: "Release v0.21.0 is published with digest-pinned vLLM v0.36.0 defaults and preserved v0.33.0 rollback."
+use_when:
+  - "You run vLLM, SGLang, TensorFold, or multimodal models on Kubernetes with KServe."
+  - "You need Gateway API routes with header hardening and response controls."
+  - "You want digest-pinned container defaults and explicit rollback annotations."
+avoid_when:
+  - "You want a hosted model API with no cluster to operate; use a managed endpoint."
+  - "You only need a Hugging Face download proxy cache; use MatrixHub alongside this operator."
+  - "You need multi-node Ray/NCCL or gRPC serving before separate qualification finishes."
+start:
+  needs:
+    - { what: "Go 1.27 or newer", run: "go version", see: "go1.27" }
+    - { what: "Helm 3.12 or newer", run: "helm version --short", see: "v3." }
+    - { what: "Rust for ci/dagger-rs", run: "cargo --version", see: "cargo 1." }
+  steps:
+    - { do: "Build the operator manager binary", run: "go build -o bin/manager ./cmd/manager", makes: "bin/manager" }
+    - { do: "Print the local manager version", run: "./bin/manager --version", see: "dev" }
+    - { do: "Check Helm chart parity and install contracts", run: "go run ./hack/helm-contract", see: "helm install contracts passed" }
+tasks:
+  - { do: "Lint the canonical Helm chart", run: "helm lint deploy/helm", see: "1 chart(s) linted, 0 chart(s) failed" }
+  - { do: "Verify Go module checksums", run: "go mod verify", see: "all modules verified" }
+  - { do: "Run release-gate checks in ci/dagger-rs", run: "cargo test --manifest-path ci/dagger-rs/Cargo.toml", see: "4 passed" }
+claims:
+  - id: core-go-tests
+    says: "Core runtime, gateway, deployment, config, compatibility, and validation Go tests pass."
+    by: tested
+    run: "go test -count=1 -v ./internal/runtime/vllm/... ./internal/gateway/... ./internal/controller/deployment/... ./internal/config/... ./internal/compatibility/... ./internal/validation/... | grep -c '^--- PASS'"
+    count: '(?m)^(\d+)$'
+  - id: contract-tests
+    says: "Helm chart parity and public release contract tests pass."
+    by: tested
+    run: "go test -count=1 -v ./hack/helm-contract/... ./hack/public-release-contract/... | grep -c '^--- PASS'"
+    count: '(?m)^(\d+)$'
+  - id: dagger-rs-tests
+    says: "The Rust release-gate evaluator tests in ci/dagger-rs pass."
+    by: tested
+    run: "cargo test --manifest-path ci/dagger-rs/Cargo.toml"
+    count: '(\d+) passed'
+  - id: helm-lint
+    says: "The canonical Helm chart in deploy/helm passes helm lint."
+    by: scanned
+    run: "helm lint deploy/helm"
+    see: "0 chart(s) failed"
+limits:
+  - "Upstream vllm/vllm-openai:v0.36.0 is unsigned and has 4 HIGH packages under the v0.21.0 policy expiring 2027-04-02."
+  - "readme run executes local Go, Helm, and Rust checks; it does not start Kubernetes or a GPU pod."
+  - "Two-node Ray/NCCL (#42) and gRPC route cutover require separate qualification before use."
+  - "Full Go race tests, envtest integration, and Trivy scans run in Dagger CI."
+  - "Container image builds require Dagger; do not build container images with Kaniko."
+links:
+  - { to: "docs/README.md", for: "full documentation index" }
+  - { to: "docs/tutorials/getting-started.md", for: "installing v0.21.0 with Helm and running a model" }
+  - { to: "docs/explanation/overview.md", for: "architecture and the four spaces" }
+  - { to: "docs/runbooks/vllm-v0.35-qualification.md", for: "vLLM v0.36.0 pins, qualification gates, and v0.33.0 rollback" }
+  - { to: "docs/releases/v0.21.0-serving-image-policy.md", for: "v0.21.0 upstream serving-image accepted-risk policy" }
+  - { to: "COMPONENTS.md", for: "component catalog and listening ports" }
+  - { to: "CHANGELOG.md", for: "release history including v0.21.0" }
+owner: "CKodex maintainers via https://github.com/ckodex-labs/ckodex-kserve-llm/issues"
+license: { name: "Apache-2.0", file: "LICENSE" }

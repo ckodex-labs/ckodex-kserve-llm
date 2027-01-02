@@ -8,7 +8,7 @@ use std::thread;
 use ckodex_kserve_release_gate::{
     DAGGER_STACK_REV, EXPECTED_ABI_VERSION, EXPECTED_UPSTREAM_VLLM_REPO, GateDecision, GateInputs,
     OPERATOR_TARGET_REV, ProvenanceEvidence, QualificationEvidence, RollbackEvidence, SbomEvidence,
-    VLLM_033_ROLLBACK_CUDA, VLLM_035_CUDA_AMD64, VLLM_035_CUDA_INDEX, VLLM_036_CUDA_INDEX,
+    VLLM_033_ROLLBACK_CUDA, VLLM_036_CUDA_AMD64, VLLM_036_CUDA_INDEX,
     build_local_evidence_receipt, build_release_gate_graph, evaluate_release_gates,
 };
 use dagger_client::{CancelToken, CryptoProfile, DaggerClient, DaggerRuntime};
@@ -18,7 +18,7 @@ fn passing_inputs() -> GateInputs {
         operator_head_sha: OPERATOR_TARGET_REV.to_string(),
         dagger_stack_rev: DAGGER_STACK_REV.to_string(),
         provenance: ProvenanceEvidence {
-            image_ref: VLLM_035_CUDA_INDEX.to_string(),
+            image_ref: VLLM_036_CUDA_INDEX.to_string(),
             oci_referrer_count: 1,
             cosign_signature_verified: true,
             attestation_verified: true,
@@ -26,7 +26,7 @@ fn passing_inputs() -> GateInputs {
             rekor_source_repo: Some(EXPECTED_UPSTREAM_VLLM_REPO.to_string()),
         },
         sbom: SbomEvidence {
-            subject_image_ref: VLLM_035_CUDA_AMD64.to_string(),
+            subject_image_ref: VLLM_036_CUDA_AMD64.to_string(),
             format: "CycloneDX".to_string(),
             spec_version: "1.7".to_string(),
             component_count: 100,
@@ -38,12 +38,13 @@ fn passing_inputs() -> GateInputs {
         },
         gpu_qualification: QualificationEvidence {
             executed_on_native_linux_gpu: true,
-            image_ref: VLLM_035_CUDA_AMD64.to_string(),
+            image_ref: VLLM_036_CUDA_AMD64.to_string(),
             gateway_streaming_ok: true,
             auth_refusal_ok: true,
             worker_cancel_observed: true,
             worker_running_dropped_to_zero: true,
             worker_abort_counter_incremented: true,
+            worker_kv_cache_released: true,
             worker_tokens_stopped_advancing: true,
             capacity_reuse_ok: true,
             model_digest_recorded: true,
@@ -168,6 +169,21 @@ fn negative_cases_fail_closed_to_hold() {
     grpc_unqual.grpc_cutover_requested = true;
     grpc_unqual.grpc_qualified = false;
     assert_eq!(evaluate_release_gates(&grpc_unqual).overall, GateDecision::Hold);
+
+    let mut kv_released_no_abort_counter = passing_inputs();
+    kv_released_no_abort_counter.gpu_qualification.worker_abort_counter_incremented = false;
+    kv_released_no_abort_counter.gpu_qualification.worker_kv_cache_released = true;
+    assert_eq!(evaluate_release_gates(&kv_released_no_abort_counter).overall, GateDecision::Go);
+
+    let mut neither_abort_nor_kv = passing_inputs();
+    neither_abort_nor_kv.gpu_qualification.worker_abort_counter_incremented = false;
+    neither_abort_nor_kv.gpu_qualification.worker_kv_cache_released = false;
+    assert_eq!(evaluate_release_gates(&neither_abort_nor_kv).overall, GateDecision::Hold);
+
+    let mut client_only_with_kv_flag = passing_inputs();
+    client_only_with_kv_flag.gpu_qualification.worker_running_dropped_to_zero = false;
+    client_only_with_kv_flag.gpu_qualification.worker_kv_cache_released = true;
+    assert_eq!(evaluate_release_gates(&client_only_with_kv_flag).overall, GateDecision::Hold);
 }
 
 #[test]

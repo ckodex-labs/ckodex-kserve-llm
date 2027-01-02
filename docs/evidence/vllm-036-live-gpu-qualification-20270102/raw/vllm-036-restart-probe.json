@@ -1,0 +1,11 @@
+{
+  "request_id": "qual-036-restart-01",
+  "old_pod": "",
+  "new_pod": "",
+  "status": 200,
+  "chatcmpl_id": "chatcmpl-5efb9049-0b47-47e7-8d6a-aac1dcd3d3cb",
+  "chunks": 10,
+  "saw_done": true,
+  "ttft_s": 0.39,
+  "elapsed_s": 0.818
+}

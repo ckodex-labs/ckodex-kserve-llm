@@ -86,7 +86,7 @@ The operator incorporates verifiable supply chain security across all release as
 Edge network communication is secured through Envoy Gateway 1.2.0:
 - **TLS termination**: Enforces TLS 1.3 with forward secrecy. Outdated ciphers and legacy SSL/TLS protocols are rejected.
 - **Route fencing**: When a workload enters `SAFE_HOLD` or `QUARANTINED`, `internal/gateway/fence.go` modifies the corresponding `HTTPRoute` and `GRPCRoute` within 5 seconds, stripping all backend forwarders while retaining matching rules. This drops external traffic instantly without deleting customer routing objects.
-- **Mandatory security response headers**: HTTPRoute automatically injects `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy: no-referrer`, while TLS, HSTS, and frame options are terminated at the edge Gateway layer.
+- **Mandatory security response headers**: HTTPRoute injects `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and `Strict-Transport-Security: max-age=31536000; includeSubDomains`, while TLS termination and frame options stay at the edge Gateway layer.
 
 ## Vector state defensive posture
 

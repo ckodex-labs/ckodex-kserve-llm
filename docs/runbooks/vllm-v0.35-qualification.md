@@ -1,18 +1,21 @@
-# vLLM v0.35.0 runtime qualification
+# vLLM v0.36.0 runtime qualification
 
-The [upstream release](https://github.com/vllm-project/vllm/releases/tag/v0.35.0)
-uses Python 3.14 and CUDA 13.2.1 for the default CUDA build. This branch
-selects v0.35.0 without a qualification annotation. Release remains on hold
-until a normal workload passes through a real Gateway. Existing explicit
-image overrides survive upgrades. Inspect reused Helm values and stored
-workload templates before comparing defaults. See the
+The [upstream release](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+uses Python 3.14 and CUDA 13.2.1 for the default CUDA build. Release
+`v0.21.0-rc.1` selects v0.36.0 without a qualification annotation. Live Gate 4
+(`v0.36.0`) and Gate 5 (`v0.33.0` rollback) passed on `linux-dev` (see the
+[2027-01-02 live GPU qualification evidence](../evidence/vllm-036-live-gpu-qualification-20270102/README.md)).
+GA promotion remains gated on Derogation 1 in
+[docs/releases/v0.21.0-rc.1-derogation.md](../releases/v0.21.0-rc.1-derogation.md).
+Existing explicit image overrides survive upgrades. Inspect reused Helm values
+and stored workload templates before comparing defaults. See the
 [2026-12-31 release gate evidence package](../evidence/vllm-035-release-gates-20261231/README.md)
-for the current **HOLD** disposition, serving-image SBOM/provenance audit,
-dependency reconciliation, and reproducible `>= 8 GiB` qualification runbook.
+for the serving-image SBOM/provenance audit, dependency reconciliation, and
+reproducible `>= 8 GiB` qualification baseline.
 
 ## Immutable Linux images
 
-Both indexes use the tag v0.35.0. The CPU index for vllm/vllm-openai-cpu is
+Both indexes use the tag v0.36.0. The CPU index for vllm/vllm-openai-cpu is
 `sha256:f68ab4301af46098e1127e47b6d8349eb677b587fc5d9a3f67838d77159f9620`.
 The CUDA index for vllm/vllm-openai is
 `sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2`.
@@ -23,10 +26,10 @@ the image config ID. Registry metadata alone cannot establish execution.
 
 | Image | Platform | Docker Hub manifest |
 |---|---|---|
-| vllm-openai | amd64 | [sha256:c2e25b009b8319d13555ef770547208444d6d5d8ab6eed6ef407871863a32ec1](https://hub.docker.com/layers/vllm/vllm-openai/v0.35.0/images/sha256-c2e25b009b8319d13555ef770547208444d6d5d8ab6eed6ef407871863a32ec1) |
-| vllm-openai | arm64 | [sha256:9007d5ec6d68eaa46ce396b0c69fa260e970a7ac16be78e89d74c07ebba42fea](https://hub.docker.com/layers/vllm/vllm-openai/v0.35.0/images/sha256-9007d5ec6d68eaa46ce396b0c69fa260e970a7ac16be78e89d74c07ebba42fea) |
-| vllm-openai-cpu | amd64 | [sha256:453d726453697120c4cb337f75b51252e8e65134163cc2d06fe215edf907c4eb](https://hub.docker.com/layers/vllm/vllm-openai-cpu/v0.35.0/images/sha256-453d726453697120c4cb337f75b51252e8e65134163cc2d06fe215edf907c4eb) |
-| vllm-openai-cpu | arm64/v8 | [sha256:285fc0a44769c35eb97b5e8f024fd3d7226fa3a59c7fff2a3cfdad77e7838d12](https://hub.docker.com/layers/vllm/vllm-openai-cpu/v0.35.0/images/sha256-285fc0a44769c35eb97b5e8f024fd3d7226fa3a59c7fff2a3cfdad77e7838d12) |
+| vllm-openai | amd64 | [sha256:c2e25b009b8319d13555ef770547208444d6d5d8ab6eed6ef407871863a32ec1](https://hub.docker.com/layers/vllm/vllm-openai/v0.36.0/images/sha256-c2e25b009b8319d13555ef770547208444d6d5d8ab6eed6ef407871863a32ec1) |
+| vllm-openai | arm64 | [sha256:9007d5ec6d68eaa46ce396b0c69fa260e970a7ac16be78e89d74c07ebba42fea](https://hub.docker.com/layers/vllm/vllm-openai/v0.36.0/images/sha256-9007d5ec6d68eaa46ce396b0c69fa260e970a7ac16be78e89d74c07ebba42fea) |
+| vllm-openai-cpu | amd64 | [sha256:453d726453697120c4cb337f75b51252e8e65134163cc2d06fe215edf907c4eb](https://hub.docker.com/layers/vllm/vllm-openai-cpu/v0.36.0/images/sha256-453d726453697120c4cb337f75b51252e8e65134163cc2d06fe215edf907c4eb) |
+| vllm-openai-cpu | arm64/v8 | [sha256:285fc0a44769c35eb97b5e8f024fd3d7226fa3a59c7fff2a3cfdad77e7838d12](https://hub.docker.com/layers/vllm/vllm-openai-cpu/v0.36.0/images/sha256-285fc0a44769c35eb97b5e8f024fd3d7226fa3a59c7fff2a3cfdad77e7838d12) |
 
 ## Native gates
 
@@ -63,7 +66,7 @@ the image config ID. Registry metadata alone cannot establish execution.
    old and new cache pools separate and do not assume cross-version KV reuse.
    Do not change the llm-d or cache connector versions in the first comparison.
 4. Treat gRPC as a separate compatibility gate. The operator's existing route
-   targets `inference.GRPCInferenceService` on port 8001. The [vLLM Rust frontend proto](https://github.com/vllm-project/vllm/blob/v0.35.0/rust/proto/inference.proto)
+   targets `inference.GRPCInferenceService` on port 8001. The [vLLM Rust frontend proto](https://github.com/vllm-project/vllm/blob/v0.36.0/rust/proto/inference.proto)
    exposes `vllm.Inference/GenerateStream` instead. Qualify service names,
    streaming, authentication, deadlines, and cancellation before enabling them.
    HTTP remains available; do not replay a partially streamed request silently.
@@ -94,9 +97,9 @@ Recheck the resolved image, model revision and both response modes.
   audit in Dagger. No installed-package audit follows from lock validation.
 - Keep the isolated Python 3.12 initializer with its hashed huggingface-hub
   1.28.0 CLI. Test a revision-pinned download and model load. The serving
-  [common requirements](https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt)
+  [common requirements](https://github.com/vllm-project/vllm/blob/v0.36.0/requirements/common.txt)
   require huggingface-hub >=2.0.0 in a separate environment. Check the
-  [CUDA requirements](https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/cuda.txt)
+  [CUDA requirements](https://github.com/vllm-project/vllm/blob/v0.36.0/requirements/cuda.txt)
   including torch 2.14.0 against each actual image SBOM. Verify Ray, NCCL,
   Python ABI and KV connector wheels before distributed tests. The 0.33
   LMCache diagnostic cannot qualify 0.35.

@@ -1,0 +1,20 @@
+{
+  "target": "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e",
+  "pod": "",
+  "unauthenticated_status": 401,
+  "json": {
+    "request_id": "qual-033-rollback-json-01",
+    "status": 200,
+    "chatcmpl_id": "chatcmpl-da940aef-4989-47a1-8c45-bce34442cc58",
+    "elapsed_s": 0.659
+  },
+  "sse": {
+    "request_id": "qual-033-rollback-sse-01",
+    "status": 200,
+    "chatcmpl_id": "chatcmpl-5245f6ce-1e15-4336-a6f1-a88b0944b75b",
+    "chunks": 13,
+    "saw_done": true,
+    "ttft_s": 0.18,
+    "elapsed_s": 0.714
+  }
+}

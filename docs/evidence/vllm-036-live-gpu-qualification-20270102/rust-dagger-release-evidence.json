@@ -1,0 +1,65 @@
+{
+  "abi_version": "0x00010200",
+  "evaluation": {
+    "blocking_reasons": [
+      "serving_provenance: missing verified upstream attestation (observed source_repo=none, referrers=0)",
+      "serving_sbom: serving SBOM must be non-empty CycloneDX"
+    ],
+    "overall": "HOLD",
+    "results": [
+      {
+        "decision": "GO",
+        "gate": "revision_binding",
+        "reason": "operator and dagger-stack commits match exact pins"
+      },
+      {
+        "decision": "HOLD",
+        "gate": "serving_provenance",
+        "reason": "missing verified upstream attestation (observed source_repo=none, referrers=0)"
+      },
+      {
+        "decision": "HOLD",
+        "gate": "serving_sbom",
+        "reason": "serving SBOM must be non-empty CycloneDX"
+      },
+      {
+        "decision": "GO",
+        "gate": "native_gpu_qualification",
+        "reason": "native GPU streaming, refusal, cancellation, and reuse verified"
+      },
+      {
+        "decision": "GO",
+        "gate": "v033_rollback",
+        "reason": "v0.33.0 rollback verified through Gateway"
+      },
+      {
+        "decision": "GO",
+        "gate": "transport_and_scope",
+        "reason": "HTTP/SSE preserved; gRPC, #42, and PR #65 kept separate"
+      }
+    ]
+  },
+  "pipeline_queries": [
+    "go_mod_verify",
+    "vllm_and_gateway_tests",
+    "helm_contract",
+    "public_release_contract"
+  ],
+  "receipt": {
+    "attestation_class": "LOCAL_DEV_ATTESTATION",
+    "dagger_stack_rev": "a83c62db0f63259be888605c26a1a5d24bbaf408",
+    "ephemeral_local_key": true,
+    "inclusion_proof_verified": true,
+    "merkle_leaf_count": 6,
+    "merkle_root_sha384": "75d8343b41f1d96e879df097ddb2e0655f477c8308e129851954e51f0d507d0738de284e7926e18a5a9b09b73b1e717a",
+    "operator_head_sha": "5f1f6b03f18f32ed5023cb7350e2d55178735718",
+    "overall_decision": "HOLD",
+    "payload_sha384": "9f61af7c238b5f2a440e52917d060e5a09fe7676376fb2a11bcc797037ba196eeb1afa9ca686707ddeff5899fd8b09ec",
+    "schema": "ckodex.kserve.vllm035.release-evidence.v1",
+    "signature_algorithm": "ML-DSA-87",
+    "signature_hex_len": 9254,
+    "signature_verified": true,
+    "state_vector": "StateVector { presence: Present, valence: Negative, coherence: Decoherent, evidence_status: Unverified, lifecycle: Quarantined, epoch: 1, anti_relations: [] }",
+    "verifying_key_hex_len": 5184
+  }
+}

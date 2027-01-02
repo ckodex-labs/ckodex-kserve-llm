@@ -109,7 +109,7 @@ flowchart TD
 5. The request routes to the selected vLLM pod on port 8000.
 6. vLLM checks its LMCache shared memory prefix cache; if found, cached KV tensors load directly via CUDA IPC, reducing TTFT by up to 85%.
 7. The model generates response tokens and streams output back to the client.
-8. HTTPRoute automatically injects security headers (`Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`), while TLS, HSTS, and frame options are terminated at the edge Gateway layer.
+8. HTTPRoute injects security headers (`Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Strict-Transport-Security: max-age=31536000; includeSubDomains`), while TLS termination and frame options stay at the edge Gateway layer.
 
 ### 2. Universal Tool Calling Protocol (UTCP v1.0.1) flow
 1. The autonomous agent loads tool declarations from declared `spec.utcpManuals` on the `Agent` resource.

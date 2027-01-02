@@ -1,0 +1,118 @@
+{
+  "target": "vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
+  "timestamp_utc": "2027-01-02T01:09:59Z",
+  "negative_auth_and_hardening": {
+    "unauthenticated_status": 401,
+    "invalid_bearer_status": 401,
+    "forbidden_paths": {
+      "/version": 404,
+      "/server_info": 404,
+      "/pause": 404,
+      "/collective_rpc": 404
+    },
+    "forbidden_methods": {
+      "PUT": 404,
+      "TRACE": 404
+    },
+    "evil_origin_options_status": 400,
+    "evil_origin_acao": null,
+    "security_headers_sample": {
+      "x-content-type-options": "nosniff",
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "strict-transport-security": null
+    }
+  },
+  "models": {
+    "status": 200,
+    "ids": [
+      "josiefied-qwen2-0.5b"
+    ]
+  },
+  "json_smoke": {
+    "request_id": "qual-036-json-01",
+    "status": 200,
+    "chatcmpl_id": "chatcmpl-e7272159-22d7-4034-899a-30c719127baf",
+    "elapsed_s": 0.518,
+    "security_headers": {
+      "x-content-type-options": "nosniff",
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "strict-transport-security": null
+    }
+  },
+  "sse_smoke": {
+    "stream": {
+      "request_id": "qual-036-sse-01",
+      "chatcmpl_id": "chatcmpl-ba952e4b-b0c5-48eb-a02b-01d1a8c5abe2",
+      "status": 200,
+      "chunks": 20,
+      "saw_done": true,
+      "cancelled_early": false,
+      "ttft_s": 0.202,
+      "elapsed_s": 0.346,
+      "mid_stream_metrics": null
+    },
+    "gen_tokens_delta": 21.0
+  },
+  "cancel_and_reuse": {
+    "baseline": {
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_cache_perc": 0.0,
+      "gen_tokens_total": 23.0,
+      "request_success_abort_total": 0.0
+    },
+    "cancel_stream": {
+      "request_id": "qual-036-cancel-01",
+      "chatcmpl_id": "chatcmpl-f35d4315-d2c7-4539-bfd0-fc2c1813c40d",
+      "status": 200,
+      "chunks": 8,
+      "saw_done": false,
+      "cancelled_early": true,
+      "ttft_s": 0.082,
+      "elapsed_s": 0.412,
+      "mid_stream_metrics": {
+        "running": 1.0,
+        "waiting": 0.0,
+        "kv_cache_perc": 0.0002765869174388147,
+        "gen_tokens_total": 31.0,
+        "request_success_abort_total": 0.0
+      }
+    },
+    "t1s": {
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_cache_perc": 0.0,
+      "gen_tokens_total": 36.0,
+      "request_success_abort_total": 0.0
+    },
+    "t3s": {
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_cache_perc": 0.0,
+      "gen_tokens_total": 36.0,
+      "request_success_abort_total": 0.0
+    },
+    "t5s": {
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_cache_perc": 0.0,
+      "gen_tokens_total": 36.0,
+      "request_success_abort_total": 0.0
+    },
+    "tokens_delta_t3_to_t5": 0.0,
+    "abort_counter_delta": 0.0,
+    "reuse_stream": {
+      "request_id": "qual-036-reuse-01",
+      "chatcmpl_id": "chatcmpl-19ced0c5-f5d3-41d8-82ef-b7d2e53442b1",
+      "status": 200,
+      "chunks": 19,
+      "saw_done": true,
+      "cancelled_early": false,
+      "ttft_s": 0.233,
+      "elapsed_s": 0.357,
+      "mid_stream_metrics": null
+    }
+  }
+}

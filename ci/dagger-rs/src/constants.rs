@@ -3,7 +3,7 @@
 //! Exact-source revision and immutable image-digest constants.
 
 pub const EXPECTED_ABI_VERSION: u32 = 0x0001_0200;
-pub const OPERATOR_TARGET_REV: &str = "dec662daaad6e61c715ee13519eb38d46de850ae";
+pub const OPERATOR_TARGET_REV: &str = "5f1f6b03f18f32ed5023cb7350e2d55178735718";
 pub const DAGGER_STACK_REV: &str = "a83c62db0f63259be888605c26a1a5d24bbaf408";
 pub const EXPECTED_UPSTREAM_VLLM_REPO: &str = "vllm-project/vllm";
 

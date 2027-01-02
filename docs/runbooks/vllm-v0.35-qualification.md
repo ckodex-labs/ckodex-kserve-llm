@@ -2,11 +2,11 @@
 
 The [upstream release](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
 uses Python 3.14 and CUDA 13.2.1 for the default CUDA build. Release
-`v0.21.0-rc.1` selects v0.36.0 without a qualification annotation. Live Gate 4
+`v0.21.0` selects v0.36.0 without a qualification annotation. Live Gate 4
 (`v0.36.0`) and Gate 5 (`v0.33.0` rollback) passed on `linux-dev` (see the
 [2027-01-02 live GPU qualification evidence](../evidence/vllm-036-live-gpu-qualification-20270102/README.md)).
-GA promotion remains gated on Derogation 1 in
-[docs/releases/v0.21.0-rc.1-derogation.md](../releases/v0.21.0-rc.1-derogation.md).
+The upstream serving image is shipped under the explicit accepted-risk policy in
+[docs/releases/v0.21.0-serving-image-policy.md](../releases/v0.21.0-serving-image-policy.md).
 Existing explicit image overrides survive upgrades. Inspect reused Helm values
 and stored workload templates before comparing defaults. See the
 [2026-12-31 release gate evidence package](../evidence/vllm-035-release-gates-20261231/README.md)

@@ -17,7 +17,7 @@
             {
               "name": "sha256",
               "ns": "https://sbom.tools/ns/oscal",
-              "value": "d76f0c978161bbe1c5ce6ed2965256f6fcb7d572f23605b5605a304437a16d37"
+              "value": "ec8dd175644f1d39b78e952bab5d6e9c7f44a29e31a5073c93910506f3e06c55"
             },
             {
               "name": "format",
@@ -60,7 +60,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "d76f0c978161bbe1c5ce6ed2965256f6fcb7d572f23605b5605a304437a16d37"
+                  "value": "ec8dd175644f1d39b78e952bab5d6e9c7f44a29e31a5073c93910506f3e06c55"
                 }
               ],
               "href": "urn:uuid:4a4e8b76-3c01-4080-9496-d87bb57265e2"

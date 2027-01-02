@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## v0.21.0 - 2027-01-02
+
+- Promote `v0.21.0` GA with digest-pinned vLLM `v0.36.0` defaults (`sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2` CUDA, `sha256:f68ab4301af46098e1127e47b6d8349eb677b587fc5d9a3f67838d77159f9620` CPU), preserving explicit `v0.33.0` rollback.
+- Archive live Gate 4 (`v0.36.0`) and Gate 5 (`v0.33.0` rollback) GPU qualification evidence from an isolated RTX 3500 Ada KinD cluster through an authenticated TLS Envoy Gateway in [docs/evidence/vllm-036-live-gpu-qualification-20270102/README.md](docs/evidence/vllm-036-live-gpu-qualification-20270102/README.md).
+- Add `Strict-Transport-Security: max-age=31536000; includeSubDomains` to `HTTPRoute` response headers alongside `Cache-Control`, `X-Content-Type-Options`, and `Referrer-Policy`.
+- Record the explicit GA accepted-risk policy for unsigned upstream `vllm/vllm-openai:v0.36.0` and its four remaining HIGH packages (`apt`, `openssl`, `httplib2`, `oauthlib`) in [docs/releases/v0.21.0-serving-image-policy.md](docs/releases/v0.21.0-serving-image-policy.md).
+- Align `ci/dagger-rs` to `0.21.0` with empirical `v0.36.0` worker KV-cache release checks, and ship zero CRITICAL/HIGH CVEs across repository, console, and initializer manifests.
+
 ## v0.21.0-rc.1 (pre-release) — 2026-12-31
 
 - Upgrade default CPU and CUDA serving images to digest-pinned vLLM `v0.36.0` (`sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2` CUDA, `sha256:f68ab4301af46098e1127e47b6d8349eb677b587fc5d9a3f67838d77159f9620` CPU), resolving both Critical CVEs in `v0.35.0` (`PyJWT 2.15.1`, `orjson` removed) as well as `cryptography` and `urllib3` High CVEs. Preserve explicit `v0.33.0` rollback.

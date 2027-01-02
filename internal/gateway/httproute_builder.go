@@ -221,6 +221,7 @@ func inferenceResponseHeaders() []gwapiv1.HTTPRouteFilter {
 			{Name: "Cache-Control", Value: "no-store"},
 			{Name: "X-Content-Type-Options", Value: "nosniff"},
 			{Name: "Referrer-Policy", Value: "no-referrer"},
+			{Name: "Strict-Transport-Security", Value: "max-age=31536000; includeSubDomains"},
 		}},
 	}}
 }

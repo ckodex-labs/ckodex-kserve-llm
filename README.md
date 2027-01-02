@@ -12,7 +12,7 @@ For a step-by-step introduction, start with the [getting started tutorial](docs/
 
 ## Runtime default on this branch
 
-The unreleased operator selects vLLM v0.35.0 for CPU and CUDA. See the
+Release v0.21.0-rc.1 selects vLLM v0.36.0 for CPU and CUDA. See the
 [image pins and acceptance gates](docs/runbooks/vllm-v0.35-qualification.md).
 Published v0.20.1 retains its earlier defaults.
 
@@ -21,7 +21,7 @@ Published v0.20.1 retains its earlier defaults.
 - **Universal Tool Calling Protocol (UTCP v1.0.1)**: Pure domain protocol implementation in `internal/utcp/`. Provides native tool discovery and direct invocation over HTTP, gRPC, and CLI without proxy wrapper overhead. Includes bidirectional converters for Model Context Protocol (MCP) and OpenAPI schemas.
 - **Multimodal foundation models**: Admitted `MultimodalInferenceService` tasks for Baidu Unlimited-OCR-2 (`task: ocr`, multi-page document parsing with SR-SWA) and Meta SAM 3 (`task: segmentation`, promptable concept segmentation masks).
 - **LMCache v0.5.6 prefix caching**: Multiprocess shared memory key-value fabric over CUDA IPC and P2P transfers. Yields up to 85% time-to-first-token (TTFT) reduction for repeated system prompts.
-- **Envoy Gateway 1.2.0 integration**: TLS termination, route fencing for quarantined workloads, and automated response security headers. HTTPRoute automatically injects `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy: no-referrer`, while TLS, HSTS, and frame options are terminated at the edge Gateway layer.
+- **Envoy Gateway 1.2.0 integration**: TLS termination, route fencing for quarantined workloads, and automated response security headers. HTTPRoute injects `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and `Strict-Transport-Security: max-age=31536000; includeSubDomains`, while TLS termination and frame options stay at the edge Gateway layer.
 - **Normalized reconciler diff engine (`L-OP-018`)**: Reconciles container commands, working directories, ports, security contexts, probes, lifecycles, and pod scheduling constraints in `internal/controller/reconciler/diff.go` with API server default normalization to prevent reconciliation drift loops.
 - **Consolidated Helm charts (`L-OP-013`)**: Canonical deployment chart in `deploy/helm`, with byte parity enforced against `charts/ckodex-kserve-llm-operator` through the `hack/helm-contract` verification suite.
 
@@ -187,7 +187,7 @@ The full documentation suite is organized according to the [Diátaxis framework]
 - [Getting started with the operator](docs/tutorials/getting-started.md): End-to-end installation and first inference query in five minutes.
 
 ### 2. How-to guides (task-oriented)
-- [Deploy a vLLM inference service](docs/how-to/deploy-vllm-service.md): Candidate vLLM v0.35.0 deployment with tensor parallelism.
+- [Deploy a vLLM inference service](docs/how-to/deploy-vllm-service.md): vLLM v0.36.0 deployment with tensor parallelism.
 - [Deploy multimodal foundation models with OCR and SAM 3](docs/how-to/deploy-multimodal-ocr-sam3.md): Baidu Unlimited-OCR-2 and Meta SAM 3.
 - [Author and bind UTCP tools](docs/how-to/author-utcp-tools.md): Universal Tool Calling Protocol v1.0.1 manuals and agent bindings.
 - [Configure LMCache prefix caching](docs/how-to/configure-lmcache-prefix-caching.md): Shared-memory prefix caching with up to 85% TTFT reduction.

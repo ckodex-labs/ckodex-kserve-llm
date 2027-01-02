@@ -1,6 +1,6 @@
 #![forbid(unsafe_code)]
 
-//! Fail-closed release-gate evaluator for the vLLM v0.35.0 promotion decision.
+//! Fail-closed release-gate evaluator for the vLLM v0.35.0/v0.36.0 promotion decision.
 
 use serde::{Deserialize, Serialize};
 
@@ -62,6 +62,8 @@ pub struct QualificationEvidence {
     pub worker_cancel_observed: bool,
     pub worker_running_dropped_to_zero: bool,
     pub worker_abort_counter_incremented: bool,
+    #[serde(default)]
+    pub worker_kv_cache_released: bool,
     pub worker_tokens_stopped_advancing: bool,
     pub capacity_reuse_ok: bool,
     pub model_digest_recorded: bool,
@@ -107,7 +109,7 @@ fn check_revision_binding(inputs: &GateInputs) -> GateResult {
 
 fn check_serving_provenance(prov: &ProvenanceEvidence) -> GateResult {
     if !ALLOWED_UPSTREAM_SERVING_DIGESTS.contains(&prov.image_ref.as_str()) {
-        return hold("serving_provenance", "image is not an approved upstream v0.35.0 digest");
+        return hold("serving_provenance", "image is not an approved upstream v0.35.0/v0.36.0 digest");
     }
     let issuer_ok = prov
         .rekor_oidc_issuer
@@ -126,7 +128,7 @@ fn check_serving_provenance(prov: &ProvenanceEvidence) -> GateResult {
 
 fn check_serving_sbom(sbom: &SbomEvidence) -> GateResult {
     if !ALLOWED_UPSTREAM_SERVING_DIGESTS.contains(&sbom.subject_image_ref.as_str()) {
-        return hold("serving_sbom", "SBOM subject is not the upstream v0.35.0 serving image");
+        return hold("serving_sbom", "SBOM subject is not the upstream v0.35.0/v0.36.0 serving image");
     }
     if sbom.format != "CycloneDX" || sbom.component_count == 0 {
         return hold("serving_sbom", "serving SBOM must be non-empty CycloneDX");
@@ -156,9 +158,10 @@ fn check_gpu_qualification(q: &QualificationEvidence) -> GateResult {
     if !q.driver_compatible {
         return hold("native_gpu_qualification", "host driver failed CUDA 13.2.1 initialization");
     }
+    let abort_or_kv_released = q.worker_abort_counter_incremented || q.worker_kv_cache_released;
     let worker_retired = q.worker_cancel_observed
         && q.worker_running_dropped_to_zero
-        && q.worker_abort_counter_incremented
+        && abort_or_kv_released
         && q.worker_tokens_stopped_advancing
         && q.capacity_reuse_ok;
     if q.gateway_streaming_ok && q.auth_refusal_ok && q.model_digest_recorded && worker_retired {

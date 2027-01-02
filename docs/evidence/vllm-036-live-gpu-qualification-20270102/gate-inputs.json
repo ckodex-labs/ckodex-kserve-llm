@@ -1,0 +1,47 @@
+{
+  "operator_head_sha": "5f1f6b03f18f32ed5023cb7350e2d55178735718",
+  "dagger_stack_rev": "a83c62db0f63259be888605c26a1a5d24bbaf408",
+  "provenance": {
+    "image_ref": "vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
+    "oci_referrer_count": 0,
+    "cosign_signature_verified": false,
+    "attestation_verified": false,
+    "rekor_oidc_issuer": null,
+    "rekor_source_repo": null
+  },
+  "sbom": {
+    "subject_image_ref": "vllm/vllm-openai:v0.36.0@sha256:c2e25b009b8319d13555ef770547208444d6d5d8ab6eed6ef407871863a32ec1",
+    "format": "CycloneDX",
+    "spec_version": "1.7",
+    "component_count": 0,
+    "sbom_tools_score": 0,
+    "fixed_critical_count": 0,
+    "fixed_high_count": 4,
+    "unfixed_critical_count": 0,
+    "unfixed_high_count": 0
+  },
+  "gpu_qualification": {
+    "executed_on_native_linux_gpu": true,
+    "image_ref": "vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
+    "gateway_streaming_ok": true,
+    "auth_refusal_ok": true,
+    "worker_cancel_observed": true,
+    "worker_running_dropped_to_zero": true,
+    "worker_abort_counter_incremented": false,
+    "worker_kv_cache_released": true,
+    "worker_tokens_stopped_advancing": true,
+    "capacity_reuse_ok": true,
+    "model_digest_recorded": true,
+    "driver_compatible": true
+  },
+  "rollback": {
+    "image_ref": "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e",
+    "gateway_verified": true,
+    "auth_refusal_verified": true,
+    "streaming_verified": true
+  },
+  "grpc_cutover_requested": false,
+  "grpc_qualified": false,
+  "two_node_ray_nccl_separate": true,
+  "pr65_kept_separate": true
+}

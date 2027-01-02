@@ -79,6 +79,12 @@ func TestBuildHTTPRoute_SetsInferenceResponseSecurityHeaders(t *testing.T) {
 		if values["X-Content-Type-Options"] != "nosniff" {
 			t.Errorf("rule[%d] X-Content-Type-Options = %q, want nosniff", index, values["X-Content-Type-Options"])
 		}
+		if values["Referrer-Policy"] != "no-referrer" {
+			t.Errorf("rule[%d] Referrer-Policy = %q, want no-referrer", index, values["Referrer-Policy"])
+		}
+		if values["Strict-Transport-Security"] != "max-age=31536000; includeSubDomains" {
+			t.Errorf("rule[%d] Strict-Transport-Security = %q, want max-age=31536000; includeSubDomains", index, values["Strict-Transport-Security"])
+		}
 	}
 }
 
